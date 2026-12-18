@@ -130,6 +130,75 @@ dialog{padding-inline:15px}.actions button{font-size:.91rem;padding:9px}
 }
 @media(max-height:720px) and (min-width:861px){:root{--top:64px}.heading{min-height:76px}.banner{min-height:78px;padding-block:9px}.tools{margin:14px auto 8px;padding:7px 10px}.cards{height:calc(100dvh - 232px);min-height:345px}.parts{padding-block:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.filters,.options,.compact,.winner,.winners,.stage,.place{display:flex;align-items:center}
+.filters,.compact{background:#f2f1fc;padding:4px;border-radius:16px;gap:3px}
+.filters{margin:13px auto;max-width:500px}
+.filters button{flex:1;min-height:39px;padding:8px}
+.filters .current{background:white;box-shadow:0 2px 6px #34305b15}
+.options{flex-wrap:wrap;gap:10px;padding:18px 0}
+.options button{overflow-wrap:anywhere;max-width:100%}
+.options .current{box-shadow:inset 0 0 0 2px #7462e1}
+#quickName .row{gap:6px}#quickName input{padding:10px;flex:1}
+.cup{--bar:clamp(78px,10dvh,105px);--base:clamp(196px,26dvh,310px);padding-bottom:0}
+.cup .heading{min-height:var(--bar)}
+.cup .heading .row{gap:12px;flex-wrap:wrap;justify-content:center}
+.cup .heading button{padding-inline:16px}
+.cup .heading .mode{font-size:1rem;padding-inline:9px;color:#554797}
+.mode .icon,.cup .primary .icon{color:#f4aa20;fill:#ffd056}
+.cup .primary .icon{stroke:#ffdb75}
+.compact{background:white;box-shadow:0 2px 5px #34305b0c}
+.cup .compact button{min-height:38px;padding:6px 12px}
+.cup .compact .letter{font-size:1.18rem;padding-inline:11px}
+.cup .compact button:last-child{border-left:1px solid var(--edge)}
+.cup .cards{height:clamp(315px,calc(100dvh - var(--top) - var(--bar) - var(--base)),940px);--size:clamp(2.88rem,min(4.35vw,6.65dvh),6rem)}
+.cup .n3{--size:clamp(2.5rem,min(3.6vw,6.1dvh),5rem)}
+.cup .banner{min-height:clamp(69px,9dvh,108px);padding-block:8px}
+.cup .banner small{margin-top:2px}.cup .parts{padding-block:4px}
+.cup .passage{padding:.1em 0 .15em}
+.cup .foot:not(:empty){padding-bottom:10px}
+.cup .pages{font-size:1rem}
+.cup .pages button{min-height:34px;padding:7px;border-radius:10px}
+.stage{position:relative;align-items:flex-end;justify-content:center;min-height:var(--base);width:min(84%,1180px);margin:auto;padding:15px 0 clamp(12px,2dvh,22px);isolation:isolate}
+.stage:before{content:'';position:absolute;bottom:2px;height:16%;width:116%;border-radius:50%;background:radial-gradient(ellipse,#7363bf45 0%,#978aec30 48%,transparent 70%);z-index:-1}
+.place{flex:1;min-width:0;position:relative;flex-direction:column;justify-content:flex-end;--step:clamp(83px,11.2dvh,139px);--hi:#e6ebfa;--lo:#a2b4d7;--rim:#849bc8;--inked:#495d8c;--topface:#f5f8ff}
+.place0{--step:clamp(112px,15.1dvh,182px);--hi:#ffe58d;--lo:#ffb632;--rim:#e59925;--inked:#965100;--topface:#fff5c0;z-index:1;filter:drop-shadow(0px 3px 5px #a3680920)}
+.place2{--step:clamp(69px,9.3dvh,116px);--hi:#ffc7a0;--lo:#e89365;--rim:#bf7247;--inked:#863d1e;--topface:#ffdcc3}
+.block{position:relative;background:linear-gradient(116deg,#ffffff33,transparent 35%,#ffffff22 68%,transparent),linear-gradient(var(--hi),var(--lo));width:100%;height:var(--step);border-radius:8px 8px 12px 12px;border-bottom:7px solid var(--rim);padding:5px;color:var(--inked);box-shadow:inset 0 2px 1px #ffffffb0,inset 2px 0 #fff5,inset -3px 0 #00000008}
+.block:before{content:'';height:15px;position:absolute;left:0;right:0;top:-12px;z-index:-1;background:var(--topface);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:6px 6px 0 0}
+.block:hover{background:linear-gradient(var(--topface),var(--lo))}
+.block{isolation:isolate}
+.wreath{height:100%;max-height:96px;width:100%;filter:drop-shadow(0 1px 0 #ffffffa3)}
+.place0:before,.place0:after{content:"✦";position:absolute;bottom:calc(var(--step) + 18px);font-size:clamp(1.4rem,2.2vw,2.5rem);color:#ffb117;transform:rotate(14deg);left:6%;z-index:-1}
+.place0:after{left:auto;right:6%;font-size:1.27rem;transform:rotate(-19deg);bottom:calc(var(--step) + 43px)}
+.winners{justify-content:center;flex-wrap:wrap;gap:6px;padding:0 5px 20px;width:100%}
+.winner{gap:7px;max-width:100%;padding:2px 5px 2px 10px;border-radius:15px;background:#ffffffeb;box-shadow:0 2px 5px #3931840b}
+.winner span{font-weight:750;color:#585775;font-size:1.07rem;white-space:nowrap}
+.who{padding:0 4px;font-size:clamp(1.3rem,2.15vw,2.6rem);font-weight:880;overflow-wrap:anywhere;min-width:0;letter-spacing:-.025em}
+.quick{border-radius:11px;min-height:35px;padding:6px 10px;color:#5540b0;background:#eeeaff;font-size:1.07rem}
+.assign{color:#45416d;background:#ffffffc9;border:1.5px dashed #aaa5ce;font-size:clamp(1rem,1.24vw,1.32rem);padding:8px 16px}
+.assign:hover,.quick:hover{background:#dfdcff}
+.assign .icon{color:#6f56dc}
+.cup .empty{padding:30px 10px}
+@media(min-width:1051px){.cup .heading:has(.pages) h1{display:none}.cup .heading:has(.pages){justify-content:center}}
+@media(max-width:1190px){.cup .heading .row{gap:7px}.cup .heading button{padding-inline:10px}.stage{width:96%}.stage:before{width:100%}}
+@media(max-width:1050px){.cup h1{display:none}.cup .heading{justify-content:center;padding-block:8px}.cup .heading .row{gap:6px}.cup .heading button{padding-inline:9px;font-size:.9rem}.cup .heading .mode{font-size:.9rem}.cup .compact .letter{padding-inline:6px}.stage{width:100%}.winners{padding-inline:2px}.place0:before,.place0:after{display:none}}
+@media(max-width:760px){.assign{padding:7px;gap:3px;font-size:.9rem}.winner{flex-wrap:wrap;gap:3px;justify-content:center;padding:4px}.winner .who{width:100%;min-height:30px}.winner span{font-size:.92rem}.cup .heading button{min-height:35px}.cup .compact button{min-height:32px;padding:5px;font-size:.87rem}}
+@media(max-width:680px){
+.cup .cards{height:auto;--size:clamp(2rem,8.6vw,2.65rem)}
+.cup .cards article{height:clamp(202px,28dvh,310px)}
+.cup .cards.n1 article{height:48dvh}
+.cup .banner{min-height:54px;padding-block:4px}
+.cup .banner b{font-size:.92rem}.cup .banner h2{font-size:1rem}
+.cup .pages{font-size:.87rem}.cup .foot:not(:empty){padding-bottom:4px}.cup .pages button{min-height:29px;padding:4px}
+.cup .compact button:last-child .icon{display:none}
+.cup .heading .row{gap:4px}.cup .mode .icon{display:none}.cup .heading button{padding-inline:6px}
+.stage{padding-top:10px;min-height:160px}.place1{--step:67px}.place0{--step:87px}.place2{--step:55px}
+.winners{padding-bottom:14px}.who{font-size:1.02rem}.quick{padding:4px 7px;min-height:28px;font-size:.9rem}.assign{font-size:.79rem;flex-direction:column;padding:4px 7px}
+#quickName .row{flex-wrap:wrap}#quickName input{min-width:40%}#quickName button{width:100%}
+}
+
+@media(min-width:861px){.cup{--base:clamp(204px,27dvh,310px)}.stage{padding-block:9px 12px}.winners{padding-bottom:17px}}.cup .heading .mode:hover{background:#e6e1fc}.cup .heading .mode:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:5px;height:5px;margin:-3px 2px 0 0}.cup .n3 .banner h2{font-size:clamp(1.1rem,1.5vw,1.65rem)}.cup .n3 .banner small{font-size:.86rem}.cup .heading .mode{white-space:nowrap}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -190,25 +259,36 @@ const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s
 const id=()=>crypto.randomUUID?.()||'n'+Date.now()+Math.random().toString(36).slice(2)
 const key='nour.classe.v1'
 function initial(){
-const rows=[
-['Pour mes parents','17, v. 24',['رَبِّ ارْحَمْهُمَا','Rabbi rḥamhoumâ'],['كَمَا رَبَّيَانِي صَغِيرًا','Kamâ rabbayânî ṣaghîrâ']],
-['Pour la facilité','20, v. 25–26',['رَبِّ اشْرَحْ لِي صَدْرِي','Rabbi chraḥ lî ṣadrî'],['وَيَسِّرْ لِي أَمْرِي','Wa yassir lî amrî']],
-['Pour le savoir','20, v. 114',['رَبِّ زِدْنِي عِلْمًا','Rabbi zidnî ʿilmâ']],
-['Pour demander pardon','23, v. 118',['رَبِّ اغْفِرْ وَارْحَمْ','Rabbi ghfir warḥam'],['وَأَنْتَ خَيْرُ الرَّاحِمِينَ','Wa anta khayrou r-râḥimîn']],
-['Pour le bien ici-bas et dans l’au-delà','2, v. 201',['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً','Rabbanâ âtinâ fi d-dounyâ ḥasana'],['وَفِي الْآخِرَةِ حَسَنَةً','Wa fi l-âkhirati ḥasana'],['وَقِنَا عَذَابَ النَّارِ','Wa qinâ ʿadhâba n-nâr']],
-['Pour les croyants','14, v. 41',['رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ','Rabbanâ ghfir lî wa liwâlidayya'],['وَلِلْمُؤْمِنِينَ','Wa lil-mou’minîn'],['يَوْمَ يَقُومُ الْحِسَابُ','Yawma yaqoumou l-ḥisâb']]]
-return {version:1,duas:rows.map(([title,ref,...parts],i)=>({id:'d'+i,title,ref:'Coran · Sourate '+ref,parts})),kids:[],selected:['d0','d1'],first:true,zoom:0}
+return {version:1,edition:2,duas:[{"id":"d0","title":"Pour mes parents","ref":"Coran · Sourate 17, v. 24","parts":[["رَبِّ ارْحَمْهُمَا","Rabbi rḥamhoumâ"],["كَمَا رَبَّيَانِي صَغِيرًا","Kamâ rabbayânî ṣaghîrâ"]]},{"id":"d1","title":"Pour la facilité","ref":"Coran · Sourate 20, v. 25–26","parts":[["رَبِّ اشْرَحْ لِي صَدْرِي","Rabbi chraḥ lî ṣadrî"],["وَيَسِّرْ لِي أَمْرِي","Wa yassir lî amrî"]]},{"id":"d2","title":"Pour le savoir","ref":"Coran · Sourate 20, v. 114","parts":[["رَبِّ زِدْنِي عِلْمًا","Rabbi zidnî ʿilmâ"]]},{"id":"d4","title":"Rabbanâ âtinâ","ref":"Coran · Sourate 2, v. 201","parts":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً","Rabbanâ âtinâ fi d-dounyâ ḥasana"],["وَفِي الْآخِرَةِ حَسَنَةً","Wa fi l-âkhirati ḥasana"],["وَقِنَا عَذَابَ النَّارِ","Wa qinâ ʿadhâba n-nâr"]]},{"id":"h0","title":"Avant de manger","ref":"At-Tirmidhî · 1858","parts":[["بِسْمِ اللَّهِ","Bismillâh"]]},{"id":"h1","title":"Avant de dormir","ref":"Al-Boukhârî · 6324","parts":[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismika llâhoumma amoûtou wa aḥyâ"]]},{"id":"h2","title":"Au réveil","ref":"Al-Boukhârî · 6324","parts":[["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Al-ḥamdou lillâhi lladhî aḥyânâ"],["بَعْدَ مَا أَمَاتَنَا","Baʿda mâ amâtanâ"],["وَإِلَيْهِ النُّشُورُ","Wa ilayhi n-nouchoûr"]]},{"id":"h3","title":"La nuit du Destin","ref":"Ibn Mâjah · 3850","parts":[["اللَّهُمَّ إِنَّكَ عَفُوٌّ","Allâhoumma innaka ʿafouww"],["تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","Touḥibbou l-ʿafwa faʿfou ʿannî"]]},{"id":"s1","kind":"surah","title":"Al-Fatiha","ref":"Sourate 1 · 7 versets","parts":[["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Bismillâhi r-raḥmâni r-raḥîm"],["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","Al-ḥamdou lillâhi rabbi l-ʿâlamîn"],["ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Ar-raḥmâni r-raḥîm"],["مَـٰلِكِ يَوْمِ ٱلدِّينِ","Mâliki yawmi d-dîn"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyâka naʿboudou wa iyyâka nastaʿîn"],["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Ihdina ṣ-ṣirâṭa l-moustaqîm"],["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ","Ṣirâṭa lladhîna anʿamta ʿalayhim"],["غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","Ghayri l-maghḍoûbi ʿalayhim wa la ḍ-ḍâllîn"]],"labels":["1","2","3","4","5","6","7a","7b"]},{"id":"s103","kind":"surah","title":"Al-ʿAsr","ref":"Sourate 103 · 3 versets","parts":[["وَٱلْعَصْرِ","Wa l-ʿaṣr"],["إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ","Inna l-insâna lafî khousr"],["إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ","Illa lladhîna âmanoû wa ʿamilou ṣ-ṣâliḥâti"],["وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ","Wa tawâṣaw bi l-ḥaqqi wa tawâṣaw bi ṣ-ṣabr"]],"labels":["1","2","3a","3b"]},{"id":"s105","kind":"surah","title":"Al-Fil","ref":"Sourate 105 · 5 versets","parts":[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ","Alam tara kayfa faʿala rabbouka bi-aṣḥâbi l-fîl"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ","Alam yajʿal kaydahoum fî taḍlîl"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","Wa arsala ʿalayhim ṭayran abâbîl"],["تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ","Tarmîhim biḥijâratim min sijjîl"],["فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ","Fajaʿalahoum kaʿaṣfim ma’koûl"]],"labels":["1","2","3","4","5"]},{"id":"s106","kind":"surah","title":"Qouraych","ref":"Sourate 106 · 4 versets","parts":[["لِإِيلَـٰفِ قُرَيْشٍ","Li-îlâfi Qouraych"],["إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ","Îlâfihim riḥlata ch-chitâ’i wa ṣ-ṣayf"],["فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ","Falyaʿboudoû rabba hâdha l-bayt"],["ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ","Alladhî aṭʿamahoum min joûʿin wa âmanahoum min khawf"]],"labels":["1","2","3","4"]},{"id":"s107","kind":"surah","title":"Al-Maʿoun","ref":"Sourate 107 · 7 versets","parts":[["أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","Ara’ayta lladhî youkadhdhibou bi d-dîn"],["فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ","Fadhâlika lladhî yadouʿʿou l-yatîm"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ","Wa lâ yaḥouḍḍou ʿalâ ṭaʿâmi l-miskîn"],["فَوَيْلٌۭ لِّلْمُصَلِّينَ","Fawayloul lil-mouṣallîn"],["ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","Alladhîna houm ʿan ṣalâtihim sâhoûn"],["ٱلَّذِينَ هُمْ يُرَآءُونَ","Alladhîna houm yourâ’oûn"],["وَيَمْنَعُونَ ٱلْمَاعُونَ","Wa yamnaʿoûna l-mâʿoûn"]],"labels":["1","2","3","4","5","6","7"]},{"id":"s108","kind":"surah","title":"Al-Kawthar","ref":"Sourate 108 · 3 versets","parts":[["إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ","Innâ aʿṭaynâka l-kawthar"],["فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","Faṣalli lirabbika wanḥar"],["إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ","Inna châni’aka houwa l-abtar"]],"labels":["1","2","3"]},{"id":"s109","kind":"surah","title":"Al-Kafiroun","ref":"Sourate 109 · 6 versets","parts":[["قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ","Qoul yâ ayyouha l-kâfiroûn"],["لَآ أَعْبُدُ مَا تَعْبُدُونَ","Lâ aʿboudou mâ taʿboudoûn"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ","Wa lâ ana ʿâbidoum mâ ʿabadtoum"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["لَكُمْ دِينُكُمْ وَلِىَ دِينِ","Lakoum dînoukoum wa liya dîn"]],"labels":["1","2","3","4","5","6"]},{"id":"s110","kind":"surah","title":"An-Nasr","ref":"Sourate 110 · 3 versets","parts":[["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","Idhâ jâ’a naṣrou llâhi wa l-fatḥ"],["وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا","Wa ra’ayta n-nâsa yadkhouloûna fî dîni llâhi afwâjâ"],["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ","Fasabbiḥ biḥamdi rabbika wastaghfirhou"],["إِنَّهُۥ كَانَ تَوَّابًۢا","Innahoû kâna tawwâbâ"]],"labels":["1","2","3a","3b"]},{"id":"s111","kind":"surah","title":"Al-Masad","ref":"Sourate 111 · 5 versets","parts":[["تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ","Tabbat yadâ abî Lahabin wa tabb"],["مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ","Mâ aghnâ ʿanhou mâlouhoû wa mâ kasab"],["سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ","Sayaṣlâ nâran dhâta lahab"],["وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ","Wamra’atouhoû ḥammâlata l-ḥaṭab"],["فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ","Fî jîdihâ ḥabloum mim masad"]],"labels":["1","2","3","4","5"]},{"id":"s112","kind":"surah","title":"Al-Ikhlas","ref":"Sourate 112 · 4 versets","parts":[["قُلْ هُوَ ٱللَّهُ أَحَدٌ","Qoul houwa llâhou aḥad"],["ٱللَّهُ ٱلصَّمَدُ","Allâhou ṣ-ṣamad"],["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yoûlad"],["وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ","Wa lam yakoul-lahoû koufouwan aḥad"]],"labels":["1","2","3","4"]},{"id":"s113","kind":"surah","title":"Al-Falaq","ref":"Sourate 113 · 5 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","Qoul aʿoûdhou birabbi l-falaq"],["مِن شَرِّ مَا خَلَقَ","Min charri mâ khalaq"],["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min charri ghâsiqin idhâ waqab"],["وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ","Wa min charri n-naffâthâti fi l-ʿouqad"],["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min charri ḥâsidin idhâ ḥasad"]],"labels":["1","2","3","4","5"]},{"id":"s114","kind":"surah","title":"An-Nas","ref":"Sourate 114 · 6 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Qoul aʿoûdhou birabbi n-nâs"],["مَلِكِ ٱلنَّاسِ","Maliki n-nâs"],["إِلَـٰهِ ٱلنَّاسِ","Ilâhi n-nâs"],["مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","Min charri l-waswâsi l-khannâs"],["ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","Alladhî youwaswisou fî ṣoudoûri n-nâs"],["مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ","Mina l-jinnati wa n-nâs"]],"labels":["1","2","3","4","5","6"]}],kids:[],selected:['d0','s112'],first:true,zoom:0,manual:false,places:[[],[],[]]}
+}
+function upgrade(x){
+if(x.edition!==2){
+const prev=[{"id":"d0","title":"Pour mes parents","ref":"Coran · Sourate 17, v. 24","parts":[["رَبِّ ارْحَمْهُمَا","Rabbi rḥamhoumâ"],["كَمَا رَبَّيَانِي صَغِيرًا","Kamâ rabbayânî ṣaghîrâ"]]},{"id":"d1","title":"Pour la facilité","ref":"Coran · Sourate 20, v. 25–26","parts":[["رَبِّ اشْرَحْ لِي صَدْرِي","Rabbi chraḥ lî ṣadrî"],["وَيَسِّرْ لِي أَمْرِي","Wa yassir lî amrî"]]},{"id":"d2","title":"Pour le savoir","ref":"Coran · Sourate 20, v. 114","parts":[["رَبِّ زِدْنِي عِلْمًا","Rabbi zidnî ʿilmâ"]]},{"id":"d3","title":"Pour demander pardon","ref":"Coran · Sourate 23, v. 118","parts":[["رَبِّ اغْفِرْ وَارْحَمْ","Rabbi ghfir warḥam"],["وَأَنْتَ خَيْرُ الرَّاحِمِينَ","Wa anta khayrou r-râḥimîn"]]},{"id":"d4","title":"Pour le bien ici-bas et dans l’au-delà","ref":"Coran · Sourate 2, v. 201","parts":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً","Rabbanâ âtinâ fi d-dounyâ ḥasana"],["وَفِي الْآخِرَةِ حَسَنَةً","Wa fi l-âkhirati ḥasana"],["وَقِنَا عَذَابَ النَّارِ","Wa qinâ ʿadhâba n-nâr"]]},{"id":"d5","title":"Pour les croyants","ref":"Coran · Sourate 14, v. 41","parts":[["رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ","Rabbanâ ghfir lî wa liwâlidayya"],["وَلِلْمُؤْمِنِينَ","Wa lil-mou’minîn"],["يَوْمَ يَقُومُ الْحِسَابُ","Yawma yaqoumou l-ḥisâb"]]}]
+const fresh=initial()
+const originals=x.duas.filter(d=>prev.some(p=>p.id===d.id&&p.title===d.title&&p.ref===d.ref&&JSON.stringify(p.parts)===JSON.stringify(d.parts)))
+const keep=x.duas.filter(d=>!originals.includes(d))
+x.duas=keep.concat(fresh.duas.filter(d=>!keep.some(k=>k.id===d.id)&&(!d.id.startsWith('d')||originals.some(o=>o.id===d.id))))
+x.selected=x.selected.filter(v=>x.duas.some(d=>d.id===v))
+if(!x.selected.length)x.selected=x.duas.slice(0,2).map(d=>d.id)
+x.edition=2
+}
+if(!Array.isArray(x.places)||x.places.length!==3||!x.places.every(Array.isArray))x.places=[[],[],[]]
+const seen=new Set()
+x.places=x.places.map(row=>row.filter(v=>x.kids.some(k=>k.id===v)&&!seen.has(v)&&seen.add(v)))
+x.manual=x.manual===true
+return x
 }
 function validate(x){
 const str=(v,n=100)=>typeof v==='string'&&v.trim().length>0&&v.length<=n
 const list=(arr,check)=>Array.isArray(arr)&&arr.every(o=>str(o.id)&&/^[a-zA-Z0-9-]+$/.test(o.id)&&check(o))&&new Set(arr.map(o=>o.id)).size===arr.length
 if(x?.version!==1||typeof x.first!=='boolean'||!Number.isInteger(x.zoom)||x.zoom< -2||x.zoom>6||
 !list(x.duas,d=>str(d.title)&&typeof d.ref==='string'&&d.ref.length<=160&&Array.isArray(d.parts)&&d.parts.length>0&&d.parts.every(p=>Array.isArray(p)&&p.length===2&&p.every(t=>str(t,4000))))||
-!list(x.kids,k=>str(k.first,60)&&str(k.last,60)&&Number.isSafeInteger(k.score)&&k.score>=0)||
+!list(x.kids,k=>str(k.first,60)&&(k.last===''||str(k.last,60))&&Number.isSafeInteger(k.score)&&k.score>=0)||
 !Array.isArray(x.selected)||new Set(x.selected).size!==x.selected.length||!x.selected.every(i=>x.duas.some(d=>d.id===i)))throw Error('Sauvegarde invalide')
-return x
+return upgrade(x)
 }
-let db=initial(),view='board',memory=false,shown=new Set(),active='',positions=Object.create(null),group=0,selection=[],query='',locked=false
+let from='cup',filter='all'
+let db=initial(),view='cup',memory=false,shown=new Set(),active='',positions=Object.create(null),group=0,selection=[],query='',locked=false
 let toastTimer
 function notify(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',2900)}
 function alertStorage(){if(!$('#storage'))document.body.insertAdjacentHTML('afterbegin','<div id="storage">Sauvegarde locale indisponible. Exportez vos données dans Réglages avant de fermer.</div>')}
@@ -231,15 +311,15 @@ const pages=(left,right,current,total,desc)=>`<div class="pages">${btn(left,'','
 function board(){
 group=Math.min(group,Math.max(0,groups()-1))
 const ids=db.selected.slice(group*cap(),(group+1)*cap())
-const pick=btn('pick','Choisir les douas','layers','paper')
-app.innerHTML=heading('Douas du jour',(groups()>1?pages('back','forward',group,groups(),'Groupe'):'')+pick)+
-(!ids.length?empty('book','Le tableau est libre','Choisissez les douas à réciter ensemble.',btn('book','Bibliothèque','book','primary')):
+const live=view==='cup'
+const pick=btn('pick','Choisir les textes','book','paper')
+app.innerHTML=heading(live?'Podium':'Récitation',(live?btn('mode',db.manual?'Placement libre':'Par points','cup','mode',db.manual?'Revenir au classement par points':'Placer les noms sur le podium'):'')+(groups()>1?pages('back','forward',group,groups(),'Groupe'):'')+pick+(live?topControls():''))+
+(!ids.length?empty('book','Le tableau est libre','Choisissez des douas et des sourates à réciter.',btn('book','Bibliothèque','book','primary')):
 `<section class="cards n${ids.length}" style="--zoom:${Math.pow(1.16,db.zoom)}">${ids.map((v,i)=>{
 const d=duo(v)
 return `<article class="panel tone${i}"><div class="banner">${banner(i)}<b>${group*cap()+i+1}</b><div><h2>${esc(d.title)}</h2><small>${esc(d.ref)}</small></div></div><div class="parts" id="p${v}"></div><div class="foot" id="f${v}"></div></article>`
-}).join('')}</section>
-<div class="tools panel"><div class="row">${btn('smaller','A−','','letter','Réduire le texte',db.zoom<=-2)}${btn('larger','A+','','letter','Agrandir le texte',db.zoom>=6)}</div><i></i>
-${btn('memory',memory?'Afficher tout':'Par cœur',memory?'eye':'hide',memory?'current':'')}${btn('point','Attribuer un point','star','primary')}</div>`)
+}).join('')}</section>`+(live?'':`<div class="tools panel"><div class="row">${btn('smaller','A−','','letter','Réduire le texte',db.zoom<=-2)}${btn('larger','A+','','letter','Agrandir le texte',db.zoom>=6)}</div><i></i>
+${btn('memory',memory?'Afficher tout':'Par cœur',memory?'eye':'hide',memory?'current':'')}${btn('point','Attribuer un point','star','primary')}</div>`))+(live?stage():'')
 ids.forEach(v=>layout(duo(v)))
 }
 function layout(d){
@@ -253,11 +333,11 @@ return `<button class="passage ${ref===active?'active':''}" data-a="read:${ref}"
 const count=Math.min(d.parts.length-pos,3)
 el.innerHTML=d.parts.slice(pos,pos+count).map((p,i)=>fragment(p,pos+i)).join('')
 foot.innerHTML=''
-let single=el.scrollHeight>el.clientHeight+2||d.parts.length>count||pos>0
+let single=d.parts.length>1&&(d.kind==='surah'||el.scrollHeight>el.clientHeight+2||d.parts.length>count||pos>0)
 if(single&&pos===0&&active.startsWith(d.id+":")&&Number(active.split(":")[1])>0){positions[d.id]=Number(active.split(":")[1]);return layout(d)}
 if(single){
 el.innerHTML=fragment(d.parts[pos],pos)
-foot.innerHTML=pages('prev:'+d.id,'next:'+d.id,pos,d.parts.length,'Passage')
+foot.innerHTML=pages('prev:'+d.id,'next:'+d.id,pos,d.parts.length,d.kind==='surah'?'Verset':'Passage').replace('>'+ (pos+1)+' / '+d.parts.length+'<','>'+(d.kind==='surah'?'Verset '+esc(d.labels?.[pos]||pos+1)+' / '+esc((Array.isArray(d.labels)?String(d.labels.at(-1)).replace(/[ab]$/,''):'')||d.parts.length):'Passage '+(pos+1)+' / '+d.parts.length)+'<')
 }
 el.querySelectorAll('.passage').forEach((block,i)=>{
 if(memory&&!shown.has(d.id+':'+(pos+i)))block.innerHTML='<span class="reveal">'+icon('eye')+' Révéler le passage '+(pos+i+1)+'</span>'
@@ -265,24 +345,24 @@ if(memory&&!shown.has(d.id+':'+(pos+i)))block.innerHTML='<span class="reveal">'+
 }
 function main(){
 navBar();app.className=view
-if(view==='board')board()
+if(view==='board'||view==='cup')board()
 if(view==='book')library()
 if(view==='users')roster()
-if(view==='cup')podium()
 }
 const search=ph=>`<label class="search">${icon('search')}<input id="q" placeholder="${ph}" aria-label="${ph}" value="${esc(query)}" autocomplete="off"></label>`
 function library(){
 app.innerHTML=heading('Bibliothèque',btn('newdua','Ajouter une doua','plus','primary'))+
-`<section class="panel sheet">${search('Rechercher une doua en français, en arabe ou en phonétique')}<div id="list"></div></section><div class="tools panel">${btn('clear','Tout retirer','','', '',!selection.length)}${btn('project','Projeter ('+selection.length+')','board','primary','',!selection.length)}</div>`
+`<section class="panel sheet">${search('Rechercher par titre, arabe ou phonétique')}${filters()}<div id="list"></div></section><div class="tools panel">${btn('clear','Tout retirer','','', '',!selection.length)}${btn('project','Projeter ('+selection.length+')','board','primary','',!selection.length)}</div>`
 duaList()
 }
 function duaList(){
-const found=db.duas.filter(d=>fold([d.title,d.ref,...d.parts.flat()].join(' ')).includes(fold(query)))
+const match=t=>fold(t).replace(/[ʿ’'ـٱ]/g,c=>c==='ٱ'?'ا':'').replace(/[^a-z0-9\u0600-\u06ff]/g,'')
+const found=db.duas.filter(d=>(filter==='all'||filter===(d.kind==='surah'?'surah':'dua'))&&match([d.title,d.ref,...d.parts.flat()].join(' ')).includes(match(query)))
 $('#list').innerHTML=found.map(d=>{
 const index=selection.indexOf(d.id)
-return `<div class="line"><button data-a="sel:${d.id}" class="choice" aria-pressed="${index>=0}"><span class="box">${index<0?'':index+1}</span><span>${esc(d.title)}<small>${esc(d.ref||d.parts[0][1])}</small></span></button>${btn('editdua:'+d.id,'','edit','square','Modifier « '+d.title+' »')}</div>`
-}).join('')||'<p>Aucune doua trouvée.</p>'
-$('[data-a=project]').innerHTML=icon('board')+'Projeter ('+selection.length+')'
+return `<div class="line"><button data-a="sel:${d.id}" class="choice" aria-pressed="${index>=0}"><span class="box">${index<0?'':index+1}</span><span>${esc(d.title)}<small>${esc(d.ref||d.parts[0][1])}</small></span></button>${d.kind==='surah'||modal.open?'':btn('editdua:'+d.id,'','edit','square','Modifier « '+d.title+' »')}</div>`
+}).join('')||'<p>Aucun texte trouvé.</p>'
+$('[data-a=project]').innerHTML=icon(destination())+(destination()==='cup'?'Afficher au podium':'Projeter')+' ('+selection.length+')'
 $('[data-a=project]').disabled=!selection.length
 $('[data-a=clear]').disabled=!selection.length
 }
@@ -294,7 +374,8 @@ modal.querySelector('input:not([type=checkbox])')?.focus()
 }
 function pick(){
 selection=[...db.selected];query=''
-dialog('Choisir les douas',search('Rechercher une doua')+'<div id="list"></div><div class="actions">'+btn('clear','Tout retirer')+btn('project','Projeter','board','primary')+'</div>')
+filter='all'
+dialog('Bibliothèque',search('Chercher une doua ou une sourate')+filters()+'<div id="list"></div><div class="actions">'+btn('clear','Tout retirer')+btn('project','Projeter','board','primary')+'</div>')
 duaList()
 }
 function field(title,key,val='',max=60,opt=false){return `<label>${title}<input name="${key}" maxlength="${max}" value="${esc(val)}" ${opt?'':'required'} autocomplete="off"></label>`}
@@ -312,7 +393,7 @@ form('dua',v,field('Titre','title',d?.title,100)+field('Référence (facultative
 }
 function editKid(v){
 const k=kid(v)
-form('kid',v,field('Prénom','first',k?.first)+field('Nom','last',k?.last))
+form('kid',v,field('Prénom','first',k?.first)+field('Nom (facultatif)','last',k?.last,60,true))
 }
 function privacy(){
 return `<label class="privacy"><input type="checkbox" id="privacy" ${db.first?'checked':''}> Prénoms seuls</label>`
@@ -328,15 +409,57 @@ $('#kids').innerHTML=set.map(k=>`<div class="line"><strong>${name(k)}</strong><d
 }
 function point(){
 query=''
-dialog('Attribuer un point',db.kids.length?search('Chercher un élève')+'<div id="kids"></div><div class="actions">'+btn('close','Reprendre','board')+btn('cup','Podium','cup','primary')+'</div>':'<p>Inscrivez votre premier élève avant de lui attribuer un point.</p>'+btn('newkid','Ajouter un élève','plus','primary'))
+dialog('Attribuer un point',db.kids.length?search('Chercher un élève')+'<div id="kids"></div><div class="actions">'+btn('newkid','Inscrire','plus')+(view==='cup'?btn('close','Reprendre','check','primary'):btn('cup','Podium','cup','primary'))+'</div>':'<p>Inscrivez votre premier élève avant de lui attribuer un point.</p>'+btn('newkid','Ajouter un élève','plus','primary'))
 if(db.kids.length)kidList()
 }
-function podium(){
-const scores=[...new Set(db.kids.map(k=>k.score).filter(Boolean))].sort((a,b)=>b-a).slice(0,3)
-app.innerHTML=heading('Podium',btn('board','Retour au tableau','board','paper'))+(scores.length?`<div class="podium">${[1,0,2].filter(i=>scores[i]).map(i=>`<section class="rank r${i} panel">${icon('cup')}<div class="names">${db.kids.filter(k=>k.score===scores[i]).map(k=>'<b>'+name(k)+'</b>').join('')}</div><strong>${scores[i]} point${scores[i]>1?'s':''}</strong><div class="step">${i+1}</div></section>`).join('')}</div><div class="tools panel">${privacy()}${btn('point','Attribuer un point','star','primary')}</div>`:empty('cup','Chaque progrès compte !','Le podium apparaîtra dès le premier point.',btn('point','Attribuer un point','star','primary')))
+function ranks(){
+if(db.manual)return db.places.map(x=>x.map(kid).filter(Boolean))
+const scores=[...new Set(db.kids.map(k=>k.score).filter(Boolean))].sort((a,b)=>b-a)
+return [0,1,2].map(i=>db.kids.filter(k=>k.score===scores[i]))
+}
+function award(i){
+const leaf='<path d="M38 61Q12 51 17 23" stroke="currentColor" stroke-width="2" fill="none"/>'+[[17,27,-15],[18,36,-42],[21,44,-56],[25,50,-71],[31,56,-87]].map(([x,y,a])=>'<path transform="translate('+x+' '+y+') rotate('+a+')" d="M0 0Q-6-5 0-12Q5-6 0 0"/>').join('')+[[17,35,30],[20,43,25],[24,50,10],[31,55,-10]].map(([x,y,a])=>'<path transform="translate('+x+' '+y+') rotate('+a+')" d="M0 0Q-5-5 0-10Q4-5 0 0"/>').join('')
+return '<svg aria-hidden="true" class="wreath" viewBox="0 0 110 68"><g fill="currentColor">'+leaf+'<g transform="translate(110 0) scale(-1 1)">'+leaf+'</g><text x="55" y="54" font-size="49" font-weight="950" text-anchor="middle">'+(i+1)+'</text></g></svg>'
+}
+function stage(){
+const bands=ranks()
+return `<section class="stage" aria-label="Classement de la classe">${[1,0,2].map(i=>{
+const line=bands[i],tag=['Première','Deuxième','Troisième'][i]+' place'
+return `<div class="place place${i}"><div class="winners">${line.length?line.map(k=>`<div class="winner">${btn('place:'+i,name(k),'','who',tag+' · Modifier le podium')}<span>${k.score} pt${k.score>1?'s':''}</span>${btn('win:'+k.id,'+1','','quick','Un point pour '+k.first)}</div>`).join(''):btn('place:'+i,'Ajouter un nom','plus','assign',tag+' · Ajouter un nom')}</div><button class="block" data-a="place:${i}" aria-label="${tag} · Configurer">${award(i)}</button></div>`
+}).join('')}</section>`
+}
+function podium(){board()}
+let seat=0,plan=[]
+function placeDialog(i){
+seat=Number(i);plan=ranks().map(row=>row.map(k=>k.id));placeForm()
+}
+function placeForm(){
+dialog('Composer le podium',`<div class="filters">${['1ʳᵉ place','2ᵉ place','3ᵉ place'].map((s,j)=>btn('seat:'+j,s,'',seat===j?'current':'')).join('')}</div>
+<p>Choisis un ou plusieurs élèves pour cette marche. Le placement libre garde tes choix quand les scores changent.</p>
+<form id="quickName" autocomplete="off"><div class="row"><input maxlength="60" name="first" required placeholder="Prénom" aria-label="Prénom"><input name="last" maxlength="60" placeholder="Nom (facultatif)" aria-label="Nom"><button class="primary">Ajouter</button></div></form>
+<div class="options">${db.kids.map(k=>btn('mark:'+k.id,name(k)+(plan[seat].includes(k.id)?icon('check'):''),'',plan[seat].includes(k.id)?'current':'paper')).join('')}</div>
+<div class="actions">${btn('auto','Classer par points','cup')}${btn('apply','Placer les noms','check','primary')}</div>`)
+}
+function mark(v){
+const inPlace=plan[seat].includes(v)
+plan=plan.map(row=>row.filter(k=>k!==v))
+if(!inPlace)plan[seat].push(v)
+placeForm()
+}
+function topControls(){
+return '<div class="compact">'+btn('smaller','A−','','letter','Réduire le texte',db.zoom<=-2)+btn('larger','A+','','letter','Agrandir le texte',db.zoom>=6)+btn('memory',memory?'Afficher tout':'Par cœur',memory?'eye':'hide',memory?'current':'')+'</div>'+btn('point','Attribuer un point','star','primary')
+}
+function filters(){
+return '<div class="filters" id="filters">'+filterButtons()+'</div>'
+}
+function filterButtons(){
+return [['all','Tout'],['dua','Douas'],['surah','Sourates']].map(([k,l])=>btn('filter:'+k,l,'',filter===k?'current':'')).join('')
+}
+function destination(){
+return view==='cup'||view==='book'&&from==='cup'?'cup':'board'
 }
 function settings(){
-dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Les homonymes sont numérotés dans l’ordre d’inscription.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un passage pour le mettre en évidence. En mode « Par cœur », cliquez pour le révéler. Les flèches du clavier changent de passage dans la doua active.</p><p>Les douas fournies sont des extraits coraniques. La phonétique aide à suivre la voix du professeur. Les accents circonflexes indiquent une voyelle longue, ḥ correspond à ح, ṣ à ص et ʿ à ع.</p>')
+dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Les homonymes sont numérotés dans l’ordre d’inscription.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un passage pour le mettre en évidence. En mode « Par cœur », cliquez pour le révéler. Les flèches du clavier changent de passage dans la doua active.</p><p>Les douas proviennent du Coran et de hadiths. Les sourates suivent les versets numérotés. Récitez la basmala avant de commencer, sauf pour Al-Fatiha où elle est déjà affichée. La phonétique aide à suivre la voix du professeur. Les accents circonflexes indiquent une voyelle longue, ḥ correspond à ح, ṣ à ص et ʿ à ع.</p>')
 }
 let pending
 function ask(title,msg,act,fn){
@@ -344,7 +467,7 @@ pending=fn
 dialog(title,'<p>'+esc(msg)+'</p><div class="actions">'+btn('close','Annuler')+btn('confirm',act,'','primary')+'</div>')
 }
 function go(to){
-modal.close();query='';view=to
+modal.close();query='';filter='all';if(view==='cup'||view==='board')from=view;view=to
 if(to==='book')selection=[...db.selected]
 main();window.scrollTo(0,0)
 }
@@ -353,6 +476,10 @@ e.preventDefault()
 const f=e.target,t=f.dataset.type,v=f.dataset.id,vals=new FormData(f)
 for(const el of f.querySelectorAll('input[required],textarea'))if(!el.value.trim()){el.focus();return}
 const val=k=>vals.get(k).trim()
+if(f.id==='quickName'){
+const k={id:id(),first:val('first'),last:val('last'),score:0}
+db.kids.push(k);save();mark(k.id);return
+}
 if(t==='dua'){
 const parts=[...f.querySelectorAll('.pair')].map(p=>[...p.querySelectorAll('textarea')].map(a=>a.value.trim()))
 const d={title:val('title'),ref:val('ref'),parts}
@@ -379,7 +506,7 @@ if(file.size>15000000)throw Error()
 const data=validate(JSON.parse(await file.text()))
 ask('Restaurer la classe ?',data.kids.length+' élève(s) et '+data.duas.length+' doua(s) remplaceront les données actuelles de ce navigateur.','Restaurer',()=>{
 try{localStorage.setItem(key,JSON.stringify(data))}catch{alertStorage();return}
-db=data;locked=false;positions=Object.create(null);memory=false;shown.clear();active='';group=0;$('#storage')?.remove();go('board');notify('Classe restaurée')
+db=data;locked=false;positions=Object.create(null);memory=false;shown.clear();active='';group=0;$('#storage')?.remove();go('cup');notify('Classe restaurée')
 })
 }catch{dialog('Fichier non reconnu','<p>Choisissez un fichier JSON exporté depuis Nour. Aucune donnée n’a été modifiée.</p>'+btn('import','Choisir un fichier','layers','primary'))}
 }
@@ -392,6 +519,13 @@ document.addEventListener('click',async e=>{
 const b=e.target.closest('[data-a]');if(!b||b.disabled)return
 const [a,v,i]=b.dataset.a.split(':')
 switch(a){
+case 'place':placeDialog(v);break
+case 'mode':if(db.manual){db.manual=false;save();board()}else placeDialog(0);break
+case 'seat':seat=Number(v);placeForm();break
+case 'mark':mark(v);break
+case 'auto':case 'apply':db.manual=a==='apply';if(db.manual)db.places=plan;save();modal.close();board();break
+case 'win':kid(v).score++;save();board();break
+case 'filter':filter=v;$('#filters').innerHTML=filterButtons();duaList();break
 case 'board':case 'book':case 'cup':case 'users':go(a);break
 case 'fullscreen':
 try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Pour le plein écran, utilisez F11 dans le navigateur.')}break
@@ -410,14 +544,14 @@ case 'sel':selection=selection.includes(v)?selection.filter(x=>x!==v):[...select
 case 'clear':selection=[];duaList();break
 case 'project':
 if(selection.join()!==db.selected.join()){group=0;positions=Object.create(null);active='';shown.clear();memory=false}
-db.selected=[...selection];save();go('board');break
+db.selected=[...selection];save();go(destination());break
 case 'editdua':case 'newdua':editDua(v);break
 case 'editkid':case 'newkid':editKid(v);break
 case 'addpart':$('#pairs').insertAdjacentHTML('beforeend',part());$('#pairs').lastElementChild.querySelector('textarea').focus();break
 case 'remove':if($('#pairs').children.length>1)b.closest('.pair').remove();else b.closest('.pair').querySelector('textarea').focus();break
 case 'del':ask('Confirmer la suppression ?',v==='dua'?'Cette doua sera retirée de la bibliothèque et du tableau.':'Cet élève et ses points seront supprimés.','Supprimer',()=>{
 if(v==='dua'){db.duas=db.duas.filter(d=>d.id!==i);db.selected=db.selected.filter(x=>x!==i);selection=selection.filter(x=>x!==i)}
-else db.kids=db.kids.filter(k=>k.id!==i)
+else {db.kids=db.kids.filter(k=>k.id!==i);db.places=db.places.map(r=>r.filter(k=>k!==i))}
 save();main()
 });break
 case 'point':point();break
@@ -436,17 +570,17 @@ link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/j
 }
 })
 document.addEventListener('keydown',e=>{
-if(modal.open||view!=='board'||e.ctrlKey||e.metaKey||e.altKey)return
+if(modal.open||(view!=='board'&&view!=='cup')||e.ctrlKey||e.metaKey||e.altKey)return
 if(['ArrowLeft','ArrowRight'].includes(e.key)){
 const v=active.split(':')[0],d=($('#f'+(v||'none'))?.children.length?v:document.querySelector('.foot:not(:empty)')?.id.slice(1))
 if(d){e.preventDefault();turn(d,e.key==='ArrowLeft'?-1:1)}
 }
 })
 modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
-document.addEventListener('fullscreenchange',()=>{navBar();if(view==='board')board()})
+document.addEventListener('fullscreenchange',()=>{navBar();if(view==='board'||view==='cup')board()})
 let resizeTimer
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(view==='board')board()},90)})
-main();document.fonts.ready.then(()=>{if(view==='board')board()})
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(view==='board'||view==='cup')board()},90)})
+main();document.fonts.ready.then(()=>{if(view==='board'||view==='cup')board()})
 })();</script>
 <!--
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
