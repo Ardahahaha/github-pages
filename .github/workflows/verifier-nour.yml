@@ -27,7 +27,8 @@ jobs:
                 console.log('URL',r.url(),'HTTP',r.status(),await p.title());
                 assert.equal(r.status(),200);
                 await p.getByText('Pour mes parents',{exact:true}).waitFor();
-                if(!await p.locator('.stage').count()) {await p.goto(url+'?v=podium2');await p.locator('.stage').waitFor()}
+                if(!await p.evaluate(()=>document.querySelector('style').textContent.includes('winners:has')))await p.goto(url+'?v=podium3');
+                await p.locator('.stage').waitFor()
                 await p.evaluate(()=>document.fonts.ready);
               };
 
@@ -90,7 +91,8 @@ jobs:
               console.log('Retour, mode par cœur, export, restauration et persistance validés');
               for(const [width,height] of [[1920,1080],[1280,720],[1024,768],[390,844]]){
                 await p.setViewportSize({width,height});await p.waitForTimeout(230);
-                console.log(JSON.stringify(await info()));
+                const layout=await info();console.log(JSON.stringify(layout));
+                if(width>=1024){assert(layout.podium<=height+1);assert(layout.width<=width)}
               }
               const fresh=await browser.newPage({viewport:{width:1920,height:1080}});
               await open(fresh);
