@@ -27,61 +27,69 @@ jobs:
                 console.log('URL',r.url(),'HTTP',r.status(),await p.title());
                 assert.equal(r.status(),200);
                 await p.getByText('Pour mes parents',{exact:true}).waitFor();
+                if(!await p.locator('.stage').count()) {await p.goto(url+'?v=podium2');await p.locator('.stage').waitFor()}
                 await p.evaluate(()=>document.fonts.ready);
               };
+
               await open(p);
               const click=a=>p.locator('[data-a="'+a+'"]:visible').first().click();
               const info=async()=>p.evaluate(()=>({
-                fonts:[...document.fonts].map(f=>[f.family,f.status]),
-                window:[innerWidth,innerHeight],width:document.documentElement.scrollWidth,
+                viewport:[innerWidth,innerHeight],width:document.documentElement.scrollWidth,
                 height:document.documentElement.scrollHeight,
+                podium:Math.round(document.querySelector('.stage').getBoundingClientRect().bottom),
                 cards:[...document.querySelectorAll('.parts')].map(el=>[el.clientHeight,el.scrollHeight,el.querySelectorAll('.ar').length,el.scrollWidth-el.clientWidth]),
                 sizes:['.ar','.phon'].map(k=>getComputedStyle(document.querySelector(k)).fontSize)
               }));
               console.log('Tableau',JSON.stringify(await info()));
               assert.equal(await p.locator('article').count(),2);
-              assert.equal(await p.locator('.ar').count(),await p.locator('.phon').count());
-              await click('users');
-              assert.equal(await p.locator('#kids .line').count(),0);
-              for(const first of ['ExempleA','ExempleB']){
-                await click('newkid');
-                await p.locator('[name=first]').fill(first);
-                await p.locator('[name=last]').fill('FamilleTest');
-                await p.getByText('Enregistrer',{exact:true}).click();
+              assert.equal(await p.locator('.block').count(),3);
+              await click('pick');await click('clear');
+              await click('filter:dua');assert.equal(await p.locator('.choice').count(),8);
+              await click('sel:d0');await click('filter:surah');
+              assert.equal(await p.locator('.choice').count(),12);
+              await click('sel:s114');await click('project');
+              await click('next:s114');
+              assert.match(await p.locator('#fs114').innerText(),/Verset 2/);
+              assert.equal(await p.locator('.block').count(),3);
+              console.log('8 douas, 12 sourates et projection mixte validées');
+              await click('place:0');
+              for(let i=0;i<3;i++){
+                await click('seat:'+i);
+                await p.locator('#quickName input[name=first]').fill('Test'+i);
+                await p.locator('#quickName input[name=last]').fill('Famille');
+                await p.locator('#quickName button').click();
               }
-              await click('board');await click('pick');await click('clear');
-              await click('sel:d0');await click('sel:d1');await click('project');
-              await click('fullscreen');
-              await p.waitForTimeout(350);
-              console.log('Plein écran',await p.evaluate(()=>Boolean(document.fullscreenElement)));
-              await click('larger');await click('read:d0:0');
-              const before=await p.locator('.cards').innerText();
-              console.log('Après zoom',JSON.stringify(await info()));
+              await click('apply');
+              for(let i=0;i<3;i++)assert.equal(await p.locator('.place'+i+' .who').innerText(),'Test'+i);
+              for(let i=0;i<2;i++)await p.locator('.place'+i+' .quick').click();
+              await click('mode');
+              assert.equal(await p.locator('.place0 .who').count(),2);
+              assert(!(await p.locator('.stage').innerText()).includes('Famille'));
               await click('point');
-              const plus=p.locator('dialog [data-a^="add:"]');
-              await plus.first().click();await plus.first().click();
+              await p.locator('dialog [data-a^="add:"]').first().click();
               await p.locator('dialog [data-a^="sub:"]').first().click();
-              await plus.last().click();await p.locator('dialog [data-a=cup]').click();
-              assert.equal(await p.locator('.r0 .names b').count(),2);
-              assert(!(await p.locator('.podium').innerText()).includes('FamilleTest'));
-              await click('board');
-              assert.equal(await p.locator('.cards').innerText(),before);
+              await p.locator('dialog .actions [data-a=close]').click();
+              assert.equal(await p.locator('.place0 .who').count(),2);
+              console.log('Placement manuel, égalités, correction et confidentialité validés');
+              await click('larger');await click('read:s114:1');await click('board');await click('cup');
               assert.equal(await p.locator('.active').count(),1);
-              console.log('Scores, égalité, confidentialité et retour au tableau validés');
-              await click('memory');
-              assert.equal(await p.locator('.ar').count(),0);
-              await click('read:d0:0');assert.equal(await p.locator('.ar').count(),1);
+              assert.match(await p.locator('#fs114').innerText(),/Verset 2/);
+              await click('memory');assert.equal(await p.locator('.ar').count(),0);
+              await click('read:s114:1');assert.equal(await p.locator('.ar').count(),1);
+              await click('memory');await click('smaller');
               await click('settings');
               const [down]=await Promise.all([p.waitForEvent('download'),click('export')]);
               const file=await down.path();
               await click('close');await click('users');await click('reset');await click('confirm');
               await click('settings');await p.locator('#file').setInputFiles(file);await click('confirm');
-              await p.reload();await click('users');
-              assert.deepEqual(await p.locator('.score').allTextContents(),['1','1']);
-              console.log('Mode par cœur, export, restauration et rechargement validés');
+              await p.reload();assert.equal(await p.locator('.place0 .who').count(),2);
+              console.log('Retour, mode par cœur, export, restauration et persistance validés');
+              for(const [width,height] of [[1920,1080],[1280,720],[1024,768],[390,844]]){
+                await p.setViewportSize({width,height});await p.waitForTimeout(230);
+                console.log(JSON.stringify(await info()));
+              }
               const fresh=await browser.newPage({viewport:{width:1920,height:1080}});
               await open(fresh);
-              console.log('Nouvelle session',await fresh.locator('.ar').count(),'passages');
               await fresh.locator('nav [data-a=users]').click();
               assert.equal(await fresh.locator('#kids .line').count(),0);
               assert.deepEqual(errors,[]);
