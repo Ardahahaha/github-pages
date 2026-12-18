@@ -199,6 +199,31 @@ dialog{padding-inline:15px}.actions button{font-size:.91rem;padding:9px}
 }
 
 @media(min-width:861px){.cup{--base:clamp(204px,27dvh,310px)}.stage{padding-block:9px 12px}.winners{padding-bottom:17px}}.cup .heading .mode:hover{background:#e6e1fc}.cup .heading .mode:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:5px;height:5px;margin:-3px 2px 0 0}.cup .n3 .banner h2{font-size:clamp(1.1rem,1.5vw,1.65rem)}.cup .n3 .banner small{font-size:.86rem}.cup .heading .mode{white-space:nowrap}
+@media(min-width:861px){
+.stage{width:min(94%,1500px)}
+.stage:before{width:108%}
+.place0:has(.winner):before,.place0:has(.winner):after{display:none}
+.winners:has(.winner+.winner){gap:4px;align-items:stretch}
+.winners:has(.winner+.winner) .winner{gap:4px;padding:3px 4px;max-width:calc(50% - 3px);min-width:0;justify-content:center}
+.winners:has(.winner+.winner) .who{font-size:clamp(1rem,1.55vw,1.75rem);padding:0 1px;line-height:1.05;min-height:36px}
+.winners:has(.winner+.winner) .quick{padding:5px 6px;min-height:31px;font-size:.95rem}
+.winners:has(.winner+.winner) .winner span{font-size:.88rem}
+.cup .heading .row{min-width:0}
+.cup .cards{min-height:275px}
+}
+@media(max-width:680px){
+.cup .cards article{height:clamp(175px,24dvh,270px)}
+.cup .cards.n1 article{height:44dvh}
+.cup .heading{padding-block:6px}.cup .heading .row{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:5px}
+.cup .heading .row .pages{grid-column:1/-1}.cup .heading button{font-size:.8rem;gap:4px;min-height:33px;padding:5px}
+.cup .heading .compact{justify-content:center;padding:1px}.cup .compact .letter{font-size:.9rem}
+.cup .stage{min-height:0;padding-block:7px}
+.winners .winner{padding:2px 3px;gap:2px}
+.winners .winner .who{font-size:1rem;min-height:20px;line-height:1.2}
+.winners:has(.winner+.winner) .winner span,.winners:has(.winner+.winner) .quick{display:none}
+.winners:has(.winner+.winner){gap:2px}
+.cup .cards{gap:7px}
+}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -320,6 +345,11 @@ const d=duo(v)
 return `<article class="panel tone${i}"><div class="banner">${banner(i)}<b>${group*cap()+i+1}</b><div><h2>${esc(d.title)}</h2><small>${esc(d.ref)}</small></div></div><div class="parts" id="p${v}"></div><div class="foot" id="f${v}"></div></article>`
 }).join('')}</section>`+(live?'':`<div class="tools panel"><div class="row">${btn('smaller','A−','','letter','Réduire le texte',db.zoom<=-2)}${btn('larger','A+','','letter','Agrandir le texte',db.zoom>=6)}</div><i></i>
 ${btn('memory',memory?'Afficher tout':'Par cœur',memory?'eye':'hide',memory?'current':'')}${btn('point','Attribuer un point','star','primary')}</div>`))+(live?stage():'')
+if(live&&ids.length&&window.innerWidth>860){
+const area=app.querySelector('.cards'),stageBox=app.querySelector('.stage')
+const excess=Math.ceil(stageBox.getBoundingClientRect().bottom+window.scrollY-window.innerHeight)
+if(excess>0)area.style.height=Math.max(275,area.clientHeight-excess)+'px'
+}
 ids.forEach(v=>layout(duo(v)))
 }
 function layout(d){
