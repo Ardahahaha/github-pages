@@ -71,7 +71,11 @@ jobs:
               await p.locator('dialog .actions [data-a=close]').click();
               assert.equal(await p.locator('.place0 .who').count(),2);
               console.log('Placement manuel, égalités, correction et confidentialité validés');
-              await click('larger');await click('read:s114:1');await click('board');await click('cup');
+              await click('larger');
+              assert.equal(await p.locator('.active').count(),1);
+              await click('read:s114:1');assert.equal(await p.locator('.active').count(),0);
+              await click('read:s114:1');assert.equal(await p.locator('.active').count(),1);
+              await click('board');await click('cup');
               assert.equal(await p.locator('.active').count(),1);
               assert.match(await p.locator('#fs114').innerText(),/Verset 2/);
               await click('memory');assert.equal(await p.locator('.ar').count(),0);
