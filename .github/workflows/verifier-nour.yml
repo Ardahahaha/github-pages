@@ -27,7 +27,7 @@ jobs:
                 console.log('URL',r.url(),'HTTP',r.status(),await p.title());
                 assert.equal(r.status(),200);
                 await p.getByText('Pour mes parents',{exact:true}).waitFor();
-                if(!await p.evaluate(()=>document.querySelector('style').textContent.includes('winners:has')))await p.goto(url+'?v=podium3');
+                if(!await p.evaluate(()=>document.querySelector('style').textContent.includes('quizbox')))await p.goto(url+'?v=quiz4');
                 await p.locator('.stage').waitFor()
                 await p.evaluate(()=>document.fonts.ready);
               };
@@ -44,6 +44,30 @@ jobs:
               console.log('Tableau',JSON.stringify(await info()));
               assert.equal(await p.locator('article').count(),2);
               assert.equal(await p.locator('.block').count(),3);
+              await click('read:d0:0');
+              assert.equal(await p.locator('dialog .category').first().innerText(),'Les plus connues');
+              await click('sel:h0');assert.equal(await p.locator('#ph0').count(),1);
+              await click('swap:h0');await click('sel:d0');
+              await click('pick');await click('sel:h0');await click('sel:h1');await click('project');
+              assert.equal(await p.locator('article').count(),4);
+              for(const [width,height] of [[1280,720],[1920,1080],[1024,768],[1366,768]]){
+                await p.setViewportSize({width,height});await p.waitForTimeout(260);
+                const x=await info();console.log(JSON.stringify(x));
+                assert(x.podium<=height+1);assert(parseFloat(x.sizes[0])<parseFloat(x.sizes[1]));
+              }
+              await click('quiz');
+              for(let i=1;i<=15;i++){
+                assert.equal(await p.locator('.hand').count(),3);
+                assert.equal(await p.locator('.correct').count(),0);
+                assert.match(await p.locator('.qcount').innerText(),new RegExp('Question '+i+' sur'));
+                await p.keyboard.press('Space');assert.equal(await p.locator('.correct').count(),1);
+                await p.keyboard.press('ArrowRight');
+              }
+              await click('qnext');await click('qprev');await click('reveal');
+              await click('point');await click('close');
+              await click('cup');assert.equal(await p.locator('article').count(),4);
+              await click('swap:h0');await click('drop');assert.equal(await p.locator('article').count(),3);
+              console.log('Choix, quatre textes, quiz, navigation et retrait validés');
               await click('pick');await click('clear');
               await click('filter:dua');assert.equal(await p.locator('.choice').count(),8);
               await click('sel:d0');await click('filter:surah');
@@ -74,8 +98,8 @@ jobs:
               console.log('Placement manuel, égalités, correction et confidentialité validés');
               await click('larger');
               assert.equal(await p.locator('.active').count(),1);
-              await click('read:s114:1');assert.equal(await p.locator('.active').count(),0);
-              await click('read:s114:1');assert.equal(await p.locator('.active').count(),1);
+              await p.locator('[data-a="read:s114:1"]').click({modifiers:['Shift']});assert.equal(await p.locator('.active').count(),0);
+              await p.locator('[data-a="read:s114:1"]').click({modifiers:['Shift']});assert.equal(await p.locator('.active').count(),1);
               await click('board');await click('cup');
               assert.equal(await p.locator('.active').count(),1);
               assert.match(await p.locator('#fs114').innerText(),/Verset 2/);
