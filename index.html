@@ -224,7 +224,61 @@ dialog{padding-inline:15px}.actions button{font-size:.91rem;padding:9px}
 .winners:has(.winner+.winner){gap:2px}
 .cup .cards{gap:7px}
 }
-</style></head><body>
+
+.banner{width:100%;border-radius:0;text-align:left;justify-content:flex-start}
+.banner>.icon{margin-left:auto;background:#ffffffde;padding:7px;width:35px;height:35px;border-radius:11px;color:var(--color)}
+.banner:hover{filter:brightness(.97)}
+.category{margin:18px 0 0;padding:9px 14px;border-radius:10px;background:#f0edff;color:#5541bb;font-size:1.04rem}
+.cards .ar{font-size:.64em;line-height:1.72;font-weight:490;color:#43435e}
+.cards .phon{font-size:.79em;line-height:1.17;font-weight:840;letter-spacing:-.02em;text-wrap:balance}
+.cards .passage{gap:.06em;padding:.1em 0}
+.cards.n3,.cards.n4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vh,22px);--size:clamp(2rem,min(3.35vw,5dvh),4.6rem)}
+.cards.n3 article:last-child{grid-column:span 2}
+.cards .tone3{--color:#9e4272;--strong:#c05789;--light:#fff1f7}
+.tone3 .banner{background:linear-gradient(110deg,#ffedf5,#ffd4e9)}
+.cards:is(.n3,.n4) article{position:relative;border-radius:18px}
+.cards:is(.n3,.n4) .banner{min-height:42px;height:clamp(42px,5.6vh,60px);padding:4px 14px;gap:8px;max-height:none}
+.cards:is(.n3,.n4) .banner h2{font-size:clamp(1rem,1.3vw,1.6rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards:is(.n3,.n4) .banner b{font-size:.9rem}
+.cards:is(.n3,.n4) .banner small,.cards:is(.n3,.n4) .land{display:none}
+.cards:is(.n3,.n4) .banner .icon{margin:0;width:27px;height:27px;padding:4px}
+.cards:is(.n3,.n4) .foot:not(:empty){position:absolute;right:9px;top:0;height:clamp(42px,5.6vh,60px);padding:0;display:grid;align-items:center}
+.cards:is(.n3,.n4) .pages{font-size:.88rem;gap:7px}
+.cards:is(.n3,.n4) .pages button{width:31px;min-height:30px;padding:4px;background:#ffffffe3}
+.cards:is(.n3,.n4) .banner>div{max-width:calc(100% - 255px);min-width:0}
+.cards:is(.n3,.n4) .parts{padding:1px 2%}
+.cards:is(.n3,.n4) .passage{padding:0;gap:0}
+.cards:is(.n3,.n4) .ar{line-height:1.56}
+.quizbox{text-align:center;padding:clamp(18px,3.8vh,55px) 4%}
+.qcount{font-size:1.16rem;font-weight:850;color:#5843c5}
+progress{accent-color:#795adc;width:min(380px,80%);height:12px}
+.quizbox h2{font-size:clamp(2rem,3.25vw,4.6rem);margin:2.5vh auto 1vh;text-wrap:balance}
+.quizbox p{font-size:clamp(1.2rem,1.9vw,2.4rem);font-weight:710;margin-bottom:3vh}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.answer{border-radius:24px;padding:2.3vh 12px;font-size:clamp(1.6rem,2.5vw,3.6rem);font-weight:850;background:#efebff;color:#4f3ab7;line-height:1.2;overflow-wrap:anywhere;position:relative;text-wrap:balance}
+.answer:nth-child(2){color:#086962;background:#dbf7f0}.answer:nth-child(3){color:#894320;background:#ffedd9}
+.answer>div,.qbuttons{display:flex;align-items:center;justify-content:center;gap:1.2vw}
+.answer>div{margin-bottom:1.7vh}
+.hand{height:clamp(75px,13vh,168px)}
+.answer b{font-size:1.3em;background:white;border-radius:50%;width:1.45em;line-height:1.45}
+.answer.correct{background:#d8f8dd;box-shadow:inset 0 0 0 5px #19945c;color:#075e40}
+.correct .icon{position:absolute;right:15px;top:15px;background:#138356;color:white;border-radius:50%;padding:5px;width:36px;height:36px}
+.dim{opacity:.55}
+.qbuttons{margin-top:4vh}.qbuttons button{font-size:1.13rem}.qbuttons button:last-child{flex-direction:row-reverse}
+@media(min-width:861px) and (max-width:1160px){nav button{padding-inline:8px;font-size:.92rem}.head .dark span{display:none}.head .logo{font-size:1.5rem}.head nav{gap:0}.head button{gap:5px}}
+@media(max-width:860px){.cards:is(.n3,.n4) .banner .icon{display:none}.cards:is(.n3,.n4) .banner>div{max-width:calc(100% - 194px)}.cards:is(.n3,.n4) .pages{font-size:.75rem;gap:3px}.head nav button{min-width:0;font-size:.75rem}}
+@media(max-width:680px){
+.head nav button{font-size:clamp(.6rem,2.6vw,.76rem);padding:4px 1px!important}
+.cards:is(.n3,.n4){grid-template-columns:1fr;grid-template-rows:auto;--size:1.75rem}
+.cards:is(.n3,.n4) article{height:148px;grid-column:auto}
+.cards.n3 article:last-child{grid-column:auto}
+.cards .phon{font-size:.74em}.banner>.icon{height:28px;width:28px;padding:5px}
+.answers{grid-template-columns:1fr;gap:10px}
+.answer{display:flex;text-align:left;align-items:center;gap:12px;padding:12px;font-size:1.27rem;border-radius:16px}
+.answer>div{margin:0}.hand{height:55px}.answer b{text-align:center}.quizbox h2{font-size:1.5rem}.quizbox p{font-size:1rem}
+.qbuttons{flex-wrap:wrap;gap:8px;margin-top:18px}.qbuttons button{font-size:.92rem;padding:8px}
+.qbuttons .primary{order:-1;width:100%}.correct .icon{display:none}
+}</style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
@@ -284,7 +338,7 @@ const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s
 const id=()=>crypto.randomUUID?.()||'n'+Date.now()+Math.random().toString(36).slice(2)
 const key='nour.classe.v1'
 function initial(){
-return {version:1,edition:2,duas:[{"id":"d0","title":"Pour mes parents","ref":"Coran · Sourate 17, v. 24","parts":[["رَبِّ ارْحَمْهُمَا","Rabbi rḥamhoumâ"],["كَمَا رَبَّيَانِي صَغِيرًا","Kamâ rabbayânî ṣaghîrâ"]]},{"id":"d1","title":"Pour la facilité","ref":"Coran · Sourate 20, v. 25–26","parts":[["رَبِّ اشْرَحْ لِي صَدْرِي","Rabbi chraḥ lî ṣadrî"],["وَيَسِّرْ لِي أَمْرِي","Wa yassir lî amrî"]]},{"id":"d2","title":"Pour le savoir","ref":"Coran · Sourate 20, v. 114","parts":[["رَبِّ زِدْنِي عِلْمًا","Rabbi zidnî ʿilmâ"]]},{"id":"d4","title":"Rabbanâ âtinâ","ref":"Coran · Sourate 2, v. 201","parts":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً","Rabbanâ âtinâ fi d-dounyâ ḥasana"],["وَفِي الْآخِرَةِ حَسَنَةً","Wa fi l-âkhirati ḥasana"],["وَقِنَا عَذَابَ النَّارِ","Wa qinâ ʿadhâba n-nâr"]]},{"id":"h0","title":"Avant de manger","ref":"At-Tirmidhî · 1858","parts":[["بِسْمِ اللَّهِ","Bismillâh"]]},{"id":"h1","title":"Avant de dormir","ref":"Al-Boukhârî · 6324","parts":[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismika llâhoumma amoûtou wa aḥyâ"]]},{"id":"h2","title":"Au réveil","ref":"Al-Boukhârî · 6324","parts":[["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Al-ḥamdou lillâhi lladhî aḥyânâ"],["بَعْدَ مَا أَمَاتَنَا","Baʿda mâ amâtanâ"],["وَإِلَيْهِ النُّشُورُ","Wa ilayhi n-nouchoûr"]]},{"id":"h3","title":"La nuit du Destin","ref":"Ibn Mâjah · 3850","parts":[["اللَّهُمَّ إِنَّكَ عَفُوٌّ","Allâhoumma innaka ʿafouww"],["تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","Touḥibbou l-ʿafwa faʿfou ʿannî"]]},{"id":"s1","kind":"surah","title":"Al-Fatiha","ref":"Sourate 1 · 7 versets","parts":[["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Bismillâhi r-raḥmâni r-raḥîm"],["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","Al-ḥamdou lillâhi rabbi l-ʿâlamîn"],["ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Ar-raḥmâni r-raḥîm"],["مَـٰلِكِ يَوْمِ ٱلدِّينِ","Mâliki yawmi d-dîn"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyâka naʿboudou wa iyyâka nastaʿîn"],["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Ihdina ṣ-ṣirâṭa l-moustaqîm"],["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ","Ṣirâṭa lladhîna anʿamta ʿalayhim"],["غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","Ghayri l-maghḍoûbi ʿalayhim wa la ḍ-ḍâllîn"]],"labels":["1","2","3","4","5","6","7a","7b"]},{"id":"s103","kind":"surah","title":"Al-ʿAsr","ref":"Sourate 103 · 3 versets","parts":[["وَٱلْعَصْرِ","Wa l-ʿaṣr"],["إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ","Inna l-insâna lafî khousr"],["إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ","Illa lladhîna âmanoû wa ʿamilou ṣ-ṣâliḥâti"],["وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ","Wa tawâṣaw bi l-ḥaqqi wa tawâṣaw bi ṣ-ṣabr"]],"labels":["1","2","3a","3b"]},{"id":"s105","kind":"surah","title":"Al-Fil","ref":"Sourate 105 · 5 versets","parts":[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ","Alam tara kayfa faʿala rabbouka bi-aṣḥâbi l-fîl"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ","Alam yajʿal kaydahoum fî taḍlîl"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","Wa arsala ʿalayhim ṭayran abâbîl"],["تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ","Tarmîhim biḥijâratim min sijjîl"],["فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ","Fajaʿalahoum kaʿaṣfim ma’koûl"]],"labels":["1","2","3","4","5"]},{"id":"s106","kind":"surah","title":"Qouraych","ref":"Sourate 106 · 4 versets","parts":[["لِإِيلَـٰفِ قُرَيْشٍ","Li-îlâfi Qouraych"],["إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ","Îlâfihim riḥlata ch-chitâ’i wa ṣ-ṣayf"],["فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ","Falyaʿboudoû rabba hâdha l-bayt"],["ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ","Alladhî aṭʿamahoum min joûʿin wa âmanahoum min khawf"]],"labels":["1","2","3","4"]},{"id":"s107","kind":"surah","title":"Al-Maʿoun","ref":"Sourate 107 · 7 versets","parts":[["أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","Ara’ayta lladhî youkadhdhibou bi d-dîn"],["فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ","Fadhâlika lladhî yadouʿʿou l-yatîm"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ","Wa lâ yaḥouḍḍou ʿalâ ṭaʿâmi l-miskîn"],["فَوَيْلٌۭ لِّلْمُصَلِّينَ","Fawayloul lil-mouṣallîn"],["ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","Alladhîna houm ʿan ṣalâtihim sâhoûn"],["ٱلَّذِينَ هُمْ يُرَآءُونَ","Alladhîna houm yourâ’oûn"],["وَيَمْنَعُونَ ٱلْمَاعُونَ","Wa yamnaʿoûna l-mâʿoûn"]],"labels":["1","2","3","4","5","6","7"]},{"id":"s108","kind":"surah","title":"Al-Kawthar","ref":"Sourate 108 · 3 versets","parts":[["إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ","Innâ aʿṭaynâka l-kawthar"],["فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","Faṣalli lirabbika wanḥar"],["إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ","Inna châni’aka houwa l-abtar"]],"labels":["1","2","3"]},{"id":"s109","kind":"surah","title":"Al-Kafiroun","ref":"Sourate 109 · 6 versets","parts":[["قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ","Qoul yâ ayyouha l-kâfiroûn"],["لَآ أَعْبُدُ مَا تَعْبُدُونَ","Lâ aʿboudou mâ taʿboudoûn"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ","Wa lâ ana ʿâbidoum mâ ʿabadtoum"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["لَكُمْ دِينُكُمْ وَلِىَ دِينِ","Lakoum dînoukoum wa liya dîn"]],"labels":["1","2","3","4","5","6"]},{"id":"s110","kind":"surah","title":"An-Nasr","ref":"Sourate 110 · 3 versets","parts":[["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","Idhâ jâ’a naṣrou llâhi wa l-fatḥ"],["وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا","Wa ra’ayta n-nâsa yadkhouloûna fî dîni llâhi afwâjâ"],["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ","Fasabbiḥ biḥamdi rabbika wastaghfirhou"],["إِنَّهُۥ كَانَ تَوَّابًۢا","Innahoû kâna tawwâbâ"]],"labels":["1","2","3a","3b"]},{"id":"s111","kind":"surah","title":"Al-Masad","ref":"Sourate 111 · 5 versets","parts":[["تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ","Tabbat yadâ abî Lahabin wa tabb"],["مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ","Mâ aghnâ ʿanhou mâlouhoû wa mâ kasab"],["سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ","Sayaṣlâ nâran dhâta lahab"],["وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ","Wamra’atouhoû ḥammâlata l-ḥaṭab"],["فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ","Fî jîdihâ ḥabloum mim masad"]],"labels":["1","2","3","4","5"]},{"id":"s112","kind":"surah","title":"Al-Ikhlas","ref":"Sourate 112 · 4 versets","parts":[["قُلْ هُوَ ٱللَّهُ أَحَدٌ","Qoul houwa llâhou aḥad"],["ٱللَّهُ ٱلصَّمَدُ","Allâhou ṣ-ṣamad"],["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yoûlad"],["وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ","Wa lam yakoul-lahoû koufouwan aḥad"]],"labels":["1","2","3","4"]},{"id":"s113","kind":"surah","title":"Al-Falaq","ref":"Sourate 113 · 5 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","Qoul aʿoûdhou birabbi l-falaq"],["مِن شَرِّ مَا خَلَقَ","Min charri mâ khalaq"],["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min charri ghâsiqin idhâ waqab"],["وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ","Wa min charri n-naffâthâti fi l-ʿouqad"],["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min charri ḥâsidin idhâ ḥasad"]],"labels":["1","2","3","4","5"]},{"id":"s114","kind":"surah","title":"An-Nas","ref":"Sourate 114 · 6 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Qoul aʿoûdhou birabbi n-nâs"],["مَلِكِ ٱلنَّاسِ","Maliki n-nâs"],["إِلَـٰهِ ٱلنَّاسِ","Ilâhi n-nâs"],["مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","Min charri l-waswâsi l-khannâs"],["ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","Alladhî youwaswisou fî ṣoudoûri n-nâs"],["مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ","Mina l-jinnati wa n-nâs"]],"labels":["1","2","3","4","5","6"]}],kids:[],selected:['d0','s112'],first:true,zoom:0,manual:false,places:[[],[],[]]}
+return {version:1,edition:2,duas:[{"id":"d0","title":"Pour mes parents","ref":"Coran · Sourate 17, v. 24","parts":[["رَبِّ ارْحَمْهُمَا","Rabbi rḥamhoumâ"],["كَمَا رَبَّيَانِي صَغِيرًا","Kamâ rabbayânî ṣaghîrâ"]]},{"id":"d1","title":"Pour la facilité","ref":"Coran · Sourate 20, v. 25–26","parts":[["رَبِّ اشْرَحْ لِي صَدْرِي","Rabbi chraḥ lî ṣadrî"],["وَيَسِّرْ لِي أَمْرِي","Wa yassir lî amrî"]]},{"id":"d2","title":"Pour le savoir","ref":"Coran · Sourate 20, v. 114","parts":[["رَبِّ زِدْنِي عِلْمًا","Rabbi zidnî ʿilmâ"]]},{"id":"d4","title":"Rabbanâ âtinâ","ref":"Coran · Sourate 2, v. 201","parts":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً","Rabbanâ âtinâ fi d-dounyâ ḥasana"],["وَفِي الْآخِرَةِ حَسَنَةً","Wa fi l-âkhirati ḥasana"],["وَقِنَا عَذَابَ النَّارِ","Wa qinâ ʿadhâba n-nâr"]]},{"id":"h0","title":"Avant de manger","ref":"At-Tirmidhî · 1858","parts":[["بِسْمِ اللَّهِ","Bismillâh"]]},{"id":"h1","title":"Avant de dormir","ref":"Al-Boukhârî · 6324","parts":[["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismika llâhoumma amoûtou wa aḥyâ"]]},{"id":"h2","title":"Au réveil","ref":"Al-Boukhârî · 6324","parts":[["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Al-ḥamdou lillâhi lladhî aḥyânâ"],["بَعْدَ مَا أَمَاتَنَا","Baʿda mâ amâtanâ"],["وَإِلَيْهِ النُّشُورُ","Wa ilayhi n-nouchoûr"]]},{"id":"h3","title":"La nuit du Destin","ref":"Ibn Mâjah · 3850","parts":[["اللَّهُمَّ إِنَّكَ عَفُوٌّ","Allâhoumma innaka ʿafouww"],["تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","Touḥibbou l-ʿafwa faʿfou ʿannî"]]},{"id":"s1","kind":"surah","title":"Al-Fatiha","ref":"Sourate 1 · 7 versets","parts":[["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Bismillâhi r-raḥmâni r-raḥîm"],["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","Al-ḥamdou lillâhi rabbi l-ʿâlamîn"],["ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Ar-raḥmâni r-raḥîm"],["مَـٰلِكِ يَوْمِ ٱلدِّينِ","Mâliki yawmi d-dîn"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyâka naʿboudou wa iyyâka nastaʿîn"],["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Ihdina ṣ-ṣirâṭa l-moustaqîm"],["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ","Ṣirâṭa lladhîna anʿamta ʿalayhim"],["غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","Ghayri l-maghḍoûbi ʿalayhim wa la ḍ-ḍâllîn"]],"labels":["1","2","3","4","5","6","7a","7b"]},{"id":"s103","kind":"surah","title":"Al-ʿAsr","ref":"Sourate 103 · 3 versets","parts":[["وَٱلْعَصْرِ","Wa l-ʿaṣr"],["إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ","Inna l-insâna lafî khousr"],["إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ","Illa lladhîna âmanoû wa ʿamilou ṣ-ṣâliḥâti"],["وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ","Wa tawâṣaw bi l-ḥaqqi wa tawâṣaw bi ṣ-ṣabr"]],"labels":["1","2","3a","3b"]},{"id":"s105","kind":"surah","title":"Al-Fil","ref":"Sourate 105 · 5 versets","parts":[["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ","Alam tara kayfa faʿala rabbouka bi-aṣḥâbi l-fîl"],["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ","Alam yajʿal kaydahoum fî taḍlîl"],["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","Wa arsala ʿalayhim ṭayran abâbîl"],["تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ","Tarmîhim biḥijâratim min sijjîl"],["فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ","Fajaʿalahoum kaʿaṣfim ma’koûl"]],"labels":["1","2","3","4","5"]},{"id":"s106","kind":"surah","title":"Qouraych","ref":"Sourate 106 · 4 versets","parts":[["لِإِيلَـٰفِ قُرَيْشٍ","Li-îlâfi Qouraych"],["إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ","Îlâfihim riḥlata ch-chitâ’i wa ṣ-ṣayf"],["فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ","Falyaʿboudoû rabba hâdha l-bayt"],["ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ","Alladhî aṭʿamahoum min joûʿin wa âmanahoum min khawf"]],"labels":["1","2","3","4"]},{"id":"s107","kind":"surah","title":"Al-Maʿoun","ref":"Sourate 107 · 7 versets","parts":[["أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ","Ara’ayta lladhî youkadhdhibou bi d-dîn"],["فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ","Fadhâlika lladhî yadouʿʿou l-yatîm"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ","Wa lâ yaḥouḍḍou ʿalâ ṭaʿâmi l-miskîn"],["فَوَيْلٌۭ لِّلْمُصَلِّينَ","Fawayloul lil-mouṣallîn"],["ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","Alladhîna houm ʿan ṣalâtihim sâhoûn"],["ٱلَّذِينَ هُمْ يُرَآءُونَ","Alladhîna houm yourâ’oûn"],["وَيَمْنَعُونَ ٱلْمَاعُونَ","Wa yamnaʿoûna l-mâʿoûn"]],"labels":["1","2","3","4","5","6","7"]},{"id":"s108","kind":"surah","title":"Al-Kawthar","ref":"Sourate 108 · 3 versets","parts":[["إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ","Innâ aʿṭaynâka l-kawthar"],["فَصَلِّ لِرَبِّكَ وَٱنْحَرْ","Faṣalli lirabbika wanḥar"],["إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ","Inna châni’aka houwa l-abtar"]],"labels":["1","2","3"]},{"id":"s109","kind":"surah","title":"Al-Kafiroun","ref":"Sourate 109 · 6 versets","parts":[["قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ","Qoul yâ ayyouha l-kâfiroûn"],["لَآ أَعْبُدُ مَا تَعْبُدُونَ","Lâ aʿboudou mâ taʿboudoûn"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ","Wa lâ ana ʿâbidoum mâ ʿabadtoum"],["وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ","Wa lâ antoum ʿâbidoûna mâ aʿboud"],["لَكُمْ دِينُكُمْ وَلِىَ دِينِ","Lakoum dînoukoum wa liya dîn"]],"labels":["1","2","3","4","5","6"]},{"id":"s110","kind":"surah","title":"An-Nasr","ref":"Sourate 110 · 3 versets","parts":[["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","Idhâ jâ’a naṣrou llâhi wa l-fatḥ"],["وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا","Wa ra’ayta n-nâsa yadkhouloûna fî dîni llâhi afwâjâ"],["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ","Fasabbiḥ biḥamdi rabbika wastaghfirhou"],["إِنَّهُۥ كَانَ تَوَّابًۢا","Innahoû kâna tawwâbâ"]],"labels":["1","2","3a","3b"]},{"id":"s111","kind":"surah","title":"Al-Masad","ref":"Sourate 111 · 5 versets","parts":[["تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ","Tabbat yadâ abî Lahabin wa tabb"],["مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ","Mâ aghnâ ʿanhou mâlouhoû wa mâ kasab"],["سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ","Sayaṣlâ nâran dhâta lahab"],["وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ","Wamra’atouhoû ḥammâlata l-ḥaṭab"],["فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ","Fî jîdihâ ḥabloum mim masad"]],"labels":["1","2","3","4","5"]},{"id":"s112","kind":"surah","title":"Al-Ikhlas","ref":"Sourate 112 · 4 versets","parts":[["قُلْ هُوَ ٱللَّهُ أَحَدٌ","Qoul houwa llâhou aḥad"],["ٱللَّهُ ٱلصَّمَدُ","Allâhou ṣ-ṣamad"],["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yoûlad"],["وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ","Wa lam yakoul-lahoû koufouwan aḥad"]],"labels":["1","2","3","4"]},{"id":"s113","kind":"surah","title":"Al-Falaq","ref":"Sourate 113 · 5 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ","Qoul aʿoûdhou birabbi l-falaq"],["مِن شَرِّ مَا خَلَقَ","Min charri mâ khalaq"],["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min charri ghâsiqin idhâ waqab"],["وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ","Wa min charri n-naffâthâti fi l-ʿouqad"],["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min charri ḥâsidin idhâ ḥasad"]],"labels":["1","2","3","4","5"]},{"id":"s114","kind":"surah","title":"An-Nas","ref":"Sourate 114 · 6 versets","parts":[["قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Qoul aʿoûdhou birabbi n-nâs"],["مَلِكِ ٱلنَّاسِ","Maliki n-nâs"],["إِلَـٰهِ ٱلنَّاسِ","Ilâhi n-nâs"],["مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ","Min charri l-waswâsi l-khannâs"],["ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","Alladhî youwaswisou fî ṣoudoûri n-nâs"],["مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ","Mina l-jinnati wa n-nâs"]],"labels":["1","2","3","4","5","6"]}],kids:[],selected:['d0','d1'],first:true,zoom:0,manual:false,places:[[],[],[]]}
 }
 function upgrade(x){
 if(x.edition!==2){
@@ -323,26 +377,58 @@ const btn=(act,label,ic='',cls='',title='',disabled=false)=>`<button type="butto
 const duo=i=>db.duas.find(d=>d.id===i)
 const kid=i=>db.kids.find(k=>k.id===i)
 function name(k){const twins=db.kids.filter(p=>fold(p.first)===fold(k.first));return esc(db.first?k.first+(twins.length>1?' · '+(twins.indexOf(k)+1):''):k.first+' '+k.last)}
+paths.quiz='M9 8a3 3 0 1 1 4 3c-1 .4-1 1-1 2M12 17v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'
+const deck=[
+['Que dit-on avant de manger ?','Bismillâh','Rabbi zidnî ʿilmâ','Qoul houwa llâhou aḥad',0],
+['Quelle sourate commence par « Qoul houwa llâhou aḥad » ?','An-Nas','Al-Ikhlas','Al-Falaq',1],
+['Complète « Rabbi zidnî… »','amrî','ṣadrî','ʿilmâ',2],
+['Quand récite-t-on « Bismika llâhoumma amoûtou wa aḥyâ » ?','Au réveil','Avant de dormir','Avant de manger',1],
+['Combien de versets compte Al-Fatiha ?','7','5','3',0],
+['Quelle sourate commence par « Qoul aʿoûdhou birabbi n-nâs » ?','Al-Kawthar','Al-Fil','An-Nas',2],
+['Que demande-t-on avec « Rabbi zidnî ʿilmâ » ?','Plus de temps','Plus de savoir','Plus de force',1],
+['Quel passage vient après « Lam yalid » ?','Wa lam yoûlad','Maliki n-nâs','Wa l-ʿaṣr',0],
+['Quelle sourate a trois versets ?','Al-Ikhlas','Al-Falaq','Al-Kawthar',2],
+['Pour qui récite-t-on « Rabbi rḥamhoumâ kamâ rabbayânî ṣaghîrâ » ?','Mes amis','Mes parents','Mes voisins',1],
+['Quel verset suit « Qoul aʿoûdhou birabbi l-falaq » ?','Min charri mâ khalaq','Allâhou ṣ-ṣamad','Ilâhi n-nâs',0],
+['Quand récite-t-on « Al-ḥamdou lillâhi lladhî aḥyânâ… » ?','Avant de dormir','Avant de manger','Au réveil',2],
+['Quelle sourate ouvre le Coran ?','Al-Fatiha','Al-Masad','An-Nas',0],
+['Complète « Wa yassir lî… »','ʿilmâ','amrî','ṣaghîrâ',1],
+['Quelle est la dernière sourate du Coran ?','Al-Falaq','Al-Ikhlas','An-Nas',2]]
+let slide=0,revealed=false,slot=null
+function fingers(n){
+const top=[12,5,16]
+return '<svg class="hand" viewBox="0 0 92 100" aria-hidden="true"><g fill="#ffda91" stroke="#794923" stroke-width="3" stroke-linejoin="round">'+top.map((y,i)=>'<rect x="'+(25+i*15)+'" y="'+(i<n?y:42)+'" width="15" height="'+(65-(i<n?y:42))+'" rx="7.5"/>').join('')+'<rect x="70" y="46" width="14" height="24" rx="7"/><path d="M25 51v5L15 43C6 35 0 45 6 54l19 29q7 12 23 12h10q26 0 26-31v-5H25" stroke-linecap="round"/><path d="M25 56q16 4 16 17" fill="none"/></g></svg>'
+}
+function quiz(){
+const q=deck[slide]
+app.innerHTML=heading('Quiz',btn('point','Attribuer un point','star','primary'))+`<section class="quizbox panel"><div class="qcount">Question ${slide+1} sur ${deck.length}</div><progress max="${deck.length}" value="${slide+1}"></progress><h2>${esc(q[0])}</h2><p aria-live="polite">${revealed?'Bonne réponse · '+(q[4]+1)+' — '+esc(q[q[4]+1]):'Montre 1, 2 ou 3 doigts pour répondre.'}</p><div class="answers">${q.slice(1,4).map((ans,i)=>`<div class="answer ${revealed?(i===q[4]?'correct':'dim'):''}"><div>${fingers(i+1)}<b>${i+1}</b></div>${esc(ans)}${revealed&&i===q[4]?icon('check'):''}</div>`).join('')}</div><div class="qbuttons">${btn('qprev','Précédente','prev','paper','',!slide)}${btn('reveal',revealed?'Masquer':'Voir la réponse',revealed?'hide':'eye','primary')}${btn('qnext',slide===deck.length-1?'Recommencer':'Suivante','next','paper')}</div></section>`
+}
+function slideBy(n){slide=Math.max(0,(slide+n)%deck.length);revealed=false;quiz()}
+function change(v){
+const prev=db.selected[slot],other=db.selected.indexOf(v)
+if(other>=0&&slot!==other)db.selected[other]=prev
+db.selected[slot]=v;slot=null;modal.close();save();board()
+}
 function navBar(){
 nav.innerHTML=`<div class="head"><button data-a="board" class="logo">${logo}Nour</button>
-<nav>${[['board','Tableau'],['book','Bibliothèque'],['users','Ma classe'],['cup','Podium']].map(([k,t])=>btn(k,t,k,view===k?'current':'')).join('')}</nav>
+<nav>${[['board','Tableau'],['book','Bibliothèque'],['users','Ma classe'],['cup','Podium'],['quiz','Quiz']].map(([k,t])=>btn(k,t,k,view===k?'current':'')).join('')}</nav>
 <div class="row">${btn('settings','','gear','square','Réglages et sauvegarde')}${btn('fullscreen','<span>'+(document.fullscreenElement?'Quitter':'Plein écran')+'</span>',document.fullscreenElement?'exit':'full','dark','Plein écran ou retour')}</div></div>`
 }
 const heading=(title,actions)=>`<div class="heading"><h1>${title}${glint}</h1><div class="row">${actions}</div></div>`
 const empty=(ic,title,subtitle,act)=>`<div class="empty panel">${icon(ic)}<h2>${title}</h2><p>${subtitle}</p>${act}</div>`
-const cap=()=>window.innerWidth<1050?2:3
+const cap=()=>4
 const groups=()=>Math.ceil(db.selected.length/cap())
 const pages=(left,right,current,total,desc)=>`<div class="pages">${btn(left,'','prev','square',desc+' · précédent',current===0)}${current+1} / ${total}${btn(right,'','next','square',desc+' · suivant',current>=total-1)}</div>`
 function board(){
 group=Math.min(group,Math.max(0,groups()-1))
 const ids=db.selected.slice(group*cap(),(group+1)*cap())
 const live=view==='cup'
-const pick=btn('pick','Choisir les textes','book','paper')
+const pick=btn('pick',db.selected.length<4?'Ajouter un texte':'Choisir les textes',db.selected.length<4?'plus':'book','paper')
 app.innerHTML=heading(live?'Podium':'Récitation',(live?btn('mode',db.manual?'Placement libre':'Par points','cup','mode',db.manual?'Revenir au classement par points':'Placer les noms sur le podium'):'')+(groups()>1?pages('back','forward',group,groups(),'Groupe'):'')+pick+(live?topControls():''))+
 (!ids.length?empty('book','Le tableau est libre','Choisissez des douas et des sourates à réciter.',btn('book','Bibliothèque','book','primary')):
 `<section class="cards n${ids.length}" style="--zoom:${Math.pow(1.16,db.zoom)}">${ids.map((v,i)=>{
 const d=duo(v)
-return `<article class="panel tone${i}"><div class="banner">${banner(i)}<b>${group*cap()+i+1}</b><div><h2>${esc(d.title)}</h2><small>${esc(d.ref)}</small></div></div><div class="parts" id="p${v}"></div><div class="foot" id="f${v}"></div></article>`
+return `<article class="panel tone${i}"><button class="banner" data-a="swap:${v}" title="Changer de texte">${banner(i)}<b>${group*cap()+i+1}</b><div><h2>${esc(d.title)}</h2><small>${esc(d.ref)}</small></div>${icon('book')}</button><div class="parts" id="p${v}"></div><div class="foot" id="f${v}"></div></article>`
 }).join('')}</section>`+(live?'':`<div class="tools panel"><div class="row">${btn('smaller','A−','','letter','Réduire le texte',db.zoom<=-2)}${btn('larger','A+','','letter','Agrandir le texte',db.zoom>=6)}</div><i></i>
 ${btn('memory',memory?'Afficher tout':'Par cœur',memory?'eye':'hide',memory?'current':'')}${btn('point','Attribuer un point','star','primary')}</div>`))+(live?stage():'')
 if(live&&ids.length&&window.innerWidth>860){
@@ -363,7 +449,7 @@ return `<button class="passage ${ref===active?'active':''}" data-a="read:${ref}"
 const count=Math.min(d.parts.length-pos,3)
 el.innerHTML=d.parts.slice(pos,pos+count).map((p,i)=>fragment(p,pos+i)).join('')
 foot.innerHTML=''
-let single=d.parts.length>1&&(d.kind==='surah'||el.scrollHeight>el.clientHeight+2||d.parts.length>count||pos>0)
+let single=d.parts.length>1&&(db.selected.length>=3||d.kind==='surah'||el.scrollHeight>el.clientHeight+2||d.parts.length>count||pos>0)
 if(single&&pos===0&&active.startsWith(d.id+":")&&Number(active.split(":")[1])>0){positions[d.id]=Number(active.split(":")[1]);return layout(d)}
 if(single){
 el.innerHTML=fragment(d.parts[pos],pos)
@@ -376,11 +462,13 @@ if(memory&&!shown.has(d.id+':'+(pos+i)))block.innerHTML='<span class="reveal">'+
 function main(){
 navBar();app.className=view
 if(view==='board'||view==='cup')board()
+if(view==='quiz')quiz()
 if(view==='book')library()
 if(view==='users')roster()
 }
 const search=ph=>`<label class="search">${icon('search')}<input id="q" placeholder="${ph}" aria-label="${ph}" value="${esc(query)}" autocomplete="off"></label>`
 function library(){
+slot=null
 app.innerHTML=heading('Bibliothèque',btn('newdua','Ajouter une doua','plus','primary'))+
 `<section class="panel sheet">${search('Rechercher par titre, arabe ou phonétique')}${filters()}<div id="list"></div></section><div class="tools panel">${btn('clear','Tout retirer','','', '',!selection.length)}${btn('project','Projeter ('+selection.length+')','board','primary','',!selection.length)}</div>`
 duaList()
@@ -388,12 +476,17 @@ duaList()
 function duaList(){
 const match=t=>fold(t).replace(/[ʿ’'ـٱ]/g,c=>c==='ٱ'?'ا':'').replace(/[^a-z0-9\u0600-\u06ff]/g,'')
 const found=db.duas.filter(d=>(filter==='all'||filter===(d.kind==='surah'?'surah':'dua'))&&match([d.title,d.ref,...d.parts.flat()].join(' ')).includes(match(query)))
-$('#list').innerHTML=found.map(d=>{
+const fav=['h0','h1','d2','d0','d4']
+const category=d=>d.kind==='surah'?2:fav.includes(d.id)?0:1
+found.sort((a,b)=>category(a)-category(b)||(category(a)===0?fav.indexOf(a.id)-fav.indexOf(b.id):0))
+$('#list').innerHTML=found.map((d,i)=>{
+const label=i&&category(found[i-1])===category(d)?'':'<h3 class="category">'+['Les plus connues','Autres douas','Sourates courtes'][category(d)]+'</h3>'
 const index=selection.indexOf(d.id)
-return `<div class="line"><button data-a="sel:${d.id}" class="choice" aria-pressed="${index>=0}"><span class="box">${index<0?'':index+1}</span><span>${esc(d.title)}<small>${esc(d.ref||d.parts[0][1])}</small></span></button>${d.kind==='surah'||modal.open?'':btn('editdua:'+d.id,'','edit','square','Modifier « '+d.title+' »')}</div>`
+return label+`<div class="line"><button ${slot===null&&selection.length>=4&&index<0?"disabled":""} data-a="sel:${d.id}" class="choice" aria-pressed="${index>=0}"><span class="box">${index<0?'':index+1}</span><span>${esc(d.title)}<small>${esc(d.ref||d.parts[0][1])}</small></span></button>${d.kind==='surah'||modal.open?'':btn('editdua:'+d.id,'','edit','square','Modifier « '+d.title+' »')}</div>`
 }).join('')||'<p>Aucun texte trouvé.</p>'
-$('[data-a=project]').innerHTML=icon(destination())+(destination()==='cup'?'Afficher au podium':'Projeter')+' ('+selection.length+')'
-$('[data-a=project]').disabled=!selection.length
+if(slot!==null)return
+$('[data-a=project]').innerHTML=icon(destination())+(destination()==='cup'?'Afficher au podium':'Projeter')+' ('+selection.length+'/4)'
+$('[data-a=project]').disabled=!selection.length||selection.length>4
 $('[data-a=clear]').disabled=!selection.length
 }
 function dialog(title,content){
@@ -402,10 +495,11 @@ if(!modal.open)modal.showModal()
 modal.scrollTop=0
 modal.querySelector('input:not([type=checkbox])')?.focus()
 }
-function pick(){
+function pick(v){
+slot=v?db.selected.indexOf(v):null
 selection=[...db.selected];query=''
 filter='all'
-dialog('Bibliothèque',search('Chercher une doua ou une sourate')+filters()+'<div id="list"></div><div class="actions">'+btn('clear','Tout retirer')+btn('project','Projeter','board','primary')+'</div>')
+dialog(v?'Remplacer « '+esc(duo(v).title)+' »':'Bibliothèque',search('Chercher une doua ou une sourate')+filters()+'<div id="list"></div><div class="actions">'+(v?btn('drop','Retirer du tableau','minus','danger','',selection.length<=1):btn('clear','Tout retirer')+btn('project','Projeter','board','primary'))+'</div>')
 duaList()
 }
 function field(title,key,val='',max=60,opt=false){return `<label>${title}<input name="${key}" maxlength="${max}" value="${esc(val)}" ${opt?'':'required'} autocomplete="off"></label>`}
@@ -439,7 +533,7 @@ $('#kids').innerHTML=set.map(k=>`<div class="line"><strong>${name(k)}</strong><d
 }
 function point(){
 query=''
-dialog('Attribuer un point',db.kids.length?search('Chercher un élève')+'<div id="kids"></div><div class="actions">'+btn('newkid','Inscrire','plus')+(view==='cup'?btn('close','Reprendre','check','primary'):btn('cup','Podium','cup','primary'))+'</div>':'<p>Inscrivez votre premier élève avant de lui attribuer un point.</p>'+btn('newkid','Ajouter un élève','plus','primary'))
+dialog('Attribuer un point',db.kids.length?search('Chercher un élève')+'<div id="kids"></div><div class="actions">'+btn('newkid','Inscrire','plus')+((view==='cup'||view==='quiz')?btn('close','Reprendre','check','primary'):btn('cup','Podium','cup','primary'))+'</div>':'<p>Inscrivez votre premier élève avant de lui attribuer un point.</p>'+btn('newkid','Ajouter un élève','plus','primary'))
 if(db.kids.length)kidList()
 }
 function ranks(){
@@ -489,7 +583,7 @@ function destination(){
 return view==='cup'||view==='book'&&from==='cup'?'cup':'board'
 }
 function settings(){
-dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Les homonymes sont numérotés dans l’ordre d’inscription.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un passage pour le mettre en évidence. En mode « Par cœur », cliquez pour le révéler. Les flèches du clavier changent de passage dans la doua active.</p><p>Les douas proviennent du Coran et de hadiths. Les sourates suivent les versets numérotés. Récitez la basmala avant de commencer, sauf pour Al-Fatiha où elle est déjà affichée. La phonétique aide à suivre la voix du professeur. Les accents circonflexes indiquent une voyelle longue, ḥ correspond à ح, ṣ à ص et ʿ à ع.</p>')
+dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Les homonymes sont numérotés dans l’ordre d’inscription.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un texte pour le remplacer. Maj + clic souligne le passage. Dans le quiz, les flèches changent de question et la barre espace affiche la réponse. En mode « Par cœur », cliquez pour le révéler. Les flèches du clavier changent de passage dans la doua active.</p><p>Les douas proviennent du Coran et de hadiths. Les sourates suivent les versets numérotés. Récitez la basmala avant de commencer, sauf pour Al-Fatiha où elle est déjà affichée. La phonétique aide à suivre la voix du professeur. Les accents circonflexes indiquent une voyelle longue, ḥ correspond à ح, ṣ à ص et ʿ à ع.</p>')
 }
 let pending
 function ask(title,msg,act,fn){
@@ -514,7 +608,7 @@ if(t==='dua'){
 const parts=[...f.querySelectorAll('.pair')].map(p=>[...p.querySelectorAll('textarea')].map(a=>a.value.trim()))
 const d={title:val('title'),ref:val('ref'),parts}
 if(v){Object.assign(duo(v),d);delete positions[v];active='';shown.clear()}
-else{d.id=id();db.duas.unshift(d);selection.push(d.id)}
+else{d.id=id();db.duas.unshift(d);if(selection.length<4)selection.push(d.id)}
 query=''
 }else{
 const k={first:val('first'),last:val('last')}
@@ -556,7 +650,7 @@ case 'mark':mark(v);break
 case 'auto':case 'apply':db.manual=a==='apply';if(db.manual)db.places=plan;save();modal.close();board();break
 case 'win':kid(v).score++;save();board();break
 case 'filter':filter=v;$('#filters').innerHTML=filterButtons();duaList();break
-case 'board':case 'book':case 'cup':case 'users':go(a);break
+case 'quiz':case 'board':case 'book':case 'cup':case 'users':go(a);break
 case 'fullscreen':
 try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Pour le plein écran, utilisez F11 dans le navigateur.')}break
 case 'close':modal.close();break
@@ -564,13 +658,19 @@ case 'confirm':modal.close();pending();pending=null;break
 case 'smaller':case 'larger':db.zoom+=a==='larger'?1:-1;save();board();break
 case 'memory':memory=!memory;shown.clear();active='';board();break
 case 'read':{
+if(!memory&&!e.shiftKey){pick(v);break}
 const ref=v+':'+i
 if(memory){if(shown.has(ref))shown.delete(ref);else shown.add(ref)}
 active=active===ref?'':ref;board();break}
 case 'next':case 'prev':turn(v,a==='next'?1:-1);break
 case 'back':case 'forward':group+=a==='forward'?1:-1;board();break
 case 'pick':pick();break
-case 'sel':selection=selection.includes(v)?selection.filter(x=>x!==v):[...selection,v];duaList();break
+case 'swap':pick(v);break
+case 'drop':db.selected.splice(slot,1);slot=null;save();modal.close();board();break
+case 'qprev':slideBy(-1);break
+case 'qnext':slideBy(1);break
+case 'reveal':revealed=!revealed;quiz();break
+case 'sel':if(slot!==null){change(v);break}selection=selection.includes(v)?selection.filter(x=>x!==v):[...selection,v];duaList();break
 case 'clear':selection=[];duaList();break
 case 'project':
 if(selection.join()!==db.selected.join()){group=0;positions=Object.create(null);active='';shown.clear();memory=false}
@@ -600,6 +700,9 @@ link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/j
 }
 })
 document.addEventListener('keydown',e=>{
+if(!modal.open&&view==='quiz'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slideBy(e.key==='ArrowRight'?1:-1)}
+if(e.key===' '){e.preventDefault();if(!e.repeat){revealed=!revealed;quiz()}}return}
 if(modal.open||(view!=='board'&&view!=='cup')||e.ctrlKey||e.metaKey||e.altKey)return
 if(['ArrowLeft','ArrowRight'].includes(e.key)){
 const v=active.split(':')[0],d=($('#f'+(v||'none'))?.children.length?v:document.querySelector('.foot:not(:empty)')?.id.slice(1))
