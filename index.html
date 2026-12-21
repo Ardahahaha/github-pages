@@ -548,14 +548,14 @@ return `<label class="privacy"><input type="checkbox" id="privacy" ${db.first?'c
 }
 function roster(){
 app.innerHTML=heading('Ma classe',btn('bulk','Ajouter plusieurs','users','paper')+btn('newkid','Ajouter un élève','plus','primary'))+
-(db.kids.length?`<div class="panel sheet"><div class="split">${search('Chercher un élève')}${privacy()}</div><div id="kids"></div><div class="actions">${btn('rules','Règles XP','gear','paper')}${btn('reset','Remettre les scores à zéro','','danger')}${btn('cup','Podium','cup','primary')}</div></div>`:empty('users','Qui participe au cours ?','Les noms et les scores restent dans ce navigateur.',btn('newkid','Inscrire le premier élève','plus','primary')))
+(db.kids.length?`<div class="panel sheet"><div class="split">${search('Chercher un élève')}${privacy()}</div><div id="kids"></div><div class="actions">${btn('rules','Règles XP','gear','paper')}${btn('clearall','Vider la classe','trash','danger')}${btn('reset','Remettre les scores à zéro','','danger')}${btn('cup','Podium','cup','primary')}</div></div>`:empty('users','Qui participe au cours ?','Les noms et les scores restent dans ce navigateur.',btn('newkid','Inscrire le premier élève','plus','primary')))
 if(db.kids.length)kidList()
 }
 function kidList(){
 const set=db.kids.filter(k=>fold(k.first+(db.first?'':' '+k.last)).includes(fold(query))).sort((a,b)=>a.first.localeCompare(b.first,'fr'))
 const host=$('#kids'),compact=modal.contains(host)
 host.innerHTML=set.map(k=>{const L=lvl(k),pc=Math.min(100,Math.round((L.xp-L.from)/(L.to-L.from)*100)),n=(k.learned||[]).filter(v=>duo(v)).length
-return `<div class="line"><div class="who2"><strong>${name(k)}</strong><span class="lv">Niv. ${L.l} · ${L.name}</span>${compact?'':`<div class="xpbar" title="${L.xp-L.from} / ${L.to-L.from} XP"><i style="width:${pc}%"></i></div><small>${L.xp} XP · ${n} texte${n>1?'s':''} appris</small>`}</div><div class="row">${compact?'':btn('learn:'+k.id,'Appris','book','paper','Textes appris par '+k.first)}${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}${compact?'':btn('editkid:'+k.id,'','edit','square','Modifier '+k.first)}</div></div>`}).join('')||'<p>Aucun élève trouvé.</p>'
+return `<div class="line"><div class="who2"><strong>${name(k)}</strong><span class="lv">Niv. ${L.l} · ${L.name}</span>${compact?'':`<div class="xpbar" title="${L.xp-L.from} / ${L.to-L.from} XP"><i style="width:${pc}%"></i></div><small>${L.xp} XP · ${n} texte${n>1?'s':''} appris</small>`}</div><div class="row">${compact?'':btn('learn:'+k.id,'Appris','book','paper','Textes appris par '+k.first)}${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}${compact?'':btn('editkid:'+k.id,'','edit','square','Modifier '+k.first)+btn('del:kid:'+k.id,'','trash','square','Supprimer '+k.first)}</div></div>`}).join('')||'<p>Aucun élève trouvé.</p>'
 }
 function learnDialog(v){
 const k=kid(v),L=k.learned||[],top=modal.scrollTop,lv=lvl(k)
@@ -740,6 +740,7 @@ save();main()
 });break
 case 'point':point();break
 case 'bulk':bulkDialog();break
+case 'clearall':ask('Vider la classe ?','Les '+db.kids.length+' élèves, leurs points, leurs XP et leurs niveaux seront supprimés. Cette action est définitive.','Tout supprimer',()=>{db.kids=[];db.places=[[],[],[]];db.manual=false;save();main()});break
 case 'rules':rulesDialog();break
 case 'learn':learnDialog(v);break
 case 'tog':{const k=kid(v),d=duo(i),w=worth(d);if(!k.learned)k.learned=[]
