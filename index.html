@@ -633,6 +633,7 @@ modal.close();query='';filter='all';if(view==='cup'||view==='board')from=view;vi
 if(to==='book')selection=[...db.selected]
 main();window.scrollTo(0,0)
 }
+modal.addEventListener('close',()=>{if(view==='users'&&$('#kids'))kidList()})
 document.addEventListener('submit',e=>{
 e.preventDefault()
 const f=e.target,t=f.dataset.type,v=f.dataset.id,vals=new FormData(f)
@@ -742,7 +743,7 @@ case 'rules':rulesDialog();break
 case 'learn':learnDialog(v);break
 case 'tog':{const k=kid(v),d=duo(i),w=worth(d);if(!k.learned)k.learned=[]
 if(k.learned.includes(d.id)){k.learned=k.learned.filter(x=>x!==d.id);grant(k,-w.xp,-w.pts)}else{k.learned.push(d.id);grant(k,w.xp,w.pts)}
-save();learnDialog(v);if(view==='users')kidList();break}
+save();learnDialog(v);break}
 case 'add':case 'sub':{
 const k=kid(v);grant(k,(a==='add'?1:-1)*R().point,a==='add'?1:-1);save();kidList()
 if(view==='cup')podium()
