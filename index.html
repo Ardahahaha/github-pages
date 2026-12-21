@@ -829,34 +829,34 @@ g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0
 const sJump=()=>snd(420,.16,'triangle',.08,380),sStar=()=>{snd(880,.07,'sine',.06);setTimeout(()=>snd(1320,.09,'sine',.05),60)},sHit=()=>snd(160,.25,'sawtooth',.08,-90)
 const sGood=()=>[523,659,784,1046].forEach((q,i)=>setTimeout(()=>snd(q,.14,'triangle',.07),i*90)),sBad=()=>{snd(220,.25,'square',.05,-60)}
 
-const css=`.gamebox{position:relative;width:min(100%,1100px);margin:8px auto 0;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#1b2358;box-shadow:0 14px 40px #35276d38;touch-action:none;user-select:none;-webkit-user-select:none}
+const css=`.gamebox{position:relative;width:min(100%,1100px,calc((100dvh - 190px) * 16 / 9));min-width:320px;margin:8px auto 0;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#1b2358;box-shadow:0 14px 40px #35276d38;touch-action:none;user-select:none;-webkit-user-select:none;container-type:size}
 .gamebox canvas{display:block;width:100%;height:100%}
-.gov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:3%;text-align:center;color:#fff;background:linear-gradient(#1b1f5acc,#2b2a7acc);overflow:auto}
-.gov.clear{background:none;pointer-events:none;justify-content:flex-end;padding-bottom:3%}.gov.clear *{pointer-events:auto}
-.gov h2{margin:0;font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em}
-.gov .ar{font-family:Naskh,serif;font-size:clamp(1.3rem,3vw,2rem);color:#ffd76a;line-height:1.3}
-.gov p{margin:0;font-weight:700;font-size:clamp(.85rem,1.7vw,1.15rem);max-width:640px}
-.gov .big{font-size:clamp(1.1rem,2.4vw,1.6rem);padding:.7em 1.8em;border-radius:99px;background:linear-gradient(#ffd76a,#f0a92c);color:#3b2605;font-weight:900;box-shadow:0 5px 0 #b97a14,0 10px 22px #0004;border:0;cursor:pointer}
+.gov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh;padding:2cqh 3cqw;text-align:center;color:#fff;background:linear-gradient(#1b1f5ae6,#2b2a7ae6);overflow:hidden}
+.gov.clear{background:none;pointer-events:none;justify-content:flex-end;padding-bottom:3cqh}.gov.clear *{pointer-events:auto}
+.gov h2{margin:0;font-size:9cqh;line-height:1;letter-spacing:-.02em}
+.gov .ar{font-family:Naskh,serif;font-size:6cqh;color:#ffd76a;line-height:1.2}
+.gov p{margin:0;font-weight:700;font-size:max(2.7cqh,.72rem);max-width:70cqh;max-width:min(640px,90cqw)}
+.gov .big{font-size:max(3.4cqh,1rem);padding:.55em 1.8em;border-radius:99px;background:linear-gradient(#ffd76a,#f0a92c);color:#3b2605;font-weight:900;box-shadow:0 5px 0 #b97a14,0 10px 22px #0004;border:0;cursor:pointer}
 .gov .big:active{transform:translateY(3px);box-shadow:0 2px 0 #b97a14}
-.gov .sm{padding:.5em 1.1em;border-radius:99px;background:#ffffff26;color:#fff;border:2px solid #ffffff55;font-weight:800;cursor:pointer}
-.gov .skins{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.gov .skin{width:84px;padding:6px 4px;border-radius:16px;background:#ffffff1f;border:3px solid transparent;color:#fff;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.gov .skin.on{border-color:#ffd76a;background:#ffffff3a}.gov .skin.lock{opacity:.8}
-.gov .skin canvas{width:52px;height:64px}
-.gov .stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:clamp(.95rem,2vw,1.3rem)}
+.gov .sm{padding:.45em 1.1em;font-size:max(2.6cqh,.8rem);border-radius:99px;background:#ffffff26;color:#fff;border:2px solid #ffffff55;font-weight:800;cursor:pointer}
+.gov .skins{display:flex;gap:1.2cqw;flex-wrap:nowrap;justify-content:center}
+.gov .skin{width:15cqh;min-width:62px;padding:.8cqh .4cqh;border-radius:14px;background:#ffffff1f;border:3px solid transparent;color:#fff;font-weight:800;font-size:max(2.2cqh,.62rem);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2cqh}
+.gov .skin.on{border-color:#ffd76a;background:#ffffff3a}.gov .skin.lock{opacity:.85}
+.gov .skin canvas{width:8cqh;height:10cqh}
+.gov .stats{display:flex;gap:3cqw;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:max(3.2cqh,.9rem)}
 .gov .stats b{color:#ffd76a}
-.gov .qcard{background:#fffffff2;color:#242447;border-radius:22px;padding:16px 20px;max-width:760px;width:94%;box-shadow:0 10px 36px #0006}
-.gov .qcard h3{margin:0 0 6px;color:#6450dc;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
-.gov .qcard .q{font-size:clamp(1.05rem,2.3vw,1.5rem);font-weight:900;margin:4px 0 12px}
-.gov .ans{display:flex;flex-direction:column;gap:8px}
-.gov .ans button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:16px;background:#f1f0ff;border:3px solid #dcd9fb;font-weight:800;font-size:clamp(.9rem,1.9vw,1.2rem);color:#242447;cursor:pointer}
-.gov .ans button b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#6450dc;color:#fff}
+.gov .fact{background:#ffffff1f;border-radius:16px;padding:1.4cqh 2cqw}
+.gov .qcard{background:#fffffff2;color:#242447;border-radius:22px;padding:2.4cqh 2.4cqw;max-width:min(780px,94cqw);width:94%;box-shadow:0 10px 36px #0006;text-align:left}
+.gov .qcard h3{margin:0 0 .6cqh;color:#6450dc;font-size:max(2.2cqh,.7rem);letter-spacing:.04em;text-transform:uppercase}
+.gov .qcard .q{font-size:max(3.4cqh,.95rem);font-weight:900;margin:.4cqh 0 1.6cqh}
+.gov .ans{display:flex;flex-direction:column;gap:1cqh}
+.gov .ans button{display:flex;align-items:center;gap:1.4cqw;text-align:left;padding:1cqh 1.4cqw;border-radius:14px;background:#f1f0ff;border:3px solid #dcd9fb;font-weight:800;font-size:max(2.8cqh,.8rem);color:#242447;cursor:pointer}
+.gov .ans button b{flex:none;display:grid;place-items:center;width:4cqh;height:4cqh;min-width:24px;min-height:24px;border-radius:50%;background:#6450dc;color:#fff}
 .gov .ans button.ok{background:#d5f7e2;border-color:#2fb36b}.gov .ans button.no{background:#ffe0e0;border-color:#e0524f}
-.gov .tbar{height:8px;border-radius:5px;background:#e6e4f5;margin-top:12px;overflow:hidden}.gov .tbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a92c,#ffd76a);width:100%}
-.gov .msg{min-height:1.4em;margin-top:8px;font-weight:900}
-.gbtns{position:absolute;top:10px;right:12px;display:flex;gap:8px}
-.gbtns button{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(4px)}
-.ghint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff9;font-weight:800;font-size:.8rem;pointer-events:none}`
+.gov .tbar{height:1.2cqh;min-height:6px;border-radius:5px;background:#e6e4f5;margin-top:1.6cqh;overflow:hidden}.gov .tbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a92c,#ffd76a);width:100%}
+.gov .msg{min-height:1.4em;margin-top:1cqh;font-weight:900;font-size:max(2.6cqh,.8rem)}
+.gbtns{position:absolute;top:1.6cqh;right:1.6cqh;display:flex;gap:.8cqw}
+.gbtns button{width:7cqh;height:7cqh;min-width:34px;min-height:34px;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:max(3cqh,1rem);cursor:pointer;backdrop-filter:blur(4px)}`
 function addCss(){if(document.getElementById('gamecss'))return;const s=document.createElement('style');s.id='gamecss';s.textContent=css;document.head.appendChild(s)}
 
 // ---------- dessin ----------
@@ -1018,10 +1018,10 @@ function menu(){st='menu';const own=save.own
 ui(`<div class="ar">بِسْمِ اللَّهِ</div><h2>Nour Dash</h2><p>Cours, saute, glisse et récolte la lumière ! Réponds aux portails du savoir pour gagner un aimant à étoiles.</p>
 <div class="stats"><span>Record : <b>${save.best}</b></span><span>Hasanat : <b>${save.total}</b> ✦</span></div>
 <div class="skins">${SK.map((s,i)=>`<button class="skin ${save.skin===i?'on':''} ${own.includes(i)?'':'lock'}" data-g="skin:${i}"><canvas data-sk="${i}"></canvas>${s.n}<span>${own.includes(i)?(save.skin===i?'Choisi':'Débloqué'):'🔒 '+s.cost+' ✦'}</span></button>`).join('')}</div>
-<button class="big" data-g="play">Jouer</button><p style="font-size:.8rem;opacity:.85">Espace ou ↑ : sauter (double saut possible) · ↓ : glisser · sur téléphone : touche à droite pour sauter, à gauche pour glisser</p>`)}
+<button class="big" data-g="play">Jouer</button><p style="opacity:.85">Espace ou ↑ : sauter (double saut possible) · ↓ : glisser · sur téléphone : touche à droite pour sauter, à gauche pour glisser</p>`)}
 function gameOver(){st='over';const sc=Math.floor(dist/50)+haso*2;newBest=sc>save.best;if(newBest)save.best=sc;save.total+=haso;persist()
 ui(`<h2>${newBest?'Nouveau record ! 🎉':'Bravo !'}</h2><div class="stats"><span>Distance : <b>${Math.floor(dist/50)} m</b></span><span>Hasanat : <b>${haso}</b> ✦</span><span>Score : <b>${sc}</b></span></div>
-<p>Record : ${save.best} · Total de hasanat : ${save.total} ✦</p><p style="background:#ffffff1f;border-radius:16px;padding:10px 16px"><b>Le savais-tu ?</b><br>${pick(FACTS)}</p>
+<p>Record : ${save.best} · Total de hasanat : ${save.total} ✦</p><p class="fact"><b>Le savais-tu ?</b><br>${pick(FACTS)}</p>
 <button class="big" data-g="play">Rejouer</button><button class="sm" data-g="menu">Choisir un personnage</button>`)}
 function pauseToggle(){if(st==='play'){st='pause';ui('<h2>Pause</h2><button class="big" data-g="resume">Reprendre</button><button class="sm" data-g="menu">Quitter la partie</button>')}else if(st==='pause'){st='play';ui('');ramp=.5}}
 function onUi(e){const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const [a,v]=b.dataset.g.split(':')
