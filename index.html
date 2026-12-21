@@ -936,14 +936,15 @@ function addObs(k,wx,o){obs.push({k,wx,sx:0,hit:false,...o})}
 function addItem(k,wx,yy){items.push({k,wx,sx:0,y:yy,got:false})}
 function arc(x0,n,gap,peak,moonAt){for(let i=0;i<n;i++){const u=i/(n-1),yy=GY-34-peak*Math.sin(Math.PI*u);addItem(i===moonAt?'moon':'star',x0+i*gap,yy)}}
 function spawn(){
-const x=nextX,r=Math.random()*(L&&Math.random()<.45?.94:.88);let used=300
+const x=nextX;let used=300
+if(L&&Math.random()<.42&&spawnWords(x)){nextX+=250+speed*rnd(.45,.75);return}
+const r=Math.random()
 if(r<.16){for(let i=0;i<6;i++)addItem('star',x+i*46,GY-34);used=360}
 else if(r<.36){addObs('rock',x+90,{w:48,h:38});arc(x,7,36,118,3);used=330}
 else if(r<.52){addObs('cactus',x+90,{w:44,h:72});arc(x,7,38,134,3);used=350}
 else if(r<.68){addObs('lantern',x+60,{w:48,h:GY-68});for(let i=0;i<4;i++)addItem('star',x+20+i*30,GY-30);used=300}
 else if(r<.80){addObs('bird',x+80,{w:60,h:26,y:GY-114,fly:1});for(let i=0;i<4;i++)addItem('star',x+20+i*40,GY-32);used=330}
 else if(r<.90){addObs('rock',x+60,{w:48,h:38});addObs('rock',x+270,{w:48,h:38});arc(x+20,12,38,125,5);used=520}
-else if(r<.94&&spawnWords(x)){used=240}
 else{const k=pick(['zam','mag','shd']);addItem(k,x+60,GY-130);for(let i=0;i<5;i++)addItem('star',x+i*44,GY-34);used=300}
 nextX+=used+speed*rnd(.45,.8)}
 function allDuas(){return ((ctxData&&ctxData.duas)||[]).filter(d=>d.parts&&d.parts.length&&d.parts.every(p=>p[1]))}
