@@ -553,8 +553,9 @@ if(db.kids.length)kidList()
 }
 function kidList(){
 const set=db.kids.filter(k=>fold(k.first+(db.first?'':' '+k.last)).includes(fold(query))).sort((a,b)=>a.first.localeCompare(b.first,'fr'))
-$('#kids').innerHTML=set.map(k=>{const L=lvl(k),pc=Math.min(100,Math.round((L.xp-L.from)/(L.to-L.from)*100)),n=(k.learned||[]).filter(v=>duo(v)).length
-return `<div class="line"><div class="who2"><strong>${name(k)}</strong><span class="lv">Niv. ${L.l} · ${L.name}</span>${modal.open?'':`<div class="xpbar" title="${L.xp-L.from} / ${L.to-L.from} XP"><i style="width:${pc}%"></i></div><small>${L.xp} XP · ${n} texte${n>1?'s':''} appris</small>`}</div><div class="row">${modal.open?'':btn('learn:'+k.id,'Appris','book','paper','Textes appris par '+k.first)}${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}${modal.open?'':btn('editkid:'+k.id,'','edit','square','Modifier '+k.first)}</div></div>`}).join('')||'<p>Aucun élève trouvé.</p>'
+const host=$('#kids'),compact=modal.contains(host)
+host.innerHTML=set.map(k=>{const L=lvl(k),pc=Math.min(100,Math.round((L.xp-L.from)/(L.to-L.from)*100)),n=(k.learned||[]).filter(v=>duo(v)).length
+return `<div class="line"><div class="who2"><strong>${name(k)}</strong><span class="lv">Niv. ${L.l} · ${L.name}</span>${compact?'':`<div class="xpbar" title="${L.xp-L.from} / ${L.to-L.from} XP"><i style="width:${pc}%"></i></div><small>${L.xp} XP · ${n} texte${n>1?'s':''} appris</small>`}</div><div class="row">${compact?'':btn('learn:'+k.id,'Appris','book','paper','Textes appris par '+k.first)}${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}${compact?'':btn('editkid:'+k.id,'','edit','square','Modifier '+k.first)}</div></div>`}).join('')||'<p>Aucun élève trouvé.</p>'
 }
 function learnDialog(v){
 const k=kid(v),L=k.learned||[],top=modal.scrollTop,lv=lvl(k)
