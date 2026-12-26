@@ -424,6 +424,66 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .primary:hover{background:linear-gradient(#543acb,#543acb)}
 @media(max-width:680px){.stage .winner{padding:2px 0}.stage .who{font-size:.78rem;padding:0;letter-spacing:-.04em}}
 .swatches label,.gifts label{position:relative}
+
+.avatarbar{display:flex;align-items:center;gap:14px;position:sticky;top:72px;z-index:2;background:white;padding:6px 0 10px;margin-bottom:6px}
+.avatarbar .avatar{flex:1;height:138px;margin:0}
+.swatches .pic{width:62px;height:78px;background:#f2f1fc;padding:4px}
+.swatches [value="13"]+span:not(.pic){box-shadow:inset 0 0 0 1px #0004}
+@media(max-width:680px){.avatarbar .avatar{height:112px}.swatches .pic{width:54px;height:68px}}
+/* --- mode nuit --- */
+.night{--ink:#eceafd;--edge:#38355f;--purple:#a996ff;--shadow:0 9px 22px #0005,0 2px 4px #0004;color:#eceafd;color-scheme:dark}
+.night body{background:#131129}
+.night #sky{background:linear-gradient(#131129,#1b1740 60%,#231d50)}.night #sky svg{opacity:.13}
+.night header{background:#191636f5;box-shadow:0 1px 0 #ffffff12}
+.night nav,.night .square,.night .pages,.night .search{color:#bdb8e2}
+.night button:not(.primary):not(.dark):not(.block):not(.banner):not(.vol):not(.tier):hover{background:#322e60}
+.night nav .current,.night nav .current:hover,.night .current{color:#d6ccff;background:#3a3375}
+.night .dark{background:#3a3570}.night .dark:hover{background:#4b4590}
+.night .paper,.night .panel,.night dialog,.night .dialoghead,.night .actions,.night .avatarbar,.night .mate,.night .mate:hover,.night .chips button,.night .compact,.night .bar2 .search{background:#211e45;border-color:#38355f}
+.night .paper,.night .lang{background:#2b2757;color:#e0dcfb}
+.night dialog::backdrop{background:#07051acc}
+.night input,.night textarea,.night .search{background:#1a1738;border-color:#403c6e;color:#eceafd}.night .search input{background:transparent}
+.night ::placeholder{color:#9590c0}
+.night p,.night .banner small,.night .choice small,.night .under span,.night .hero dt,.night .texthead b,.night .log time,.night .chips small,.night .winner span,.night form label small{color:#b9b4dd}
+.night .danger{color:#ff9bb3}.night .texts h3{color:#c4b5ff}
+.night .filters,.night .category,.night .swatches .pic,.night .gifts span,.night .pages .square{background:#2b2757}.night .category{color:#cfc4ff}
+.night .filters .current{background:#443c86}
+.night article{--color:#cbbeff;--light:#2e2960;--strong:#8f7aee}
+.night .tone1{--color:#86e3d3;--light:#1d3f48;--strong:#1c9c8f}
+.night .tone2{--color:#b3c4ff;--light:#263463;--strong:#5570dd}
+.night .cards .tone3{--color:#ffb3d4;--light:#472a4b;--strong:#c65f90}
+.night .banner{background:linear-gradient(105deg,#332c6b,#4a3f94)}.night .tone1 .banner{background:linear-gradient(105deg,#173f47,#1f6466)}.night .tone2 .banner{background:linear-gradient(105deg,#253163,#374c99)}.night .tone3 .banner{background:linear-gradient(105deg,#472a4b,#743f66)}
+.night .banner h2{color:#fff}.night .land{opacity:.4}
+.night .zoomin{background:#ffffff24;color:#fff}
+.night .cards .ar{color:#d3cfee}
+.night .passage+.passage:before{background:#38355f}
+.night .passage em,.night .phrases em{background:#5a431c;color:#ffdc9c}
+.night .winner{background:#2b2757f2}.night .quick{background:#443c86;color:#e6e0ff}.night .assign{background:#221f48cc;color:#d8d3f7;border-color:#6d67a3}
+.night .cup .heading .mode,.night .mode{color:#cfc4ff}
+.night .stage:before{opacity:.6}
+.night .rk0{--a:#2c4b33;--b:#1f3827;--k:#a5dc8d}.night .rk1{--a:#1f4e50;--b:#17383d;--k:#86e3d3}.night .rk2{--a:#5a4420;--b:#403018;--k:#ffd27a}.night .rk3{--a:#2f4078;--b:#232f5b;--k:#b3c4ff}.night .rk4{--a:#643c28;--b:#462a1e;--k:#ffb893}.night .rk5{--a:#5f2f4c;--b:#442238;--k:#ffb0d5}.night .rk6{--a:#443980;--b:#312961;--k:#cbbeff}
+.night .avatar{--a:#3b3574;--b:#2c2759}
+.night .scene{background:radial-gradient(circle at 50% 40%,#ffffff2b 0 20%,transparent 64%),linear-gradient(var(--a),var(--b))}
+.night .badge,.night .nexttier{background:#100e26;color:#fff}.night .nexttier:hover{background:#2f2a5c}
+.night .xpbar{background:#38345f}.night .xpbar i{background:#d99a1c}.night .xpbar span{color:#fff}
+.night .text.open{background:#29254f}.night .phrases>button:not(.primary){background:#332f61}
+.night .tick,.night .dots i{background:#3d396b;color:#d8d3f7}.night .full .tick,.night .dots .on{background:#1fa568;color:#fff}
+.night .phrases [aria-pressed=true],.night .log b{color:#7fe0ad}.night .log .neg{color:#ff9bb3}.night .phrases>button>b{color:#c4b5ff}
+.night .box{border-color:#5c578f}
+.night .tier.ok{color:#fff}.night .pass{background:linear-gradient(160deg,#0d0b22,#2a2268)}
+.night .vol{background:#362f70;color:#d6ccff}.night .v1{background:#1c4a4c;color:#9cebdd}.night .v2{background:#56371f;color:#ffcfa6}.night .v3{background:#2a3a70;color:#c0ceff}.night .vol:hover{filter:brightness(1.15)}
+.night .qcount{color:#c4b5ff}
+.night .answer{background:#362f70;color:#dcd4ff}.night .answer:nth-child(2){background:#1c4a4c;color:#9cebdd}.night .answer:nth-child(3){background:#56371f;color:#ffcfa6}.night .answer b{background:#ffffff1f}
+.night .answer.correct{background:#1b5a3c;color:#c9ffdf}
+.night #toast:not(:empty),.night #storage{background:#eceafd;color:#1a1738}
+.night .reveal{color:var(--color)}
+.winners:has(.winner+.winner){flex-direction:column;align-items:center;gap:3px}
+.winners:has(.winner+.winner) .winner{max-width:100%;width:auto;flex-wrap:nowrap;padding:0 10px;gap:8px}
+.winners:has(.winner+.winner) .who{font-size:clamp(.95rem,1.15vw,1.35rem);min-height:27px;padding:0}
+.winners .quick{flex:none}.winners:has(.winner+.winner) .quick{display:none}
+.stage .who{overflow-wrap:break-word}
+.more{min-height:26px;padding:2px 12px;font-size:.92rem;color:#5540b0;background:#eeeaff}.night .more{background:#443c86;color:#e6e0ff}
+.avatarbar,dialog .actions,dialog .dialoghead{margin-inline:-8px;padding-inline:8px}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -488,6 +548,7 @@ return {version:1,edition:5,duas:[{"id":"d5","title":"Sübhâneke","ref":"Début
 }
 const TR={"d5":["Sübhânekellâhümme ve bi hamdik","Ve tebârekesmük","Ve teâlâ ceddük","Ve celle senâük","Ve lâ ilâhe ğayrük"],"d6":["Ettehiyyâtü lillâhi vessalevâtü vettayyibât","Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh","Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn","Eşhedü en lâ ilâhe illallâh","Ve eşhedü enne Muhammeden abdühû ve rasûlüh"],"d8":["Allâhümme salli alâ Muhammedin ve alâ âli Muhammed","Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm","İnneke hamîdün mecîd"],"d9":["Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed","Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm","İnneke hamîdün mecîd"],"d4":["Rabbenâ âtinâ fid-dünyâ haseneten","Ve fil-âhirati haseneten","Ve kınâ azâben-nâr"],"d7":["Rabbenâğfirlî ve li-vâlideyye","Ve lil-mü'minîne yevme yekûmül-hisâb"],"d0":["Rabbirhamhümâ","Kemâ rabbeyânî sağîrâ"],"d1":["Rabbişrah lî sadrî","Ve yessir lî emrî"],"d2":["Rabbi zidnî ilmâ"],"h0":["Bismillâh"],"h1":["Bismikellâhümme emûtü ve ahyâ"],"h2":["Elhamdü lillâhillezî ahyânâ","Ba'de mâ emâtenâ","Ve ileyhin-nüşûr"],"h3":["Allâhümme inneke afüvvün","Tuhibbül-afve fa'fü annî"],"s1":["Bismillâhirrahmânirrahîm","Elhamdü lillâhi rabbil-âlemîn","Errahmânirrahîm","Mâliki yevmiddîn","İyyâke na'büdü ve iyyâke neste'în","İhdinessırâtel müstakîm","Sırâtellezîne en'amte aleyhim","Ğayrilmağdûbi aleyhim veleddâllîn"],"s103":["Vel-asr","İnnel-insâne lefî husr","İllellezîne âmenû ve amilüssâlihâti","Ve tevâsav bilhakkı ve tevâsav bissabr"],"s105":["Elem tera keyfe fe'ale rabbüke biashâbilfîl","Elem yec'al keydehüm fî tadlîl","Ve ersele aleyhim tayran ebâbîl","Termîhim bihicâratin min siccîl","Fece'alehüm ke'asfin me'kûl"],"s106":["Li îlâfi Kurayş","Îlâfihim rıhleteşşitâi vessayf","Felya'büdû rabbe hâzelbeyt","Ellezî et'amehüm min cû'in ve âmenehüm min havf"],"s107":["Era'eytellezî yükezzibü biddîn","Fezâlikellezî yedu'ulyetîm","Ve lâ yehuddu alâ ta'âmilmiskîn","Feveylün lilmusallîn","Ellezîne hüm an salâtihim sâhûn","Ellezîne hüm yürâûn","Ve yemne'ûnelmâ'ûn"],"s108":["İnnâ a'taynâkelkevser","Fesalli lirabbike venhar","İnne şânieke hüvel'ebter"],"s109":["Kul yâ eyyühel kâfirûn","Lâ a'büdü mâ ta'büdûn","Ve lâ entüm âbidûne mâ a'büd","Ve lâ ene âbidün mâ abedtüm","Ve lâ entüm âbidûne mâ a'büd","Leküm dînüküm veliye dîn"],"s110":["İzâ câe nasrullâhi velfeth","Ve raeytennâse yedhulûne fî dînillâhi efvâcâ","Fesebbih bihamdi rabbike vestağfirh","İnnehû kâne tevvâbâ"],"s111":["Tebbet yedâ ebî lehebin ve tebb","Mâ ağnâ anhü mâlühû ve mâ keseb","Seyaslâ nâran zâte leheb","Vemraetühû hammâletelhatab","Fî cîdihâ hablün min mesed"],"s112":["Kul hüvellâhü ehad","Allâhüssamed","Lem yelid ve lem yûled","Ve lem yekün lehû küfüven ehad"],"s113":["Kul e'ûzü birabbilfelak","Min şerri mâ halak","Ve min şerri ğâsikın izâ vekab","Ve min şerrinneffâsâti fil'ukad","Ve min şerri hâsidin izâ hased"],"s114":["Kul e'ûzü birabbinnâs","Melikinnâs","İlâhinnâs","Min şerrilvesvâsilhannâs","Ellezî yüvesvisü fî sudûrinnâs","Minelcinneti vennâs"]}
 const SHIPPED={"d7":["alnxvg"],"d8":["cmovmv"],"d5":["14wu6y3","3yadwc"],"d6":["1sidn3i"],"d0":["1xefoct"],"d1":["sku0le"],"d2":["17u14sa"],"d4":["itn2tb","1532lat"],"h0":["31dd8n"],"h1":["z8xvth"],"h2":["16m9gdk"],"h3":["iyzx3w"],"s1":["fzs6ig"],"s103":["x25saa"],"s105":["yujz72"],"s106":["1qpnqm5"],"s107":["gbfxgg"],"s108":["17vnoh"],"s109":["1co6s73"],"s110":["aic5yx"],"s111":["tnizqr"],"s112":["1p02eaf"],"s113":["11q59qh"],"s114":["12218sy"],"d3":["150xj8z"]}
+const LOOK={s:6,st:6,h:6,t:5,x:14,w:8,c:14,p:6}
 function upgrade(x){
 if(!(x.edition>=2)){
 const prev=[{"id":"d0","title":"Pour mes parents","ref":"Coran · Sourate 17, v. 24","parts":[["رَبِّ ارْحَمْهُمَا","Rabbi rḥamhoumâ"],["كَمَا رَبَّيَانِي صَغِيرًا","Kamâ rabbayânî ṣaghîrâ"]]},{"id":"d1","title":"Pour la facilité","ref":"Coran · Sourate 20, v. 25–26","parts":[["رَبِّ اشْرَحْ لِي صَدْرِي","Rabbi chraḥ lî ṣadrî"],["وَيَسِّرْ لِي أَمْرِي","Wa yassir lî amrî"]]},{"id":"d2","title":"Pour le savoir","ref":"Coran · Sourate 20, v. 114","parts":[["رَبِّ زِدْنِي عِلْمًا","Rabbi zidnî ʿilmâ"]]},{"id":"d3","title":"Pour demander pardon","ref":"Coran · Sourate 23, v. 118","parts":[["رَبِّ اغْفِرْ وَارْحَمْ","Rabbi ghfir warḥam"],["وَأَنْتَ خَيْرُ الرَّاحِمِينَ","Wa anta khayrou r-râḥimîn"]]},{"id":"d4","title":"Pour le bien ici-bas et dans l’au-delà","ref":"Coran · Sourate 2, v. 201","parts":[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً","Rabbanâ âtinâ fi d-dounyâ ḥasana"],["وَفِي الْآخِرَةِ حَسَنَةً","Wa fi l-âkhirati ḥasana"],["وَقِنَا عَذَابَ النَّارِ","Wa qinâ ʿadhâba n-nâr"]]},{"id":"d5","title":"Pour les croyants","ref":"Coran · Sourate 14, v. 41","parts":[["رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ","Rabbanâ ghfir lî wa liwâlidayya"],["وَلِلْمُؤْمِنِينَ","Wa lil-mou’minîn"],["يَوْمَ يَقُومُ الْحِسَابُ","Yawma yaqoumou l-ḥisâb"]]}]
@@ -526,10 +587,10 @@ k.xp=int(k.xp)?k.xp:k.score;k.cuz=int(k.cuz)?k.cuz:0
 k.lines=obj(k.lines)?Object.fromEntries(Object.entries(k.lines).filter(([v,l])=>x.duas.some(d=>d.id===v)&&Array.isArray(l)).map(([v,l])=>[v,[...new Set(l.filter(i=>int(i,999)))]])):{}
 k.log=(Array.isArray(k.log)?k.log:[]).filter(e=>e&&Number.isSafeInteger(e.n)&&Number.isFinite(e.t)&&typeof e.w==='string').slice(0,30)
 k.given=Array.isArray(k.given)?k.given.filter(v=>int(v,99)):[]
-if(obj(k.av)){const a=k.av;k.av={};for(const p of ['s','c','h'])if(int(a[p],7))k.av[p]=a[p];if(typeof a.k==='string'&&/^[ngtfc]$/.test(a.k))k.av.k=a.k}else delete k.av
+if(obj(k.av)){const a=k.av;k.av={};if(!('k' in a))for(const p in LOOK)if(int(a[p],LOOK[p]-1))k.av[p]=a[p];if(a.k==='t')k.av.t=1}else delete k.av
 })
 x.rewards=obj(x.rewards)?Object.fromEntries(Object.entries(x.rewards).filter(([l,r])=>/^\d{1,2}$/.test(l)&&r&&typeof r.name==='string'&&r.name.trim()&&typeof r.icon==='string').map(([l,r])=>[l,{name:r.name.slice(0,60),icon:r.icon.slice(0,8)}])):{}
-x.tr=x.tr===true
+x.tr=x.tr===true;x.night=x.night===true
 x.manual=x.manual===true
 return x
 }
@@ -552,8 +613,11 @@ function save(){try{if(locked)throw Error();localStorage.setItem(key,JSON.string
 const btn=(act,label,ic='',cls='',title='',disabled=false)=>`<button type="button" data-a="${esc(act)}" class="${cls}" ${title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':''} ${disabled?'disabled':''}>${icon(ic)}${label}</button>`
 const duo=i=>db.duas.find(d=>d.id===i)
 const kid=i=>db.kids.find(k=>k.id===i)
-function name(k){const twins=db.kids.filter(p=>fold(p.first)===fold(k.first));return esc(db.first?k.first+(twins.length>1?' · '+(twins.indexOf(k)+1):''):k.first+' '+k.last)}
+const twinTag=(k,twins)=>{const i=q=>q.last.trim().slice(0,1).toUpperCase();return i(k)&&twins.filter(q=>i(q)===i(k)).length===1?' '+i(k)+'.':' · '+(twins.indexOf(k)+1)}
+function name(k){const twins=db.kids.filter(p=>fold(p.first)===fold(k.first));return esc(db.first?k.first+(twins.length>1?twinTag(k,twins):''):k.first+' '+k.last)}
 paths.rewards='M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C6 8 6 3 9 3s3 5 3 5 0-5 3-5 3 5-3 5'
+paths.moon='M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'
+paths.sun='M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5'
 paths.quiz='M9 8a3 3 0 1 1 4 3c-1 .4-1 1-1 2M12 17v.2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'
 const QUIZ=[
 {t:"Les bases de l'islam",s:'Piliers, prières, premiers mots',i:'star',q:[
@@ -650,26 +714,56 @@ if(after>before){const p=Math.floor(after/5)*5;notify(p>before?'Palier '+p+' att
 const line=(d,i)=>db.tr&&TR[d.id]&&!d.own?TR[d.id][i]:d.parts[i][1]
 const janaza=(d,i)=>d.id==='d5'&&!d.own&&i===3
 const done=(k,d)=>(k.lines[d.id]||[]).filter(i=>i<d.parts.length)
-const SKIN=['#ffdcbf','#f3c49c','#d99f72','#a86f48','#70452d']
-const WEAR=['#6b57d8','#1a9a8d','#3f63d6','#d2588c','#e58a2b','#3c9a55','#c94a4a','#47507a']
-const HAIR=['#2b2230','#5a3a28','#8a5a34','#ffffff']
-const kinds=[['n','Capuche'],['g','Garçon'],['t','Garçon, takke'],['f','Fille, voile'],['c','Fille, cheveux']]
-function look(k){let x=7;for(const c of k.id)x=(x*31+c.charCodeAt(0))>>>0;const a=k.av||{};return {k:kinds.some(q=>q[0]===a.k)?a.k:'n',s:a.s??x%4,c:a.c??(x>>>4)%8,h:a.h??(x>>>8)%2}}
-function person(a,cls=''){
-const s=SKIN[a.s]||SKIN[1],c=WEAR[a.c]||WEAR[0],h=HAIR[a.h]||HAIR[0],veil=a.k==='f',girl=veil||a.k==='c'
-const back=a.k==='c'?`<path fill="${h}" d="M31 46Q30 14 60 14T89 46V82Q60 92 31 82Z"/>`:veil?`<path fill="${c}" d="M29 48Q28 12 60 12T91 48Q92 76 101 93 60 108 19 93 28 76 29 48Z"/><path fill="#fff" opacity=".22" d="M29 48Q28 12 60 12T91 48Q92 76 101 93 60 108 19 93 28 76 29 48Z"/>`:a.k==='n'?`<path fill="${c}" d="M27 50Q25 9 60 9T93 50Q93 79 82 88H38Q27 79 27 50Z"/>`:''
-const body=girl?`<path fill="${c}" d="M42 84Q60 77 78 84L94 133Q60 142 26 133Z"/>`:`<path fill="${c}" d="M39 86Q60 77 81 86L86 128Q60 135 34 128Z"/>`
-const top=a.k==='g'?`<path fill="${h}" d="M33 45Q29 14 59 14 92 12 87 46 83 33 72 31 56 38 42 32 36 36 33 45Z"/>`
-:a.k==='t'?`<path fill="${h}" d="M33 46Q32 34 36 29H84Q88 34 87 46 84 37 80 34H40Q36 37 33 46Z"/><path fill="#fff" d="M34 33Q34 11 60 11T86 33Q60 25 34 33Z"/><path fill="none" stroke="${c}" stroke-width="3" d="M35 29Q60 21 85 29"/>`
-:a.k==='c'?`<path fill="${h}" d="M32 50Q29 15 60 15T88 50Q84 34 72 29 52 41 38 37 33 41 32 50Z"/><circle cx="83" cy="26" r="5" fill="${c}"/>`:''
-return `<svg class="person ${cls}" viewBox="0 0 120 156" aria-hidden="true"><ellipse cx="60" cy="149" rx="35" ry="5" fill="#241c5a" opacity=".16"/>
-<path fill="#3a3a62" d="M43 122h14v22H43zM63 122h14v22H63z"/><path fill="#25254a" d="M38 141h19v8H36q-1-6 2-8zM63 141h19q3 2 2 8H63z"/>
-${back}<path stroke="${c}" stroke-width="13" stroke-linecap="round" fill="none" d="M41 93Q29 103 29 114M79 93Q91 103 91 114"/><circle cx="29" cy="119" r="6" fill="${s}"/><circle cx="91" cy="119" r="6" fill="${s}"/>
-${body}<path fill="#000" opacity=".07" d="M60 81Q75 80 81 86L87 129Q74 132 60 132Z"/>
-<rect x="53" y="70" width="14" height="14" rx="6" fill="${s}"/>${a.k==='g'||a.k==='t'?`<circle cx="33" cy="52" r="5" fill="${s}"/><circle cx="87" cy="52" r="5" fill="${s}"/>`:''}
-<ellipse cx="60" cy="49" rx="${veil||a.k==='n'?24:27}" ry="${veil||a.k==='n'?25:28}" fill="${s}"/><path fill="#fff" opacity=".16" d="M42 41Q46 27 60 27 48 33 42 41Z"/>
-${top}${a.k==='n'?`<path stroke="#fff" stroke-width="2.6" stroke-linecap="round" d="M53 84v13M67 84v11"/><path fill="none" stroke="#000" opacity=".1" stroke-width="3" d="M46 112h28v13H46z"/>`:''}${veil?`<path fill="${c}" d="M37 66Q60 90 83 66 88 84 78 90 60 99 42 90 32 84 37 66Z"/><path fill="#fff" opacity=".22" d="M37 66Q60 90 83 66 88 84 78 90 60 99 42 90 32 84 37 66Z"/>`:''}</svg>`
+const SKIN=['#ffe6d5','#ffdcc4','#fbd2b3','#f7c9a6','#f1be98','#eab389']
+const WEAR=['#6b57d8','#3f63d6','#2f9bd8','#1a9a8d','#3c9a55','#a3b533','#f0b429','#e58a2b','#c94a4a','#8a2f45','#47507a','#2b2b3d','#8b8fa3','#f4f4fa']
+const HAIR=['#2b2230','#4a2f22','#7a4d2e','#a8713a','#d9aa5b','#b5522b']
+const PANTS=['#3a3a62','#23232f','#4f74ac','#7b8094','#b79f78','#5f6b45']
+const CUTS=['Court','Frange','Bouclé','Rasé','En épis','Raie']
+const HATS=['Rien','Takke blanche','Takke couleur','Casquette','Bonnet']
+const TOPS=['T-shirt','Sweat','Cübbe','Veste','Rayé','Chemise','Maillot','Gilet']
+function look(k){
+let x=7;for(const c of k.id)x=(x*31+c.charCodeAt(0))>>>0
+const roll=n=>{x=(x*1103515245+12345)>>>0;return (x>>>16)%n},o={}
+for(const f in LOOK){const d=f==='t'?[0,0,0,1,2,3][roll(6)]:roll(f==='c'?12:LOOK[f]);o[f]=k.av?.[f]??d}
+return o}
+function person(a){
+const s=SKIN[a.s],c=WEAR[a.c],h=HAIR[a.h],x=WEAR[a.x],p=PANTS[a.p],ink=a.c===13?'#5b5f80':'#fff',w=a.w,bare=w===0||w===6||w===7,robe=w===2
+const arm='M41 93Q29 103 29 114M79 93Q91 103 91 114',sleeve='M41 93Q33 99 31 106M79 93Q87 99 89 106'
+const torso=robe?'M39 86Q60 77 81 86L90 138Q60 144 30 138Z':'M39 86Q60 77 81 86L86 128Q60 135 34 128Z'
+const detail=[
+'<path fill="none" stroke="#000" opacity=".14" stroke-width="2.5" d="M50 83Q60 92 70 83"/>',
+`<path stroke="${ink}" stroke-width="2.6" stroke-linecap="round" d="M54 86v12M66 86v10"/><path fill="#000" opacity=".12" d="M45 111h30l3 13H42z"/>`,
+`<path fill="none" stroke="${ink}" opacity=".85" stroke-width="2.2" d="M60 82V141M50 83Q60 91 70 83"/><g fill="${ink}"><circle cx="64.5" cy="94" r="1.7"/><circle cx="64.5" cy="103" r="1.7"/><circle cx="64.5" cy="112" r="1.7"/></g>`,
+`<path fill="#fff" d="M53 82h14l3 48.5H50z"/><path stroke="#000" opacity=".16" stroke-width="2" d="M53 82l-3 48M67 82l3 48"/>`,
+`<g fill="none" stroke="${ink}" stroke-width="5"><path d="M40 95Q60 101 80 95M38 107Q60 113 82 107M36.5 119Q60 125 83.5 119"/></g>`,
+`<path fill="${ink}" d="M60 88L49 81 46 90 54 95ZM60 88L71 81 74 90 66 95Z"/><path stroke="${ink}" stroke-width="1.8" d="M60 90V130"/>`,
+`<path fill="none" stroke="${ink}" stroke-width="3" d="M50 82L60 92 70 82"/><text x="60" y="118" font-size="22" font-weight="900" text-anchor="middle" fill="${ink}">10</text>`,
+`<path fill="#fff" d="M52 82h16l-3 48H55z"/><g fill="none" stroke="#000" opacity=".13" stroke-width="2"><path d="M37 100H54M66 100H83M36 113H54M66 113H84"/></g>`][w]
+const cut=[
+'M33 45Q29 14 59 14 92 12 87 46 83 33 72 31 56 38 42 32 36 36 33 45Z',
+'M32 50Q27 13 60 13T88 50Q87 42 85 37 73 43 60 38 47 43 35 37 33 42 32 50Z',
+'M33 48Q24 40 31 32 29 20 42 19 48 9 59 13 70 7 78 17 91 18 89 31 96 40 87 48 88 39 81 36 74 41 68 35 60 41 53 35 45 41 39 36 32 40 33 48Z',
+'M33 44Q32 19 60 19T87 44Q83 29 60 28 37 29 33 44Z',
+'M33 46L31 29 38 28 39 15 49 20 57 8 64 18 75 11 78 23 89 24 87 46Q84 36 78 33L70 37 62 31 53 37 44 31Q36 36 33 46Z',
+'M33 47Q27 14 58 13 91 11 87 47 86 36 80 31 62 34 47 25 45 34 37 36 34 40 33 47Z'][a.st]
+const sides=`<path fill="${h}" d="M33 48Q31 36 35 29H85Q89 36 87 48 85 38 81 35H39Q35 38 33 48Z"/>`
+const hat=['',
+`<path fill="#fdfdff" stroke="#b9b5d3" stroke-width="1.5" d="M34 33Q34 11 60 11T86 33Q60 25 34 33Z"/><path fill="none" stroke="#c9c6dd" stroke-width="2" d="M35 29.5Q60 21.5 85 29.5M42 20Q60 13 78 20"/>`,
+`<path fill="${x}" d="M34 33Q34 11 60 11T86 33Q60 25 34 33Z"/><path fill="none" stroke="#fff" opacity=".75" stroke-width="2.5" stroke-dasharray="4 3" d="M35 29Q60 21 85 29"/>`,
+`<path fill="${x}" d="M33 34Q32 10 60 10T87 34Q60 27 33 34Z"/><path fill="${x}" d="M36 31Q60 23 84 31 93 36 91 40 60 31 29 40 27 36 36 31Z"/><path fill="#000" opacity=".18" d="M36 31Q60 23 84 31 93 36 91 40 60 31 29 40 27 36 36 31Z"/><circle cx="60" cy="10" r="2.5" fill="${x}"/>`,
+`<circle cx="60" cy="8" r="6" fill="#fff"/><path fill="${x}" d="M33 35Q31 10 60 10T87 35Z"/><rect x="31" y="28" width="58" height="10" rx="5" fill="${x}"/><rect x="31" y="28" width="58" height="10" rx="5" fill="#fff" opacity=".3"/>`][a.t]
+return `<svg class="person" viewBox="0 0 120 156" aria-hidden="true"><ellipse cx="60" cy="149" rx="35" ry="5" fill="#241c5a" opacity=".16"/>
+<path fill="${p}" d="M43 120h15v24H43zM62 120h15v24H62z"/><path fill="#25254a" d="M38 141h20v8H36q-1-6 2-8zM62 141h20q3 2 2 8H62z"/>
+<path stroke="${bare?s:c}" stroke-width="${bare?11:13}" stroke-linecap="round" fill="none" d="${arm}"/>${bare?`<path stroke="${w===7?'#fff':c}" stroke-width="14" stroke-linecap="round" fill="none" d="${sleeve}"/>`:''}<circle cx="29" cy="119" r="6" fill="${s}"/><circle cx="91" cy="119" r="6" fill="${s}"/>
+<path fill="${c}" d="${torso}"/>${detail}<rect x="53" y="70" width="14" height="14" rx="6" fill="${s}"/><path fill="#000" opacity=".08" d="M53 76h14v4Q60 84 53 80z"/>
+<circle cx="33" cy="52" r="5" fill="${s}"/><circle cx="87" cy="52" r="5" fill="${s}"/><ellipse cx="60" cy="49" rx="27" ry="28" fill="${s}"/>
+${a.t?sides:`<path fill="${h}" ${a.st===3?'opacity=".72"':''} d="${cut}"/>`}${hat}</svg>`
 }
+const looks=[['Coupe','st',CUTS,1],['Couleur des cheveux','h',HAIR],['Sur la tête','t',HATS,1],['Couleur du couvre-chef','x',WEAR],['Tenue','w',TOPS,1],['Couleur de la tenue','c',WEAR],['Pantalon','p',PANTS],['Peau','s',SKIN]]
+const thumb=(a,n,i)=>person({...a,...(n==='st'?{t:0}:{}),[n]:i})
+const outfit=a=>looks.map(([t,n,l,pic])=>`<fieldset><legend>${t}</legend><div class="swatches">${l.map((v,i)=>`<label title="${pic?v:t+' '+(i+1)}"><input type="radio" name="${n}" value="${i}" ${a[n]===i?'checked':''} aria-label="${pic?v:t+' '+(i+1)}"><span ${pic?`class="pic" data-n="${n}" data-i="${i}"`:`style="background:${v}"`}>${pic?thumb(a,n,i):''}</span></label>`).join('')}</div></fieldset>`).join('')
+const formLook=f=>{const v=new FormData(f),o={};for(const n in LOOK)o[n]=Number(v.get(n));return o}
+function redress(f){const a=formLook(f);$('#avatar').innerHTML=person(a);f.querySelectorAll('.pic').forEach(e=>e.innerHTML=thumb(a,e.dataset.n,Number(e.dataset.i)))}
 const face=k=>person(look(k))
 const bar=(L,txt)=>`<div class="xpbar" role="img" aria-label="${L.xp-L.from} points sur ${L.to-L.from}"><i style="width:${Math.round((L.xp-L.from)/(L.to-L.from)*100)}%"></i>${txt?`<span>${L.xp-L.from} / ${L.to-L.from}</span>`:''}</div>`
 /* ---- ma classe ---- */
@@ -713,7 +807,7 @@ const n=done(k,d).length-had
 if(n)give(k,n,d.title+' : '+(n>0?plur(n,'phrase')+' apprise'+(n>1?'s':''):plur(-n,'phrase')+' retirée'+(n<-1?'s':'')))
 }
 function bulkDialog(){
-dialog('Ajouter une liste','<form autocomplete="off" data-type="bulk"><p>Un élève par ligne : prénom puis nom. Ajoute « ; G » ou « ; F » à la fin pour choisir un personnage garçon ou fille.</p><label>Liste de la classe<textarea name="names" required rows="10" maxlength="12000" placeholder="Yassine Benali ; G&#10;Amina Diallo ; F&#10;Ibrahim Kaya"></textarea></label><div class="actions"><button class="primary">'+icon('check')+'Ajouter</button></div></form>')
+dialog('Ajouter une liste','<form autocomplete="off" data-type="bulk"><p>Un élève par ligne : prénom puis nom. Chacun reçoit un personnage que tu peux changer dans sa fiche.</p><label>Liste de la classe<textarea name="names" required rows="10" maxlength="12000" placeholder="Prénom Nom&#10;Prénom Nom"></textarea></label><div class="actions"><button class="primary">'+icon('check')+'Ajouter</button></div></form>')
 }
 /* ---- récompenses ---- */
 let track=null
@@ -802,9 +896,11 @@ if(other>=0&&slot!==other)db.selected[other]=prev
 db.selected[slot]=v;slot=null;modal.close();save();board()
 }
 function navBar(){
+document.documentElement.classList.toggle('night',db.night===true)
+$('meta[name=theme-color]').content=db.night?'#191636':'#f2f3ff'
 nav.innerHTML=`<div class="head"><button data-a="board" class="logo">${logo}Nour</button>
 <nav>${[['board','Tableau'],['book','Bibliothèque'],['users','Ma classe'],['rewards','Récompenses'],['cup','Podium'],['quiz','Quiz']].map(([k,t])=>btn(k,t,k,view===k?'current':'')).join('')}</nav>
-<div class="row">${btn('settings','','gear','square','Réglages et sauvegarde')}${btn('fullscreen','<span>'+(document.fullscreenElement?'Quitter':'Plein écran')+'</span>',document.fullscreenElement?'exit':'full','dark','Plein écran ou retour')}</div></div>`
+<div class="row">${btn('night','',db.night?'sun':'moon','square',db.night?'Passer en mode jour':'Passer en mode nuit')}${btn('settings','','gear','square','Réglages et sauvegarde')}${btn('fullscreen','<span>'+(document.fullscreenElement?'Quitter':'Plein écran')+'</span>',document.fullscreenElement?'exit':'full','dark','Plein écran ou retour')}</div></div>`
 }
 const heading=(title,actions)=>`<div class="heading"><h1>${title}${glint}</h1><div class="row">${actions}</div></div>`
 const empty=(ic,title,subtitle,act)=>`<div class="empty panel">${icon(ic)}<h2>${title}</h2><p>${subtitle}</p>${act}</div>`
@@ -870,8 +966,8 @@ form('dua',v,field('Titre','title',d?.title,100)+field('Référence (facultative
 const blank=()=>({score:0,xp:0,cuz:0,lines:{},log:[],given:[]})
 function editKid(v){
 const k=kid(v)
-const a=look(k||{id:'n'}),set=(t,n,l,cur,cls='')=>`<fieldset><legend>${t}</legend><div class="swatches">${l.map(([val,inner,bg])=>`<label><input type="radio" name="${n}" value="${val}" ${String(val)===String(cur)?'checked':''} ${bg?'aria-label="'+t+' '+(Number(val)+1)+'"':''}><span class="${bg?'':'word'}" ${bg?'style="background:'+bg+'"':''}>${inner}</span></label>`).join('')}</div></fieldset>`
-form('kid',v,'<div class="scene avatar" id="avatar">'+person(a)+'</div>'+field('Prénom','first',k?.first)+field('Nom (facultatif)','last',k?.last,60,true)+set('Personnage','k',kinds,a.k)+set('Peau','s',SKIN.map((c,i)=>[i,'',c]),a.s)+set('Tenue','c',WEAR.map((c,i)=>[i,'',c]),a.c)+set('Cheveux','h',HAIR.slice(0,3).map((c,i)=>[i,'',c]),a.h))
+const a=look(k||{id:id()})
+form('kid',v,field('Prénom','first',k?.first)+field('Nom (facultatif)','last',k?.last,60,true)+'<div class="avatarbar"><div class="scene avatar" id="avatar">'+person(a)+'</div>'+btn('shuffle','Au hasard','star','paper')+'</div>'+outfit(a))
 }
 function privacy(){
 return `<label class="privacy"><input type="checkbox" id="privacy" ${db.first?'checked':''}> Prénoms seuls</label>`
@@ -894,7 +990,7 @@ function stage(){
 const bands=ranks()
 return `<section class="stage" aria-label="Classement de la classe">${[3,1,0,2,4].map(i=>{
 const line=bands[i],tag=['Première','Deuxième','Troisième','Quatrième','Cinquième'][i]+' place'
-return `<div class="place place${i}"><div class="winners">${line.length?line.map(k=>`<div class="winner">${btn('place:'+i,name(k),'','who',tag+' · Modifier le podium')}<span>${k.score} pt${k.score>1?'s':''}</span>${btn('win:'+k.id,'+1','','quick','Un point pour '+k.first)}</div>`).join(''):btn('place:'+i,'Ajouter un nom','plus','assign',tag+' · Ajouter un nom')}</div><button class="block" data-a="place:${i}" aria-label="${tag} · Configurer">${award(i)}</button></div>`
+return `<div class="place place${i}"><div class="winners">${line.length?line.slice(0,line.length>3?2:3).map(k=>`<div class="winner">${btn('place:'+i,name(k),'','who',tag+' · Modifier le podium')}<span>${k.score} pt${k.score>1?'s':''}</span>${btn('win:'+k.id,'+1','','quick','Un point pour '+k.first)}</div>`).join('')+(line.length>3?btn('place:'+i,'+ '+(line.length-2)+' autres','','more',tag+' · Voir tous les élèves'):''):btn('place:'+i,'Ajouter un nom','plus','assign',tag+' · Ajouter un nom')}</div><button class="block" data-a="place:${i}" aria-label="${tag} · Configurer">${award(i)}</button></div>`
 }).join('')}</section>`
 }
 function podium(){board()}
@@ -928,7 +1024,7 @@ function destination(){
 return view==='cup'||view==='book'&&from==='cup'?'cup':'board'
 }
 function settings(){
-dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Les homonymes sont numérotés dans l’ordre d’inscription.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un texte pour le remplacer, ou sur l’icône d’agrandissement pour l’afficher seul. Maj + clic souligne le passage. Dans le quiz, les flèches changent de question et la barre espace affiche la réponse. En mode « Par cœur », cliquez pour le révéler.</p><p>Les douas proviennent du Coran et de hadiths. Les sourates suivent les versets numérotés. Récitez la basmala avant de commencer, sauf pour Al-Fatiha où elle est déjà affichée. La phonétique aide à suivre la voix du professeur. En français, un accent circonflexe allonge la voyelle, « kh » est le kh raclé, « gh » un r grasseyé, « dh » et « th » se disent comme en anglais, et l’apostrophe marque ʿayn ou hamza. En turc, l’écriture suit celle des livres de prière turcs.</p>')
+dialog('Réglages et sauvegarde',privacy()+'<p>Ce choix s’applique à la liste et au podium. Deux élèves au même prénom sont distingués par l’initiale de leur nom.</p><h3>Données de la classe</h3><p>Tout est enregistré dans ce navigateur sur cet ordinateur. Utilisez un profil réservé au professeur, hors navigation privée. Effacer les données du site supprime la classe.</p><p>Le fichier exporté contient les noms et les scores en clair. Gardez-le en lieu sûr.</p><div class="row">'+btn('export','Exporter','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Au tableau</h3><p>Cliquez sur un texte pour le remplacer, ou sur l’icône d’agrandissement pour l’afficher seul. Maj + clic souligne le passage. Dans le quiz, les flèches changent de question et la barre espace affiche la réponse. En mode « Par cœur », cliquez pour le révéler.</p><p>Les douas proviennent du Coran et de hadiths. Les sourates suivent les versets numérotés. Récitez la basmala avant de commencer, sauf pour Al-Fatiha où elle est déjà affichée. La phonétique aide à suivre la voix du professeur. En français, un accent circonflexe allonge la voyelle, « kh » est le kh raclé, « gh » un r grasseyé, « dh » et « th » se disent comme en anglais, et l’apostrophe marque ʿayn ou hamza. En turc, l’écriture suit celle des livres de prière turcs.</p>')
 }
 let pending
 function ask(title,msg,act,fn){
@@ -947,12 +1043,11 @@ for(const el of f.querySelectorAll('input[required],textarea'))if(!el.value.trim
 const val=k=>vals.get(k).trim()
 if(t==='bulk'){
 let n=0
-for(let l of vals.get('names').split(/\n/).map(x=>x.trim()).filter(Boolean)){
+for(const l of vals.get('names').split(/\n/).map(x=>x.trim()).filter(Boolean)){
 if(db.kids.length>=400)break
-const g=l.match(/[;,\t\s]+([GF])$/i)?.[1]?.toUpperCase();if(g)l=l.replace(/[;,\t\s]+[GF]$/i,'')
 const p=(/[;,\t]/.test(l)?l.split(/[;,\t]/):l.split(/\s+/)).map(x=>x.trim()).filter(Boolean)
 if(!p.length)continue
-db.kids.push({id:id(),first:p[0].slice(0,60),last:p.slice(1).join(' ').slice(0,60),...blank(),...(g?{av:{k:g==='F'?'f':'g'}}:{})});n++
+db.kids.push({id:id(),first:p[0].slice(0,60),last:p.slice(1).join(' ').slice(0,60),...blank()});n++
 }
 save();modal.close();query='';main();notify(n+' élève'+(n>1?'s':'')+' ajouté'+(n>1?'s':''));return
 }
@@ -971,7 +1066,7 @@ if(v){Object.assign(duo(v),d,{own:true});active='';shown.clear()}
 else{d.id=id();db.duas.unshift(d);if(selection.length<4)selection.push(d.id)}
 query=''
 }else{
-const k={first:val('first'),last:val('last'),av:{k:vals.get('k'),s:+vals.get('s'),c:+vals.get('c'),h:+vals.get('h')}}
+const k={first:val('first'),last:val('last'),av:formLook(f)}
 if(v)Object.assign(kid(v),k);else db.kids.push({...k,id:id(),...blank()})
 query=''
 }
@@ -980,7 +1075,7 @@ if(t==='kid'&&view!=='users')point()
 })
 document.addEventListener('input',e=>{
 if(e.target.id==='q'){query=e.target.value;modal.querySelector('#list')&&modal.open||(!modal.open&&view==='book')?duaList():kidList()}
-if(e.target.form?.dataset.type==='kid'&&e.target.type==='radio'){const v=new FormData(e.target.form);$('#avatar').innerHTML=person({k:v.get('k'),s:+v.get('s'),c:+v.get('c'),h:+v.get('h')})}
+if(e.target.form?.dataset.type==='kid'&&e.target.type==='radio')redress(e.target.form)
 if(e.target.id==='privacy'){db.first=e.target.checked;save();main()}
 })
 $('#file').onchange=async e=>{
@@ -1009,6 +1104,8 @@ case 'filter':filter=v;$('#filters').innerHTML=filterButtons();duaList();break
 case 'quiz':case 'board':case 'book':case 'cup':case 'users':go(a);break
 case 'rewards':track=view==='users'&&pupil?pupil:track;go(a);break
 case 'pupil':if(view!=='users')go('users');modal.close();if(pupil!==v)openText=null;pupil=v;roster();window.scrollTo(0,0);break
+case 'shuffle':{const f=b.closest('form');for(const n in LOOK){const l=f.querySelectorAll('[name="'+n+'"]');l[Math.floor(Math.random()*l.length)].checked=true}redress(f);break}
+case 'night':db.night=!db.night;save();navBar();break
 case 'sort':sort=v;roster();break
 case 'unfold':openText=openText===v?null:v;roster();break
 case 'phrase':{const k=kid(pupil),d=duo(v),on=done(k,d),n=Number(i);setLine(k,d,on.includes(n)?on.filter(x=>x!==n):[...on,n]);save();roster();break}
