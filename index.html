@@ -680,7 +680,7 @@ function roster(){
 if(pupil&&kid(pupil))return pupilPage()
 pupil=null
 app.innerHTML=heading('Ma classe',btn('bulk','Ajouter une liste','users','paper')+btn('newkid','Ajouter un élève','plus','primary'))+
-(db.kids.length?`<div class="bar2">${search('Chercher un élève')}<div class="compact">${sortBtns()}</div>${privacy()}</div><div id="kids" class="crew"></div><div class="under"><span>${plur(db.kids.length,'élève')}</span>${btn('reset','Remettre le podium à zéro','','danger')}${btn('clearall','Vider la classe','trash','danger')}</div>`:empty('users','Qui participe au cours ?','Colle la liste de ta classe, un élève par ligne. Les noms restent dans ce navigateur.',btn('bulk','Ajouter une liste','users','primary')))
+(db.kids.length?`<div class="bar2">${search('Chercher un élève')}<div class="compact">${sortBtns()}</div>${privacy()}</div><div id="kids" class="crew"></div><div class="under"><span>${plur(db.kids.length,'élève')}</span></div>`:empty('users','Qui participe au cours ?','Colle la liste de ta classe, un élève par ligne. Les noms restent dans ce navigateur.',btn('bulk','Ajouter une liste','users','primary')))
 if(db.kids.length)kidList()
 }
 function kidList(){
@@ -1055,14 +1055,12 @@ save();main()
 });break
 case 'point':point();break
 case 'bulk':bulkDialog();break
-case 'clearall':ask('Vider la classe ?','Les '+db.kids.length+' élèves, leurs points et leurs niveaux seront supprimés. Cette action est définitive.','Tout supprimer',()=>{db.kids=[];db.places=[[],[],[],[],[]];db.manual=false;save();main()});break
 case 'add':case 'sub':{
 const k=kid(v);give(k,a==='add'?1:-1,a==='add'?'Point libre':'Point retiré');save();kidList()
 if(view==='cup')podium()
 const target=modal.open?modal:app
 target.querySelector('[data-a="add:'+v+'"]')?.closest('.line')?.classList.add('flash')
 break}
-case 'reset':ask('Repartir à zéro ?','Tous les élèves seront conservés, ainsi que leurs niveaux et leurs textes appris. Seuls les points du podium sont remis à zéro.','Remettre à zéro',()=>{db.kids.forEach(k=>k.score=0);save();main()});break
 case 'settings':settings();break
 case 'import':$('#file').click();break
 case 'export':{
