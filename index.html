@@ -321,7 +321,6 @@ progress{accent-color:#795adc;width:min(380px,80%);height:12px}
 .users .heading{max-width:none}
 /* --- personnages --- */
 .person{display:block;height:100%;width:100%}
-.rk0{--a:#e4e9f6;--b:#a7b4d4;--k:#56648c;--f:#8a98bd}.rk1{--a:#dcf8df;--b:#79d08b;--k:#1f7a3a;--f:#35ad58}.rk2{--a:#dbeeff;--b:#74b6f5;--k:#1b62b0;--f:#2d8be8}.rk3{--a:#ecdfff;--b:#b086f7;--k:#6a34c4;--f:#8d4fec}.rk4{--a:#fff2c9;--b:#ffc83d;--k:#8a5a00;--f:#eda400}.rk5{--a:#ffe0d6;--b:#ff8a66;--k:#b03312;--f:#ec5530}.rk6{--a:#ffe1f5;--b:#f070c4;--k:#a31a78;--f:#dd3aa5}
 .scene{display:grid;place-items:end center;position:relative;background:radial-gradient(circle at 50% 34%,#fff 0 24%,transparent 62%),linear-gradient(var(--a),var(--b));overflow:hidden}
 .bar2,.under,.crumbs{display:flex;align-items:center;gap:14px}
 .bar2{margin-bottom:18px}.bar2 .search{margin:0;max-width:460px;background:white}.bar2 .privacy{margin-left:auto}
@@ -461,7 +460,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .night .winner{background:#2b2757f2}.night .quick{background:#443c86;color:#e6e0ff}.night .assign{background:#221f48cc;color:#d8d3f7;border-color:#6d67a3}
 .night .cup .heading .mode,.night .mode{color:#cfc4ff}
 .night .stage:before{opacity:.6}
-.night .rk0{--a:#3e4668;--b:#2a3050;--k:#b9c5ea}.night .rk1{--a:#2d6b40;--b:#1c4429;--k:#8de3a4}.night .rk2{--a:#2a5e96;--b:#1a3c66;--k:#9ccdff}.night .rk3{--a:#5b3a9b;--b:#38236a;--k:#cfb3ff}.night .rk4{--a:#8a6413;--b:#543c0c;--k:#ffd668}.night .rk5{--a:#96402a;--b:#5c2517;--k:#ffb29a}.night .rk6{--a:#8c2f6d;--b:#561b43;--k:#ffa6de}
 .night .avatar{--a:#3b3574;--b:#2c2759}
 .night .scene{background:radial-gradient(circle at 50% 40%,#ffffff2b 0 20%,transparent 64%),linear-gradient(var(--a),var(--b))}
 .night .badge,.night .nexttier{background:#100e26;color:#fff}.night .nexttier:hover{background:#2f2a5c}
@@ -507,8 +505,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .xpbar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),#1b154520 calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
 .xpbar span{z-index:1;font-size:.84rem;font-weight:880;color:#2a2450;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .night .xpbar span{text-shadow:0 0 3px #000,0 0 3px #000}.night .xpbar i{background:linear-gradient(#ffcf5c,#d98a00)}
-.pos{position:absolute;left:9px;top:9px;border-radius:11px;padding:4px 10px;font-size:1.02rem;font-weight:900;color:#5c3c00;background:linear-gradient(#ffe58d,#ffb632);box-shadow:0 2px 4px #0003}.pos sup{font-size:.65em}
-.p2{background:linear-gradient(#f4f7ff,#aebbd8);color:#36466f}.p3{background:linear-gradient(#ffcfae,#e08f60);color:#6b2d10}
 .mark{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:11px;background:white;border:2px solid #b23153;color:white;display:grid;place-items:center}
 .out .mark{background:#c42f56}.mate.out,.night .mate.out{background:#c42f56}.out .person{opacity:.4}
 .primary.red,.primary.red:hover{background:#c42f56}
@@ -534,6 +530,64 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 @keyframes fall{to{transform:translateY(108dvh) rotate(calc(var(--r) + 540deg))}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
 @media(max-width:860px){.crew{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
+
+/* --- une couleur par niveau, effets croissants --- */
+.lx{--a:hsl(var(--h) var(--s) 90%);--b:hsl(var(--h2) var(--s) 64%);--f:hsl(var(--h) var(--s) 47%);--f2:hsl(var(--h2) var(--s) 50%);--k:hsl(var(--h) var(--s) 30%);--g:hsl(var(--h) var(--s) 55%)}
+.night .lx,.night.lx{--a:hsl(var(--h) var(--s) 34%);--b:hsl(var(--h2) var(--s) 20%);--k:hsl(var(--h) 85% 80%)}
+.t3{--a:hsl(var(--h) var(--s) 80%);--b:hsl(var(--h2) var(--s) 52%)}
+.t4{--a:hsl(var(--h) var(--s) 68%);--b:hsl(var(--h2) var(--s) 40%)}
+.t5,.night .t5{--a:hsl(var(--h) var(--s) 46%);--b:hsl(var(--h2) var(--s) 19%)}
+.t6,.night .t6{--a:hsl(var(--h) var(--s) 50%);--b:hsl(var(--h2) var(--s) 24%)}
+.scene{display:grid}.scene>.person{position:relative;z-index:1}
+.t0 .scene{background:linear-gradient(var(--a),var(--b))}
+.fx,.fx i{position:absolute;inset:0;pointer-events:none}
+.lx:not(.t0) .scene{background:linear-gradient(var(--a),var(--b))}
+.rays{background:repeating-conic-gradient(#fff5 0 10deg,transparent 10deg 20deg);inset:-60%!important;border-radius:50%;animation:turn 40s linear infinite;-webkit-mask:radial-gradient(#000 12%,transparent 62%);mask:radial-gradient(#000 12%,transparent 62%)}
+.night .t1 .rays,.night .t2 .rays{opacity:.5}
+@keyframes turn{to{transform:rotate(360deg)}}
+.aura{background:radial-gradient(circle at 50% 52%,#fffc 0,hsl(var(--h) 100% 78%/.6) 28%,transparent 60%);animation:pulse 2.6s ease-in-out infinite}
+.night .aura{opacity:.6}@keyframes pulse{50%{transform:scale(1.13);opacity:.72}}
+.fire{position:absolute;left:50%;bottom:-4%;height:98%;margin-left:-62%;width:124%;fill:hsl(var(--h) 98% 58%/.85);transform-origin:50% 100%;animation:burn 1.5s ease-in-out infinite}
+.fire .in{fill:hsl(var(--h2) 100% 78%/.9)}@keyframes burn{25%{transform:scale(1.03,1.06) skewX(1.5deg)}60%{transform:scale(.98,.96) skewX(-1.5deg)}}
+.wings{position:absolute;left:50%;top:14%;width:112%;margin-left:-56%;fill:#fff;opacity:.93;animation:flap 2.8s ease-in-out infinite;transform-origin:50% 75%}
+@keyframes flap{50%{transform:scale(.94,1.05) translateY(-3px)}}
+.cosmos{background:radial-gradient(circle at 24% 28%,hsl(var(--h) 100% 66%/.9),transparent 38%),radial-gradient(circle at 80% 62%,hsl(var(--h2) 100% 62%/.9),transparent 44%);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.3) translate(5%,-5%)}}
+.fx b{position:absolute;width:17px;height:17px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 2.4s var(--d) ease-in-out infinite;transform:scale(var(--z))}
+.t4 .fx b,.t5 .fx b,.t6 .fx b{background:#ffe99a;z-index:2}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(calc(var(--z)*.4))}50%{opacity:1;transform:scale(var(--z)) rotate(40deg)}}
+.crown{fill:#ffc531;stroke:#a35f00;stroke-width:2.5;stroke-linejoin:round;overflow:visible}
+.crest{position:relative;display:block;width:56px;height:62px;margin:-34px auto 2px!important;z-index:2}
+.crest .shield{width:100%;height:100%;position:relative}
+.crest .fins{position:absolute;width:226%;left:-63%;top:-34%;fill:var(--f2);stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke;overflow:visible}
+.t3 .fins,.t4 .fins,.t5 .fins,.t6 .fins{fill:#ffc531}
+.crest .crown{position:absolute;width:64%;left:18%;top:-29%;z-index:1}
+.shield .s3{fill:var(--f2);opacity:.75}.shield text{stroke:#0006;stroke-width:3px}
+.t3 .s1,.t4 .s1,.t5 .s1,.t6 .s1{fill:#ffd65c}
+.hero .crest{width:88px;height:97px;margin:-56px auto 0!important}.hero>.scene{margin:0}
+.upcard .crest{width:116px;height:128px;margin:-68px auto 0!important}.upcard .crest .shield,.hero .crest .shield{margin:0;width:100%;height:100%}
+.mate,.mate:hover,.night .mate,.night .mate:hover{background:linear-gradient(140deg,var(--f),var(--f2) 50%,var(--f))}
+.mate.t1{box-shadow:0 6px 16px hsl(var(--h) var(--s) 45%/.35)}
+.mate.t2{box-shadow:0 0 0 2px #fff9,0 6px 20px hsl(var(--h) var(--s) 45%/.55)}
+.mate.t3{box-shadow:0 0 22px hsl(var(--h) var(--s) 50%/.7)}
+.mate.t4{box-shadow:0 0 0 3px #ffd65c,0 0 28px hsl(var(--h) var(--s) 50%/.85)}
+.mate.t5{box-shadow:0 0 0 3px #ffd65c,0 0 36px hsl(var(--h) 100% 55%/.95)}
+.mate.t6{box-shadow:0 0 0 4px #ffd65c,0 0 46px hsl(var(--h) 100% 60%)}
+.t2 .scene:after,.t3 .scene:after,.t4 .scene:after,.t5 .scene:after,.t6 .scene:after{content:'';position:absolute;z-index:3;inset:-20% 60% -20% -40%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-14deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,62%{translate:0}100%{translate:420%}}
+.t6 .scene{animation:rainbow 7s linear infinite}@keyframes rainbow{to{filter:hue-rotate(360deg)}}
+.t6 .scene>.person{animation:rainbow 7s linear infinite reverse}
+.mate.out,.night .mate.out,.mate.out:hover{background:#c42f56}
+.lv1.ok{background:linear-gradient(150deg,var(--f),var(--f2));color:#fff;text-shadow:0 1px 3px #0007}.lv1:not(.ok){background:hsl(var(--h) var(--s) 50%/.3);color:#e6e1ff}
+.tier:not(.ok){background:hsl(var(--h) var(--s) 50%/.32);box-shadow:inset 0 0 0 2px hsl(var(--h) var(--s) 65%/.7)}
+.tier.ok,.night .tier.ok{background:linear-gradient(160deg,var(--f),var(--f2));color:#fff;text-shadow:0 1px 3px #0008}.tier>b{text-shadow:none}
+.nexttier{text-align:left}
+#party .beams{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax;background:repeating-conic-gradient(hsl(var(--h) 100% 62%/.42) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(#000 8%,transparent 60%);mask:radial-gradient(#000 8%,transparent 60%);animation:turn 24s linear infinite}
+.upcard{position:relative}.upcard .scene{display:grid;border-color:var(--f)}
+.t5 .upcard,.t6 .upcard,.t4 .upcard,.t5 .upcard{animation-duration:.7s}
+@media(prefers-reduced-motion:reduce){.fx b{opacity:.8}}
+
+.mate strong{color:var(--ink)}.t6 .fx .rays{animation-duration:14s}.t5 .rays{animation-duration:20s}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -753,7 +807,19 @@ const QUIZ=[
 const COST=[5,9,12,14,15],LAST=30
 const cost=l=>COST[Math.min(l,COST.length)-1]
 const need=l=>{let s=0;for(let i=1;i<l;i++)s+=cost(i);return s}
+/* une couleur par niveau, puis deux couleurs à partir du niveau 15 : [teinte, teinte 2, saturation] */
+const HUES=[[222,222,16],[100,120,52],[152,160,62],[178,186,70],[203,212,82],[228,238,80],[254,262,76],[280,290,72],[316,324,76],[350,358,80],[20,12,90],[42,34,94],[74,60,72],[166,190,76],[265,196,84],[342,28,88],[192,140,80],[46,358,92],[292,340,84],[48,32,98],[212,284,88],[2,328,88],[160,64,82],[302,200,86],[8,48,98],[186,262,90],[330,44,92],[134,204,86],[272,2,90],[45,300,96]]
 const rankOf=l=>Math.min(Math.floor(l/5),6)
+const lv=l=>{const [h,h2,s]=HUES[Math.min(l,HUES.length)-1];return `lx t${rankOf(l)}" style="--h:${h};--h2:${h2};--s:${s}%`}
+const WING='<path d="M100 98C82 62 52 40 6 26 12 44 24 54 36 59 27 62 20 61 13 58 21 76 36 83 48 85 41 89 35 90 28 88 44 108 76 112 100 106Z"/>'
+const FIRE='M100 158C40 158 20 120 33 82 40 98 50 102 54 96 44 62 66 40 74 12 84 40 92 46 98 32 103 18 101 9 104 0 118 26 120 46 128 52 136 44 136 30 134 18 158 50 152 78 150 92 158 92 165 84 167 72 186 118 160 158 100 158Z'
+const crown='<svg class="crown" viewBox="0 0 90 46" aria-hidden="true"><path d="M20 41L11 12 32 25 45 4 58 25 79 12 70 41Z"/><circle cx="11" cy="10" r="5"/><circle cx="45" cy="5" r="5"/><circle cx="79" cy="10" r="5"/></svg>'
+/* les effets s’ajoutent au fil des niveaux */
+function fx(l){
+const n=l<3?0:Math.min(16,Math.floor(l/2)+1)
+return `<span class="fx" aria-hidden="true">${l>=5?'<i class="rays"></i>':''}${l>=25?'<i class="cosmos"></i>':''}${l>=10?'<i class="aura"></i>':''}${l>=20?`<svg class="wings" viewBox="0 0 200 130"><g>${WING}</g><g transform="translate(200 0) scale(-1 1)">${WING}</g></svg>`:''}${l>=15?`<svg class="fire" viewBox="0 0 200 160"><path d="${FIRE}"/><path class="in" transform="translate(30 48) scale(.7)" d="${FIRE}"/></svg>`:''}${Array.from({length:n},(_,i)=>`<b style="left:${(i*41+9)%94}%;top:${(i*29+7)%78}%;--z:${.5+(i*7%5)*.2};--d:${-(i*.43).toFixed(2)}s"></b>`).join('')}</span>`
+}
+const scene=(k,l,extra='',cls='')=>`<span class="scene ${cls}">${fx(l)}${face(k)}${extra}</span>`
 function lvl(k){const x=k.xp||0;let l=1,from=0;while(x>=from+cost(l)){from+=cost(l);l++}return {l,rank:rankOf(l),from,to:from+cost(l),xp:x}}
 const plur=(n,w)=>n+' '+w+(n>1?'s':'')
 let gain=null
@@ -768,13 +834,14 @@ if(A.l>B.l)levelUp(k,A,B.l)
 let partyTimer
 function levelUp(k,L,old){
 const el=$('#party'),p=Math.floor(L.l/5)*5,tier=p>old&&p<=LAST,prize=db.rewards[p]
-const bits=Array.from({length:34},(_,i)=>`<i style="--x:${(i*37%100)}vw;--d:${(i%9)*.07}s;--r:${i*53%360}deg;--c:${['#ffc344','#7d63f0','#35c79a','#4c9bff','#ff6f91'][i%5]}"></i>`).join('')
-el.className='rk'+L.rank
-el.innerHTML=`<div class="confetti" aria-hidden="true">${bits}</div><div class="upcard"><div class="scene">${face(k)}</div>${shield(L.l)}<strong>Niveau ${L.l} !</strong><span>${name(k)}</span>${tier?`<em>${icon('gift')}${prize?esc(prize.icon+' '+prize.name):'Palier '+p+' : récompense débloquée'}</em>`:''}</div>`
+const bits=Array.from({length:Math.min(110,20+L.l*4)},(_,i)=>`<i style="--x:${Math.floor(Math.random()*100)}vw;--d:${(Math.random()*.9).toFixed(2)}s;--r:${i*53%360}deg;--c:${['#ffc344','#7d63f0','#35c79a','#4c9bff','#ff6f91'][i%5]}"></i>`).join('')
+el.className='lx t'+L.rank;const [h,h2,s]=HUES[Math.min(L.l,HUES.length)-1];for(const [n,v] of [['--h',h],['--h2',h2],['--s',s+'%']])el.style.setProperty(n,v)
+el.innerHTML=`<div class="confetti" aria-hidden="true">${bits}</div>${L.l>=5?'<i class="beams"></i>':''}<div class="upcard">${scene(k,L.l)}${crest(L.l)}<strong>Niveau ${L.l} !</strong><span>${name(k)}</span>${tier?`<em>${icon('gift')}${prize?esc(prize.icon+' '+prize.name):'Palier '+p+' : récompense débloquée'}</em>`:''}</div>`
 if(el.showPopover){try{el.hidePopover()}catch{}el.showPopover()}
 clearTimeout(partyTimer);partyTimer=setTimeout(()=>{try{el.hidePopover()}catch{}el.replaceChildren()},tier?3600:2300)
 }
 const shield=l=>`<svg class="shield" viewBox="0 0 60 66" role="img" aria-label="Niveau ${l}"><path class="s1" d="M30 1L57 10V34Q57 54 30 65 3 54 3 34V10Z"/><path class="s2" d="M30 7L51 14V34Q51 49 30 58.5 9 49 9 34V14Z"/><path class="s3" d="M30 7L51 14V34Q51 36 50.5 38L9.5 26V14Z"/><text x="30" y="${l>99?39:41}" text-anchor="middle" font-size="${l>99?19:l>9?24:28}">${l}</text></svg>`
+const crest=l=>`<span class="crest">${l>=10?`<svg class="fins" viewBox="0 0 200 130" aria-hidden="true"><g>${WING}</g><g transform="translate(200 0) scale(-1 1)">${WING}</g></svg>`:''}${l>=20?crown:''}${shield(l)}</span>`
 const line=(d,i)=>db.tr&&TR[d.id]&&!d.own?TR[d.id][i]:d.parts[i][1]
 const janaza=(d,i)=>d.id==='d5'&&!d.own&&i===3
 const done=(k,d)=>(k.lines[d.id]||[]).filter(i=>i<d.parts.length)
@@ -845,10 +912,9 @@ if(db.kids.length)kidList()
 function kidList(){
 const host=$('#kids');if(!host)return
 const compact=modal.contains(host)
-const top=[...new Set(db.kids.map(k=>k.xp).filter(Boolean))].sort((a,b)=>b-a)
-host.innerHTML=kidSet().map(k=>{const L=lvl(k),pos=top.indexOf(k.xp)+1,out=trashing?.has(k.id)
+host.innerHTML=kidSet().map(k=>{const L=lvl(k),out=trashing?.has(k.id)
 return compact?`<div class="line"><button class="choice mini" data-a="pupil:${k.id}">${face(k)}<span>${name(k)}<small>Niveau ${L.l}</small></span></button><div class="row">${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}</div></div>`
-:`<button class="mate rk${L.rank} ${trashing?'picking':''} ${out?'out':''}" data-a="${trashing?'trashpick':'pupil'}:${k.id}" ${trashing?`aria-pressed="${out}"`:''}><span class="scene">${face(k)}${pos&&pos<4?`<b class="pos p${pos}">${pos}<sup>${pos===1?'er':'e'}</sup></b>`:''}${trashing?`<b class="mark">${out?icon('check'):''}</b>`:''}</span>${shield(L.l)}<strong>${name(k)}</strong>${bar(L,true)}</button>`}).join('')||'<p>Aucun élève trouvé.</p>'
+:`<button class="mate ${trashing?'picking':''} ${out?'out':''} ${lv(L.l)}" data-a="${trashing?'trashpick':'pupil'}:${k.id}" ${trashing?`aria-pressed="${out}"`:''}>${scene(k,L.l,trashing?`<b class="mark">${out?icon('check'):''}</b>`:'')}${crest(L.l)}<strong>${name(k)}</strong>${bar(L,true)}</button>`}).join('')||'<p>Aucun élève trouvé.</p>'
 }
 function pupilPage(){
 const k=kid(pupil),L=lvl(k),g=gain?.id===pupil?gain:null,all=[...db.kids].sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr')),at=all.indexOf(k)
@@ -857,7 +923,7 @@ const cat=d=>d.kind==='surah'?1:0,texts=[...db.duas].sort((a,b)=>cat(a)-cat(b)||
 const row=d=>{const on=done(k,d),n=d.parts.length,open=openText===d.id
 return `<div class="text ${on.length===n?'full':''} ${open?'open':''}"><button class="texthead" data-a="unfold:${d.id}" aria-expanded="${open}"><span class="tick">${on.length===n?icon('check'):on.length||''}</span><span class="tt">${esc(d.title)}</span><span class="dots">${d.parts.map((_,i)=>`<i class="${on.includes(i)?'on':''}"></i>`).join('')}</span><b>${on.length}/${n}</b></button>${open?`<div class="phrases">${d.parts.map((p,i)=>`<button data-a="phrase:${d.id}:${i}" aria-pressed="${on.includes(i)}"><span class="box">${on.includes(i)?icon('check'):''}</span><span>${esc(line(d,i))}${janaza(d,i)?'<em>prière de janaza</em>':''}</span><b>+1</b></button>`).join('')}${on.length<n?btn('whole:'+d.id,'Tout est appris (+'+(n-on.length)+')','check','primary'):''}</div>`:''}</div>`}
 app.innerHTML=`<div class="crumbs">${btn('users','Ma classe','prev','paper')}<div class="row">${btn('pupil:'+all[(at-1+all.length)%all.length].id,'','prev','square paper','Élève précédent',all.length<2)}${btn('pupil:'+all[(at+1)%all.length].id,'','next','square paper','Élève suivant',all.length<2)}</div></div>
-<div class="sheet2"><aside class="panel hero rk${L.rank}"><div class="scene ${g?.n>0?'hop':''}">${face(k)}${g?`<b class="plus ${g.n<0?'neg':''}">${g.n>0?'+':'−'}${Math.abs(g.n)}</b>`:''}</div>${shield(L.l)}<h1>${name(k)}</h1><p class="lvname">Niveau ${L.l}</p>${bar(L,true,g)}<p class="left">Encore <b>${plur(L.to-L.xp,'point')}</b> pour le niveau ${L.l+1}</p>
+<div class="sheet2"><aside class="panel hero ${lv(L.l)}">${scene(k,L.l,g?`<b class="plus ${g.n<0?'neg':''}">${g.n>0?'+':'−'}${Math.abs(g.n)}</b>`:'',g?.n>0?'hop':'')}${crest(L.l)}<h1>${name(k)}</h1><p class="lvname">Niveau ${L.l}</p>${bar(L,true,g)}<p class="left">Encore <b>${plur(L.to-L.xp,'point')}</b> pour le niveau ${L.l+1}</p>
 <dl><div><dt>Points gagnés</dt><dd>${L.xp}</dd></div><div><dt>Pages du Cüz</dt><dd>${k.cuz}</dd></div><div><dt>Tecvid appris</dt><dd>${k.tec.length}</dd></div><div><dt>Phrases apprises</dt><dd>${db.duas.reduce((s,d)=>s+done(k,d).length,0)}</dd></div></dl>
 <div class="road" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${L.l%5>=i||L.l>=LAST?'on':''}"></i>`).join('')}<b>${db.rewards[next]?.icon||icon('gift')}</b></div><button class="nexttier" data-a="rewards">${icon('gift')}<span>${L.l>=LAST?'Tous les paliers sont atteints':'Palier niveau '+next+' : encore '+plur(left,'point')}</span></button>
 <div class="row tail">${btn('editkid:'+k.id,'Modifier','edit','paper')}${btn('del:kid:'+k.id,'Supprimer','trash','danger')}</div></aside>
@@ -886,9 +952,9 @@ function rewards(){
 const all=[...db.kids].sort((a,b)=>b.xp-a.xp),k=kid(track)||null,L=k?lvl(k):null
 const cells=Array.from({length:LAST},(_,j)=>{const l=j+1,ok=L&&L.l>=l,now=L&&L.l===l,big=l%5===0,r=db.rewards[l]
 const here=now?`<span class="here">${face(k)}</span>`:''
-if(!big)return `<div class="lv1 ${ok?'ok':''}">${here}<b>${l}</b></div>`
+if(!big)return `<div class="lv1 ${ok?'ok':''} ${lv(l)}">${here}<b>${l}</b></div>`
 const got=db.kids.filter(p=>lvl(p).l>=l).length
-return `<button class="tier rk${rankOf(l)} ${ok?'ok':''}" data-a="tier:${l}">${here}<span class="prize">${r?r.icon:icon(ok?'gift':'lock')}</span><strong>${r?esc(r.name):'À choisir'}</strong><small>${need(l)} points</small><b>${l}</b>${got?`<em>${plur(got,'élève')}</em>`:''}</button>`}).join('')
+return `<button class="tier ${ok?'ok':''} ${lv(l)}" data-a="tier:${l}">${here}<span class="prize">${r?r.icon:icon(ok?'gift':'lock')}</span><strong>${r?esc(r.name):'À choisir'}</strong><small>${need(l)} points</small><b>${l}</b>${got?`<em>${plur(got,'élève')}</em>`:''}</button>`}).join('')
 app.innerHTML=heading('Récompenses','')+`<section class="pass"><div class="passhead"><div><h2>${k?name(k)+' · niveau '+L.l:'Une récompense tous les 5 niveaux'}</h2><p>${k?(L.l>=LAST?'Tous les paliers sont atteints.':'Encore '+plur(need(Math.floor(L.l/5)*5+5)-L.xp,'point')+' pour le palier '+(Math.floor(L.l/5)*5+5)+'.'):'Choisis un élève pour voir où il en est. Touche un palier pour choisir sa récompense.'}</p></div></div><div class="track" tabindex="0" aria-label="Paliers">${cells}</div></section>
 ${all.length?`<div class="chips">${all.map(p=>`<button data-a="follow:${p.id}" class="${p.id===track?'current':''}">${face(p)}<span>${name(p)}<small>Niv. ${lvl(p).l}</small></span></button>`).join('')}</div>`:`<p class="none">Ajoute tes élèves dans « Ma classe » pour suivre leur progression ici.</p>`}`
 const spot=$('.here');if(spot){const t=$('.track'),c=spot.parentElement;t.scrollLeft=c.offsetLeft-t.clientWidth/2+c.clientWidth/2}
