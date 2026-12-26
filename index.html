@@ -767,9 +767,9 @@ function redress(f){const a=formLook(f);$('#avatar').innerHTML=person(a);f.query
 const face=k=>person(look(k))
 const bar=(L,txt)=>`<div class="xpbar" role="img" aria-label="${L.xp-L.from} points sur ${L.to-L.from}"><i style="width:${Math.round((L.xp-L.from)/(L.to-L.from)*100)}%"></i>${txt?`<span>${L.xp-L.from} / ${L.to-L.from}</span>`:''}</div>`
 /* ---- ma classe ---- */
-let pupil=null,sort='name',openText=null
+let pupil=null,sort='level',openText=null
 const kidSet=()=>{const s=db.kids.filter(k=>fold(k.first+(db.first?'':' '+k.last)).includes(fold(query))).sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr'));return sort==='level'&&!modal.open?s.sort((a,b)=>b.xp-a.xp):s}
-const sortBtns=()=>[['name','A → Z'],['level','Niveau']].map(([k,l])=>btn('sort:'+k,l,'',sort===k?'current':'')).join('')
+const sortBtns=()=>[['level','Niveau'],['name','A → Z']].map(([k,l])=>btn('sort:'+k,l,'',sort===k?'current':'')).join('')
 function roster(){
 if(pupil&&kid(pupil))return pupilPage()
 pupil=null
