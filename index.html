@@ -321,7 +321,7 @@ progress{accent-color:#795adc;width:min(380px,80%);height:12px}
 .users .heading{max-width:none}
 /* --- personnages --- */
 .person{display:block;height:100%;width:100%}
-.rk0{--a:#e6f6dc;--b:#b9e2a2;--k:#3f7a2b}.rk1{--a:#d9f7f0;--b:#9ddfcf;--k:#0f6d61}.rk2{--a:#fff1cd;--b:#ffd577;--k:#8a5600}.rk3{--a:#e2ebff;--b:#aac3ff;--k:#2f4fae}.rk4{--a:#ffe3d1;--b:#ffb48b;--k:#97400f}.rk5{--a:#ffe0ef;--b:#f7a9cf;--k:#992a63}.rk6{--a:#e7dfff;--b:#b7a1ff;--k:#4f34b8}
+.rk0{--a:#e4e9f6;--b:#a7b4d4;--k:#56648c;--f:#8a98bd}.rk1{--a:#dcf8df;--b:#79d08b;--k:#1f7a3a;--f:#35ad58}.rk2{--a:#dbeeff;--b:#74b6f5;--k:#1b62b0;--f:#2d8be8}.rk3{--a:#ecdfff;--b:#b086f7;--k:#6a34c4;--f:#8d4fec}.rk4{--a:#fff2c9;--b:#ffc83d;--k:#8a5a00;--f:#eda400}.rk5{--a:#ffe0d6;--b:#ff8a66;--k:#b03312;--f:#ec5530}.rk6{--a:#ffe1f5;--b:#f070c4;--k:#a31a78;--f:#dd3aa5}
 .scene{display:grid;place-items:end center;position:relative;background:radial-gradient(circle at 50% 34%,#fff 0 24%,transparent 62%),linear-gradient(var(--a),var(--b));overflow:hidden}
 .bar2,.under,.crumbs{display:flex;align-items:center;gap:14px}
 .bar2{margin-bottom:18px}.bar2 .search{margin:0;max-width:460px;background:white}.bar2 .privacy{margin-left:auto}
@@ -461,7 +461,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .night .winner{background:#2b2757f2}.night .quick{background:#443c86;color:#e6e0ff}.night .assign{background:#221f48cc;color:#d8d3f7;border-color:#6d67a3}
 .night .cup .heading .mode,.night .mode{color:#cfc4ff}
 .night .stage:before{opacity:.6}
-.night .rk0{--a:#2c4b33;--b:#1f3827;--k:#a5dc8d}.night .rk1{--a:#1f4e50;--b:#17383d;--k:#86e3d3}.night .rk2{--a:#5a4420;--b:#403018;--k:#ffd27a}.night .rk3{--a:#2f4078;--b:#232f5b;--k:#b3c4ff}.night .rk4{--a:#643c28;--b:#462a1e;--k:#ffb893}.night .rk5{--a:#5f2f4c;--b:#442238;--k:#ffb0d5}.night .rk6{--a:#443980;--b:#312961;--k:#cbbeff}
+.night .rk0{--a:#3e4668;--b:#2a3050;--k:#b9c5ea}.night .rk1{--a:#2d6b40;--b:#1c4429;--k:#8de3a4}.night .rk2{--a:#2a5e96;--b:#1a3c66;--k:#9ccdff}.night .rk3{--a:#5b3a9b;--b:#38236a;--k:#cfb3ff}.night .rk4{--a:#8a6413;--b:#543c0c;--k:#ffd668}.night .rk5{--a:#96402a;--b:#5c2517;--k:#ffb29a}.night .rk6{--a:#8c2f6d;--b:#561b43;--k:#ffa6de}
 .night .avatar{--a:#3b3574;--b:#2c2759}
 .night .scene{background:radial-gradient(circle at 50% 40%,#ffffff2b 0 20%,transparent 64%),linear-gradient(var(--a),var(--b))}
 .night .badge,.night .nexttier{background:#100e26;color:#fff}.night .nexttier:hover{background:#2f2a5c}
@@ -489,12 +489,57 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .rules [aria-pressed=true]{background:#dcf6e4;color:#0d6b41}.rules [aria-pressed=true] .box{background:#19945c;border-color:#19945c;color:white}
 .night .rules button{background:#2b2757}.night .rules [aria-pressed=true]{background:#1b4d38;color:#a6f0c8}
 @media(max-width:680px){.rules{grid-template-columns:1fr 1fr}.rules button{padding:7px 8px;font-size:.92rem;gap:7px}}
+
+/* --- cartes de jeu --- */
+.crew{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:20px}
+.mate{padding:5px 5px 16px;border-radius:22px;background:linear-gradient(var(--f),var(--f)) top/100% 100%;position:relative;overflow:visible;text-align:center;align-items:stretch;isolation:isolate}
+.mate,.mate:hover,.night .mate,.night .mate:hover{background:var(--f)}
+.mate:before{content:'';position:absolute;inset:5px;border-radius:18px;background:white;z-index:-1}.night .mate:before{background:#211e45}
+.mate .scene{height:164px;border-radius:18px 18px 0 0;margin:0;padding:10px 0 14px}
+.scene,.night .scene{background:repeating-conic-gradient(from 0deg at 50% 62%,#ffffff38 0 9deg,transparent 9deg 18deg),linear-gradient(var(--a),var(--b))}
+.night .scene{background:repeating-conic-gradient(from 0deg at 50% 62%,#ffffff12 0 9deg,transparent 9deg 18deg),linear-gradient(var(--a),var(--b))}
+.shield{width:56px;height:62px;display:block;filter:drop-shadow(0 3px 3px #1b154540)}
+.shield .s1{fill:#fff}.shield .s2{fill:var(--f)}.shield .s3{fill:#fff;opacity:.2}.shield text{fill:#fff;font-weight:900;paint-order:stroke;stroke:#0003;stroke-width:2px}
+.mate>.shield{margin:-34px auto 2px}
+.mate strong{font-size:1.18rem;font-weight:880;margin-bottom:8px}
+.xpbar{height:22px;background:#dedbf0;box-shadow:inset 0 2px 3px #1b154526}
+.xpbar i{width:var(--w);background:linear-gradient(#ffe07a,#ffb51f 55%,#f59a00);box-shadow:inset 0 2px 0 #ffffff80}
+.xpbar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),#1b154520 calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
+.xpbar span{z-index:1;font-size:.84rem;font-weight:880;color:#2a2450;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.night .xpbar span{text-shadow:0 0 3px #000,0 0 3px #000}.night .xpbar i{background:linear-gradient(#ffcf5c,#d98a00)}
+.pos{position:absolute;left:9px;top:9px;border-radius:11px;padding:4px 10px;font-size:1.02rem;font-weight:900;color:#5c3c00;background:linear-gradient(#ffe58d,#ffb632);box-shadow:0 2px 4px #0003}.pos sup{font-size:.65em}
+.p2{background:linear-gradient(#f4f7ff,#aebbd8);color:#36466f}.p3{background:linear-gradient(#ffcfae,#e08f60);color:#6b2d10}
+.mark{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:11px;background:white;border:2px solid #b23153;color:white;display:grid;place-items:center}
+.out .mark{background:#c42f56}.mate.out,.night .mate.out{background:#c42f56}.out .person{opacity:.4}
+.primary.red,.primary.red:hover{background:#c42f56}
+.hero .scene{height:clamp(200px,31dvh,290px);padding-bottom:16px}.hero>.shield{width:88px;height:97px;margin:-56px auto 0;position:relative}
+.hero h1,.lvname{text-align:center;justify-content:center}.hero h1{margin-top:4px}.lvname{font-size:1.15rem;font-weight:850;margin-block:0 10px}
+.left{text-align:center}.hero .xpbar{height:28px}.hero .xpbar span{font-size:1rem}
+.tail{justify-content:space-between}
+.road{display:flex;align-items:center;gap:6px;margin-bottom:10px}.road i{flex:1;height:10px;border-radius:9px;background:#dedbf0}.road .on{background:var(--f)}.road b{font-size:1.6rem;line-height:1;color:var(--k)}.road b .icon{width:28px;height:28px}
+.night .road i:not(.on){background:#38345f}
+.grow i{animation:grow .7s cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{width:var(--from)}}
+.hop .person{animation:hop .55s ease-out}@keyframes hop{35%{transform:translateY(-16px)}70%{transform:translateY(0)}85%{transform:translateY(-5px)}}
+.plus{position:absolute;right:16%;top:26%;font-size:2.6rem;font-weight:920;color:#ffb51f;-webkit-text-stroke:6px #fff;paint-order:stroke;opacity:0;animation:plus 1.1s ease-out}.plus.neg{color:#c42f56}
+@keyframes plus{0%{opacity:0;transform:translateY(24px) scale(.6)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+#party{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14103acc;overflow:hidden;color:white}
+#party:popover-open{display:grid;place-items:center}
+.upcard{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(390px,86vw);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.upcard .scene{width:100%;height:290px;border-radius:30px;border:7px solid var(--f);padding:18px 0}
+.upcard .shield{width:116px;height:128px;margin-top:-68px;position:relative}
+.upcard strong{font-size:3.1rem;font-weight:920;line-height:1.1;letter-spacing:-.03em}.upcard>span{font-size:1.7rem;font-weight:780}
+.upcard em{font-style:normal;font-weight:820;font-size:1.15rem;margin-top:14px;background:#ffc344;color:#442b00;padding:10px 18px;border-radius:16px;display:flex;gap:9px;align-items:center}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.confetti i{position:absolute;left:var(--x);top:-20px;width:11px;height:17px;border-radius:3px;background:var(--c);animation:fall 2.2s var(--d) linear both}
+@keyframes fall{to{transform:translateY(108dvh) rotate(calc(var(--r) + 540deg))}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+@media(max-width:860px){.crew{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <input id="file" type="file" accept=".json,application/json" hidden>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div><div id="party" popover="manual" role="status"></div>
 <noscript>Activez JavaScript pour utiliser le tableau.</noscript>
 <script>(()=>{'use strict';
 const paths={
@@ -704,19 +749,32 @@ const QUIZ=[
 ['Quelle doua récite-t-on assis dans la prière ?','Sübhâneke','Ettehiyyâtü','Yemek duası',1],
 ['Pour qui récite-t-on '+v(p('d0',0)+' '+p('d0',1))+' ?','Mes amis','Mes voisins','Mes parents',2]]}}]
 /* ---- niveaux, points, personnages ---- */
-const tiers=['Petite graine','Jeune pousse','Étoile','Lune','Soleil','Lumière','Nour']
-const STEP=5,LAST=30
-const need=l=>STEP*l*(l-1)/2
-const rankOf=l=>Math.min(Math.floor(l/5),tiers.length-1)
-function lvl(k){const x=k.xp||0;let l=1;while(x>=need(l+1))l++;return {l,rank:rankOf(l),name:tiers[rankOf(l)],from:need(l),to:need(l+1),xp:x}}
+/* points pour passer au niveau suivant : 5, 9, 12, 14, puis 15 à chaque fois */
+const COST=[5,9,12,14,15],LAST=30
+const cost=l=>COST[Math.min(l,COST.length)-1]
+const need=l=>{let s=0;for(let i=1;i<l;i++)s+=cost(i);return s}
+const rankOf=l=>Math.min(Math.floor(l/5),6)
+function lvl(k){const x=k.xp||0;let l=1,from=0;while(x>=from+cost(l)){from+=cost(l);l++}return {l,rank:rankOf(l),from,to:from+cost(l),xp:x}}
 const plur=(n,w)=>n+' '+w+(n>1?'s':'')
+let gain=null
 function give(k,n,why){
-const before=lvl(k).l
+const B=lvl(k)
 k.xp=Math.max(0,(k.xp||0)+n);k.score=Math.max(0,k.score+n)
 k.log=[{t:Date.now(),n,w:why.slice(0,120)},...(k.log||[])].slice(0,30)
-const after=lvl(k).l
-if(after>before){const p=Math.floor(after/5)*5;notify(p>before?'Palier '+p+' atteint par '+k.first+' ! Récompense débloquée':'Niveau '+after+' pour '+k.first+' !')}
+const A=lvl(k)
+gain={id:k.id,n,from:A.l===B.l?(B.xp-B.from)/(B.to-B.from)*100:0}
+if(A.l>B.l)levelUp(k,A,B.l)
 }
+let partyTimer
+function levelUp(k,L,old){
+const el=$('#party'),p=Math.floor(L.l/5)*5,tier=p>old&&p<=LAST,prize=db.rewards[p]
+const bits=Array.from({length:34},(_,i)=>`<i style="--x:${(i*37%100)}vw;--d:${(i%9)*.07}s;--r:${i*53%360}deg;--c:${['#ffc344','#7d63f0','#35c79a','#4c9bff','#ff6f91'][i%5]}"></i>`).join('')
+el.className='rk'+L.rank
+el.innerHTML=`<div class="confetti" aria-hidden="true">${bits}</div><div class="upcard"><div class="scene">${face(k)}</div>${shield(L.l)}<strong>Niveau ${L.l} !</strong><span>${name(k)}</span>${tier?`<em>${icon('gift')}${prize?esc(prize.icon+' '+prize.name):'Palier '+p+' : récompense débloquée'}</em>`:''}</div>`
+if(el.showPopover){try{el.hidePopover()}catch{}el.showPopover()}
+clearTimeout(partyTimer);partyTimer=setTimeout(()=>{try{el.hidePopover()}catch{}el.replaceChildren()},tier?3600:2300)
+}
+const shield=l=>`<svg class="shield" viewBox="0 0 60 66" role="img" aria-label="Niveau ${l}"><path class="s1" d="M30 1L57 10V34Q57 54 30 65 3 54 3 34V10Z"/><path class="s2" d="M30 7L51 14V34Q51 49 30 58.5 9 49 9 34V14Z"/><path class="s3" d="M30 7L51 14V34Q51 36 50.5 38L9.5 26V14Z"/><text x="30" y="${l>99?39:41}" text-anchor="middle" font-size="${l>99?19:l>9?24:28}">${l}</text></svg>`
 const line=(d,i)=>db.tr&&TR[d.id]&&!d.own?TR[d.id][i]:d.parts[i][1]
 const janaza=(d,i)=>d.id==='d5'&&!d.own&&i===3
 const done=(k,d)=>(k.lines[d.id]||[]).filter(i=>i<d.parts.length)
@@ -771,42 +829,44 @@ const outfit=a=>looks.map(([t,n,l,pic])=>`<fieldset><legend>${t}</legend><div cl
 const formLook=f=>{const v=new FormData(f),o={};for(const n in LOOK)o[n]=Number(v.get(n));return o}
 function redress(f){const a=formLook(f);$('#avatar').innerHTML=person(a);f.querySelectorAll('.pic').forEach(e=>e.innerHTML=thumb(a,e.dataset.n,Number(e.dataset.i)))}
 const face=k=>person(look(k))
-const bar=(L,txt)=>`<div class="xpbar" role="img" aria-label="${L.xp-L.from} points sur ${L.to-L.from}"><i style="width:${Math.round((L.xp-L.from)/(L.to-L.from)*100)}%"></i>${txt?`<span>${L.xp-L.from} / ${L.to-L.from}</span>`:''}</div>`
+const bar=(L,txt,g)=>`<div class="xpbar ${g?'grow':''}" role="img" aria-label="${L.xp-L.from} points sur ${L.to-L.from}" style="--w:${Math.round((L.xp-L.from)/(L.to-L.from)*100)}%;--from:${g?Math.round(g.from):0}%;--n:${L.to-L.from}"><i></i>${txt?`<span>${L.xp-L.from} / ${L.to-L.from}</span>`:''}</div>`
 const TEC=[['tabii','Medd-i Tabiî'],['muttasil','Medd-i Muttasıl'],['munfasil','Medd-i Munfasıl'],['lazim','Medd-i Lâzım'],['ariz','Medd-i Ârız'],['lin','Medd-i Lîn'],['ihfa','İhfâ'],['izhar','İzhâr'],['iklab','İklâb'],['meal','İdgâm-ı Meal Gunne'],['bila','İdgâm-ı Bilâ Gunne'],['misleyn','İdgâm-ı Misleyn'],['mutecaniseyn','İdgâm-ı Mütecâniseyn'],['mutekaribeyn','İdgâm-ı Mütekâribeyn'],['semsiyye','İdgâm-ı Şemsiyye'],['kameriyye','İzhâr-ı Kameriyye'],['kalkale','Kalkale'],['ra','Hükmü’r-Râ'],['lafza','Lafzatullah'],['zamir','Zamir'],['sekte','Sekte']],TECPTS=10
 /* ---- ma classe ---- */
-let pupil=null,sort='level',openText=null
+let trashing=null,pupil=null,sort='level',openText=null
 const kidSet=()=>{const s=db.kids.filter(k=>fold(k.first+(db.first?'':' '+k.last)).includes(fold(query))).sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr'));return sort==='level'&&!modal.open?s.sort((a,b)=>b.xp-a.xp):s}
 const sortBtns=()=>[['level','Niveau'],['name','A → Z']].map(([k,l])=>btn('sort:'+k,l,'',sort===k?'current':'')).join('')
 function roster(){
 if(pupil&&kid(pupil))return pupilPage()
 pupil=null
-app.innerHTML=heading('Ma classe',btn('bulk','Ajouter une liste','users','paper')+btn('newkid','Ajouter un élève','plus','primary'))+
+app.innerHTML=heading('Ma classe',trashing?btn('trash','Annuler','close','paper')+btn('trashgo','Supprimer ('+trashing.size+')','trash','primary red','',!trashing.size):(db.kids.length?btn('trash','Supprimer des élèves','trash','paper'):'')+btn('bulk','Ajouter une liste','users','paper')+btn('newkid','Ajouter un élève','plus','primary'))+(trashing?'<p class="lead">Touche les élèves à supprimer, puis valide en haut.</p>':'')+
 (db.kids.length?`<div class="bar2">${search('Chercher un élève')}<div class="compact">${sortBtns()}</div>${privacy()}</div><div id="kids" class="crew"></div><div class="under"><span>${plur(db.kids.length,'élève')}</span></div>`:empty('users','Qui participe au cours ?','Colle la liste de ta classe, un élève par ligne. Les noms restent dans ce navigateur.',btn('bulk','Ajouter une liste','users','primary')))
 if(db.kids.length)kidList()
 }
 function kidList(){
 const host=$('#kids');if(!host)return
 const compact=modal.contains(host)
-host.innerHTML=kidSet().map(k=>{const L=lvl(k)
+const top=[...new Set(db.kids.map(k=>k.xp).filter(Boolean))].sort((a,b)=>b-a)
+host.innerHTML=kidSet().map(k=>{const L=lvl(k),pos=top.indexOf(k.xp)+1,out=trashing?.has(k.id)
 return compact?`<div class="line"><button class="choice mini" data-a="pupil:${k.id}">${face(k)}<span>${name(k)}<small>Niveau ${L.l}</small></span></button><div class="row">${btn('sub:'+k.id,'','minus','square','Retirer un point à '+k.first,!k.score)}<b class="score">${k.score}</b>${btn('add:'+k.id,'+1','','primary','Ajouter un point à '+k.first)}</div></div>`
-:`<button class="mate rk${L.rank}" data-a="pupil:${k.id}"><span class="scene">${face(k)}<b class="badge">${L.l}</b></span><strong>${name(k)}</strong><small>${L.name}</small>${bar(L,true)}</button>`}).join('')||'<p>Aucun élève trouvé.</p>'
+:`<button class="mate rk${L.rank} ${trashing?'picking':''} ${out?'out':''}" data-a="${trashing?'trashpick':'pupil'}:${k.id}" ${trashing?`aria-pressed="${out}"`:''}><span class="scene">${face(k)}${pos&&pos<4?`<b class="pos p${pos}">${pos}<sup>${pos===1?'er':'e'}</sup></b>`:''}${trashing?`<b class="mark">${out?icon('check'):''}</b>`:''}</span>${shield(L.l)}<strong>${name(k)}</strong>${bar(L,true)}</button>`}).join('')||'<p>Aucun élève trouvé.</p>'
 }
 function pupilPage(){
-const k=kid(pupil),L=lvl(k),all=[...db.kids].sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr')),at=all.indexOf(k)
+const k=kid(pupil),L=lvl(k),g=gain?.id===pupil?gain:null,all=[...db.kids].sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr')),at=all.indexOf(k)
 const next=Math.min(LAST,Math.floor(L.l/5)*5+5),left=need(next)-L.xp
 const cat=d=>d.kind==='surah'?1:0,texts=[...db.duas].sort((a,b)=>cat(a)-cat(b)||order(a)-order(b))
 const row=d=>{const on=done(k,d),n=d.parts.length,open=openText===d.id
 return `<div class="text ${on.length===n?'full':''} ${open?'open':''}"><button class="texthead" data-a="unfold:${d.id}" aria-expanded="${open}"><span class="tick">${on.length===n?icon('check'):on.length||''}</span><span class="tt">${esc(d.title)}</span><span class="dots">${d.parts.map((_,i)=>`<i class="${on.includes(i)?'on':''}"></i>`).join('')}</span><b>${on.length}/${n}</b></button>${open?`<div class="phrases">${d.parts.map((p,i)=>`<button data-a="phrase:${d.id}:${i}" aria-pressed="${on.includes(i)}"><span class="box">${on.includes(i)?icon('check'):''}</span><span>${esc(line(d,i))}${janaza(d,i)?'<em>prière de janaza</em>':''}</span><b>+1</b></button>`).join('')}${on.length<n?btn('whole:'+d.id,'Tout est appris (+'+(n-on.length)+')','check','primary'):''}</div>`:''}</div>`}
 app.innerHTML=`<div class="crumbs">${btn('users','Ma classe','prev','paper')}<div class="row">${btn('pupil:'+all[(at-1+all.length)%all.length].id,'','prev','square paper','Élève précédent',all.length<2)}${btn('pupil:'+all[(at+1)%all.length].id,'','next','square paper','Élève suivant',all.length<2)}</div></div>
-<div class="sheet2"><aside class="panel hero rk${L.rank}"><div class="scene">${face(k)}</div><h1>${name(k)}</h1><p class="lvname"><b>Niveau ${L.l}</b> ${L.name}</p>${bar(L)}<p class="left">Encore <b>${plur(L.to-L.xp,'point')}</b> pour le niveau ${L.l+1}</p>
+<div class="sheet2"><aside class="panel hero rk${L.rank}"><div class="scene ${g?.n>0?'hop':''}">${face(k)}${g?`<b class="plus ${g.n<0?'neg':''}">${g.n>0?'+':'−'}${Math.abs(g.n)}</b>`:''}</div>${shield(L.l)}<h1>${name(k)}</h1><p class="lvname">Niveau ${L.l}</p>${bar(L,true,g)}<p class="left">Encore <b>${plur(L.to-L.xp,'point')}</b> pour le niveau ${L.l+1}</p>
 <dl><div><dt>Points gagnés</dt><dd>${L.xp}</dd></div><div><dt>Pages du Cüz</dt><dd>${k.cuz}</dd></div><div><dt>Tecvid appris</dt><dd>${k.tec.length}</dd></div><div><dt>Phrases apprises</dt><dd>${db.duas.reduce((s,d)=>s+done(k,d).length,0)}</dd></div></dl>
-<button class="nexttier" data-a="rewards">${icon('gift')}<span>${L.l>=LAST?'Tous les paliers sont atteints':'Palier niveau '+next+' : encore '+plur(left,'point')}</span></button>
-<div class="row tail">${btn('editkid:'+k.id,'Modifier','edit','paper')}</div></aside>
+<div class="road" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${L.l%5>=i||L.l>=LAST?'on':''}"></i>`).join('')}<b>${db.rewards[next]?.icon||icon('gift')}</b></div><button class="nexttier" data-a="rewards">${icon('gift')}<span>${L.l>=LAST?'Tous les paliers sont atteints':'Palier niveau '+next+' : encore '+plur(left,'point')}</span></button>
+<div class="row tail">${btn('editkid:'+k.id,'Modifier','edit','paper')}${btn('del:kid:'+k.id,'Supprimer','trash','danger')}</div></aside>
 <div class="work"><section class="gains"><div class="gain cuz panel"><div><h2>Page du Cüz</h2><p>1 page passée = 1 point</p></div><div class="row">${btn('cuz:-1','','minus','square paper','Retirer une page',!k.cuz)}<b class="count">${k.cuz}</b>${btn('cuz:1','+1 page','','primary big')}</div></div>
 <div class="gain free panel"><div><h2>Autre point</h2><p>Participation, quiz, comportement</p></div><div class="row">${btn('free:-1','','minus','square paper','Retirer un point',!k.xp)}${btn('free:1','+1 point','','primary big')}</div></div></section>
 <section class="panel texts"><h2>Tecvid</h2><p>1 règle apprise = ${TECPTS} points. Touche une règle quand elle est sue.</p><div class="rules">${TEC.map(([t,n])=>`<button data-a="tecvid:${t}" aria-pressed="${k.tec.includes(t)}"><span class="box">${k.tec.includes(t)?icon('check'):''}</span>${n}</button>`).join('')}</div></section>
 <section class="panel texts"><h2>Douas et sourates</h2><p>1 phrase apprise = 1 point. Ouvre un texte et coche les phrases sues.</p><h3>Douas</h3>${texts.filter(d=>!cat(d)).map(row).join('')}<h3>Sourates</h3>${texts.filter(cat).map(row).join('')}</section>
 ${k.log?.length?`<section class="panel texts log"><h2>Derniers points</h2>${k.log.slice(0,8).map(e=>`<div><b class="${e.n<0?'neg':''}">${e.n>0?'+':'−'}${Math.abs(e.n)}</b><span>${esc(e.w)}</span><time>${new Date(e.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</time></div>`).join('')}</section>`:''}</div></div>`
+gain=null
 }
 function setLine(k,d,list){
 const had=done(k,d).length;k.lines[d.id]=[...new Set(list)].sort((a,b)=>a-b)
@@ -1040,7 +1100,7 @@ pending=fn
 dialog(title,'<p>'+esc(msg)+'</p><div class="actions">'+btn('close','Annuler')+btn('confirm',act,'','primary')+'</div>')
 }
 function go(to){
-modal.close();query='';filter='all';solo=null;pupil=null;quizNo=null;slide=0;revealed=false;if(view==='cup'||view==='board')from=view;view=to;if(to==='rewards'&&!kid(track))track=null
+modal.close();query='';filter='all';solo=null;pupil=null;trashing=null;gain=null;quizNo=null;slide=0;revealed=false;if(view==='cup'||view==='board')from=view;view=to;if(to==='rewards'&&!kid(track))track=null
 if(to==='book')selection=[...db.selected]
 main();window.scrollTo(0,0)
 }
@@ -1120,6 +1180,9 @@ case 'phrase':{const k=kid(pupil),d=duo(v),on=done(k,d),n=Number(i);setLine(k,d,
 case 'whole':{const d=duo(v);setLine(kid(pupil),d,d.parts.map((_,j)=>j));save();roster();break}
 case 'cuz':{const k=kid(pupil),n=Number(v);if(k.cuz+n<0)break;k.cuz+=n;give(k,n,n>0?'Cüz : page '+k.cuz+' passée':'Cüz : page retirée');save();roster();break}
 case 'tecvid':{const k=kid(pupil),r=TEC.find(q=>q[0]===v);if(!r)break;const on=k.tec.includes(v);k.tec=on?k.tec.filter(q=>q!==v):[...k.tec,v];give(k,on?-TECPTS:TECPTS,'Tecvid : '+r[1]+(on?' retiré':' appris'));save();roster();break}
+case 'trash':trashing=trashing?null:new Set();roster();break
+case 'trashpick':trashing.has(v)?trashing.delete(v):trashing.add(v);roster();break
+case 'trashgo':{const ids=[...trashing],who=ids.map(kid).filter(Boolean);ask(who.length>1?'Supprimer '+who.length+' élèves ?':'Supprimer cet élève ?',who.map(k=>(k.first+' '+k.last).trim()).join(', ')+'. Leurs points et leurs niveaux seront perdus définitivement.','Supprimer',()=>{db.kids=db.kids.filter(k=>!ids.includes(k.id));db.places=db.places.map(r=>r.filter(k=>!ids.includes(k)));trashing=null;save();main();notify(who.length>1?who.length+' élèves supprimés':'Élève supprimé')});break}
 case 'free':give(kid(pupil),Number(v),Number(v)>0?'Point libre':'Point retiré');save();roster();break
 case 'follow':track=track===v?null:v;rewards();break
 case 'tier':tierDialog(Number(v));break
@@ -1174,6 +1237,7 @@ const link=document.createElement('a');link.download='Nour-'+new Date().toISOStr
 link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);break}
 }
 })
+$('#party').addEventListener('click',e=>{try{e.currentTarget.hidePopover()}catch{}})
 document.addEventListener('keydown',e=>{
 if(e.key==='Escape'&&solo&&!modal.open){solo=null;board();return}
 if(!modal.open&&view==='quiz'&&quizNo!==null&&!e.target.closest?.('button')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
