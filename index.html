@@ -484,6 +484,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;font-siz
 .stage .who{overflow-wrap:break-word}
 .more{min-height:26px;padding:2px 12px;font-size:.92rem;color:#5540b0;background:#eeeaff}.night .more{background:#443c86;color:#e6e0ff}
 .avatarbar,dialog .actions,dialog .dialoghead{margin-inline:-8px;padding-inline:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:14px}
+.rules button{justify-content:flex-start;text-align:left;background:#f6f4ff;padding:8px 12px;font-size:1.02rem}
+.rules [aria-pressed=true]{background:#dcf6e4;color:#0d6b41}.rules [aria-pressed=true] .box{background:#19945c;border-color:#19945c;color:white}
+.night .rules button{background:#2b2757}.night .rules [aria-pressed=true]{background:#1b4d38;color:#a6f0c8}
+@media(max-width:680px){.rules{grid-template-columns:1fr 1fr}.rules button{padding:7px 8px;font-size:.92rem;gap:7px}}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -586,6 +591,7 @@ x.kids.forEach(k=>{
 k.xp=int(k.xp)?k.xp:k.score;k.cuz=int(k.cuz)?k.cuz:0
 k.lines=obj(k.lines)?Object.fromEntries(Object.entries(k.lines).filter(([v,l])=>x.duas.some(d=>d.id===v)&&Array.isArray(l)).map(([v,l])=>[v,[...new Set(l.filter(i=>int(i,999)))]])):{}
 k.log=(Array.isArray(k.log)?k.log:[]).filter(e=>e&&Number.isSafeInteger(e.n)&&Number.isFinite(e.t)&&typeof e.w==='string').slice(0,30)
+k.tec=Array.isArray(k.tec)?[...new Set(k.tec.filter(v=>typeof v==='string'&&/^[a-z]{2,16}$/.test(v)))]:[]
 k.given=Array.isArray(k.given)?k.given.filter(v=>int(v,99)):[]
 if(obj(k.av)){const a=k.av;k.av={};if(!('k' in a))for(const p in LOOK)if(int(a[p],LOOK[p]-1))k.av[p]=a[p];if(a.k==='t')k.av.t=1}else delete k.av
 })
@@ -766,6 +772,7 @@ const formLook=f=>{const v=new FormData(f),o={};for(const n in LOOK)o[n]=Number(
 function redress(f){const a=formLook(f);$('#avatar').innerHTML=person(a);f.querySelectorAll('.pic').forEach(e=>e.innerHTML=thumb(a,e.dataset.n,Number(e.dataset.i)))}
 const face=k=>person(look(k))
 const bar=(L,txt)=>`<div class="xpbar" role="img" aria-label="${L.xp-L.from} points sur ${L.to-L.from}"><i style="width:${Math.round((L.xp-L.from)/(L.to-L.from)*100)}%"></i>${txt?`<span>${L.xp-L.from} / ${L.to-L.from}</span>`:''}</div>`
+const TEC=[['tabii','Medd-i Tabiî'],['muttasil','Medd-i Muttasıl'],['munfasil','Medd-i Munfasıl'],['lazim','Medd-i Lâzım'],['ariz','Medd-i Ârız'],['lin','Medd-i Lîn'],['ihfa','İhfâ'],['izhar','İzhâr'],['iklab','İklâb'],['meal','İdgâm-ı Meal Gunne'],['bila','İdgâm-ı Bilâ Gunne'],['misleyn','İdgâm-ı Misleyn'],['mutecaniseyn','İdgâm-ı Mütecâniseyn'],['mutekaribeyn','İdgâm-ı Mütekâribeyn'],['semsiyye','İdgâm-ı Şemsiyye'],['kameriyye','İzhâr-ı Kameriyye'],['kalkale','Kalkale'],['ra','Hükmü’r-Râ'],['lafza','Lafzatullah'],['zamir','Zamir'],['sekte','Sekte']],TECPTS=10
 /* ---- ma classe ---- */
 let pupil=null,sort='level',openText=null
 const kidSet=()=>{const s=db.kids.filter(k=>fold(k.first+(db.first?'':' '+k.last)).includes(fold(query))).sort((a,b)=>a.first.localeCompare(b.first,'fr')||a.last.localeCompare(b.last,'fr'));return sort==='level'&&!modal.open?s.sort((a,b)=>b.xp-a.xp):s}
@@ -792,11 +799,12 @@ const row=d=>{const on=done(k,d),n=d.parts.length,open=openText===d.id
 return `<div class="text ${on.length===n?'full':''} ${open?'open':''}"><button class="texthead" data-a="unfold:${d.id}" aria-expanded="${open}"><span class="tick">${on.length===n?icon('check'):on.length||''}</span><span class="tt">${esc(d.title)}</span><span class="dots">${d.parts.map((_,i)=>`<i class="${on.includes(i)?'on':''}"></i>`).join('')}</span><b>${on.length}/${n}</b></button>${open?`<div class="phrases">${d.parts.map((p,i)=>`<button data-a="phrase:${d.id}:${i}" aria-pressed="${on.includes(i)}"><span class="box">${on.includes(i)?icon('check'):''}</span><span>${esc(line(d,i))}${janaza(d,i)?'<em>prière de janaza</em>':''}</span><b>+1</b></button>`).join('')}${on.length<n?btn('whole:'+d.id,'Tout est appris (+'+(n-on.length)+')','check','primary'):''}</div>`:''}</div>`}
 app.innerHTML=`<div class="crumbs">${btn('users','Ma classe','prev','paper')}<div class="row">${btn('pupil:'+all[(at-1+all.length)%all.length].id,'','prev','square paper','Élève précédent',all.length<2)}${btn('pupil:'+all[(at+1)%all.length].id,'','next','square paper','Élève suivant',all.length<2)}</div></div>
 <div class="sheet2"><aside class="panel hero rk${L.rank}"><div class="scene">${face(k)}</div><h1>${name(k)}</h1><p class="lvname"><b>Niveau ${L.l}</b> ${L.name}</p>${bar(L)}<p class="left">Encore <b>${plur(L.to-L.xp,'point')}</b> pour le niveau ${L.l+1}</p>
-<dl><div><dt>Points gagnés</dt><dd>${L.xp}</dd></div><div><dt>Pages du Cüz</dt><dd>${k.cuz}</dd></div><div><dt>Phrases apprises</dt><dd>${db.duas.reduce((s,d)=>s+done(k,d).length,0)}</dd></div></dl>
+<dl><div><dt>Points gagnés</dt><dd>${L.xp}</dd></div><div><dt>Pages du Cüz</dt><dd>${k.cuz}</dd></div><div><dt>Tecvid appris</dt><dd>${k.tec.length}</dd></div><div><dt>Phrases apprises</dt><dd>${db.duas.reduce((s,d)=>s+done(k,d).length,0)}</dd></div></dl>
 <button class="nexttier" data-a="rewards">${icon('gift')}<span>${L.l>=LAST?'Tous les paliers sont atteints':'Palier niveau '+next+' : encore '+plur(left,'point')}</span></button>
 <div class="row tail">${btn('editkid:'+k.id,'Modifier','edit','paper')}</div></aside>
 <div class="work"><section class="gains"><div class="gain cuz panel"><div><h2>Page du Cüz</h2><p>1 page passée = 1 point</p></div><div class="row">${btn('cuz:-1','','minus','square paper','Retirer une page',!k.cuz)}<b class="count">${k.cuz}</b>${btn('cuz:1','+1 page','','primary big')}</div></div>
 <div class="gain free panel"><div><h2>Autre point</h2><p>Participation, quiz, comportement</p></div><div class="row">${btn('free:-1','','minus','square paper','Retirer un point',!k.xp)}${btn('free:1','+1 point','','primary big')}</div></div></section>
+<section class="panel texts"><h2>Tecvid</h2><p>1 règle apprise = ${TECPTS} points. Touche une règle quand elle est sue.</p><div class="rules">${TEC.map(([t,n])=>`<button data-a="tecvid:${t}" aria-pressed="${k.tec.includes(t)}"><span class="box">${k.tec.includes(t)?icon('check'):''}</span>${n}</button>`).join('')}</div></section>
 <section class="panel texts"><h2>Douas et sourates</h2><p>1 phrase apprise = 1 point. Ouvre un texte et coche les phrases sues.</p><h3>Douas</h3>${texts.filter(d=>!cat(d)).map(row).join('')}<h3>Sourates</h3>${texts.filter(cat).map(row).join('')}</section>
 ${k.log?.length?`<section class="panel texts log"><h2>Derniers points</h2>${k.log.slice(0,8).map(e=>`<div><b class="${e.n<0?'neg':''}">${e.n>0?'+':'−'}${Math.abs(e.n)}</b><span>${esc(e.w)}</span><time>${new Date(e.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</time></div>`).join('')}</section>`:''}</div></div>`
 }
@@ -963,7 +971,7 @@ function editDua(v){
 const d=duo(v)
 form('dua',v,field('Titre','title',d?.title,100)+field('Référence (facultative)','ref',d?.ref,160,true)+'<p>Une paire par passage court. La phonétique correspond à une lecture avec une pause en fin de ligne.</p><div id="pairs">'+(d?.parts||[['','']]).map(part).join('')+'</div>'+btn('addpart','Ajouter un passage','plus','current'))
 }
-const blank=()=>({score:0,xp:0,cuz:0,lines:{},log:[],given:[]})
+const blank=()=>({score:0,xp:0,cuz:0,tec:[],lines:{},log:[],given:[]})
 function editKid(v){
 const k=kid(v)
 const a=look(k||{id:id()})
@@ -1111,6 +1119,7 @@ case 'unfold':openText=openText===v?null:v;roster();break
 case 'phrase':{const k=kid(pupil),d=duo(v),on=done(k,d),n=Number(i);setLine(k,d,on.includes(n)?on.filter(x=>x!==n):[...on,n]);save();roster();break}
 case 'whole':{const d=duo(v);setLine(kid(pupil),d,d.parts.map((_,j)=>j));save();roster();break}
 case 'cuz':{const k=kid(pupil),n=Number(v);if(k.cuz+n<0)break;k.cuz+=n;give(k,n,n>0?'Cüz : page '+k.cuz+' passée':'Cüz : page retirée');save();roster();break}
+case 'tecvid':{const k=kid(pupil),r=TEC.find(q=>q[0]===v);if(!r)break;const on=k.tec.includes(v);k.tec=on?k.tec.filter(q=>q!==v):[...k.tec,v];give(k,on?-TECPTS:TECPTS,'Tecvid : '+r[1]+(on?' retiré':' appris'));save();roster();break}
 case 'free':give(kid(pupil),Number(v),Number(v)>0?'Point libre':'Point retiré');save();roster();break
 case 'follow':track=track===v?null:v;rewards();break
 case 'tier':tierDialog(Number(v));break
