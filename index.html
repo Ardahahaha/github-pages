@@ -649,6 +649,7 @@ dialog h3{margin:20px 0 6px}
 @media(max-width:680px){.facecard .scene .person{height:92px}}
 .facecard.big{padding:0;min-height:0}.facecard .person{width:100%}
 .formerr{color:#b23153!important;font-weight:700;min-height:1.4em;margin:8px 0}.night .formerr{color:#ff9bb3!important}.tip{font-size:.95rem}
+.bigcode{font-size:clamp(2.2rem,9vw,3.4rem)!important;font-weight:900;letter-spacing:.06em;text-align:center;color:#5540b0!important;background:#f1eeff;border-radius:18px;padding:10px;margin:10px 0 18px!important;user-select:all}.night .bigcode{background:#2b2757;color:#d6ccff!important}.codeform{max-width:420px;margin:0 auto 14px;text-align:center}.codeform input{font-size:1.7rem;font-weight:800;text-align:center;letter-spacing:.06em}.codeform button{width:100%}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header id="nav"></header><main id="app"></main>
@@ -757,7 +758,7 @@ if(obj(k.av)){const a=k.av;k.av={};if(!('k' in a))for(const p in LOOK)if(int(a[p
 })
 x.rewards=obj(x.rewards)?Object.fromEntries(Object.entries(x.rewards).filter(([l,r])=>/^\d{1,2}$/.test(l)&&r&&typeof r.name==='string'&&r.name.trim()&&typeof r.icon==='string').map(([l,r])=>[l,{name:r.name.slice(0,60),icon:r.icon.slice(0,8)}])):{}
 x.calls=obj(x.calls)?Object.fromEntries(Object.entries(x.calls).filter(([d,c])=>/^\d{4}-\d\d-\d\d$/.test(d)&&c&&Array.isArray(c.here)&&Array.isArray(c.all)).map(([d,c])=>{const own=l=>[...new Set(l.filter(v=>x.kids.some(k=>k.id===v)))];return [d,{here:own(c.here),all:own(c.all),pt:c.pt===true}]})):{}
-x.saved=Number.isFinite(x.saved)?x.saved:null;x.tr=x.tr===true;x.night=x.night===true
+x.saved=Number.isFinite(x.saved)?x.saved:null;if(!/^[a-z]{6}[0-9]{3}$/.test(x.code||''))delete x.code;x.tr=x.tr===true;x.night=x.night===true
 x.manual=x.manual===true
 return x
 }
@@ -1052,9 +1053,9 @@ app.innerHTML=heading('Appel',btn('callall','Tout le monde est là','check','pap
 <section class="callgrid">${list.map(k=>{const on=c.here.includes(k.id);return `<button data-a="here:${k.id}" aria-pressed="${on}"><span class="pic">${face(k)}</span><span class="nm">${name(k)}<small>${on?'Présent':'Absent'}</small></span><span class="tickbox">${on?icon('check'):''}</span></button>`}).join('')}</section>
 ${past.length?`<section class="panel texts past"><h2>Appels enregistrés</h2><div class="days">${past.map(d=>`<button data-a="day:${d}" class="${d===day?'current':''}">${shortDay(d)}<small>${db.calls[d].here.length} présent${db.calls[d].here.length>1?'s':''}</small></button>`).join('')}</div>${db.calls[day]?.here.length?btn('calldel','Supprimer cet appel','trash','danger'):''}</section>`:''}`
 }
-const emptyClass=()=>empty('users','Ta classe est vide ici',hosted?'Pour voir ta classe, ouvre ton lien personnel : celui qui se termine par #classe=… Sinon, ajoute une liste ou restaure un fichier.':'Les élèves sont enregistrés dans un seul navigateur. Si ta classe est ailleurs, exporte-la depuis les réglages là-bas, puis restaure le fichier ici.',`<div class="row mid">${btn('import','Restaurer un fichier','layers',hosted?'paper':'primary')}${btn('bulk','Ajouter une liste','users','paper')}</div>`)
+const emptyClass=()=>empty('users','Ta classe est vide ici',hosted?'Tape ton code pour l’ouvrir. Sinon, ajoute une liste ou restaure un fichier.':'Les élèves sont enregistrés dans un seul navigateur. Si ta classe est ailleurs, exporte-la depuis les réglages là-bas, puis restaure le fichier ici.',`${hosted?codeForm():''}<div class="row mid">${btn('import','Restaurer un fichier','layers',hosted?'paper':'primary')}${btn('bulk','Ajouter une liste','users','paper')}</div>`)
 const savedDays=()=>db.saved?Math.floor((Date.now()-db.saved)/864e5):null
-function saveNote(){if(sync)return `<span id="syncnote">${syncText()}</span>`;if(hosted)return `<span class="warn">Enregistrée seulement sur cet appareil</span>${btn('syncon','Créer mon lien','save','primary')}`;const n=savedDays(),old=n===null||n>=7;return `<span class="${old?'warn':''}">${n===null?'Classe jamais sauvegardée dans un fichier':n===0?'Sauvegardée aujourd’hui':'Dernière sauvegarde il y a '+plur(n,'jour')}</span>${btn('export','Sauvegarder','save',old?'primary':'paper')}`}
+function saveNote(){if(sync)return `<span id="syncnote">${syncText()}</span>`;if(hosted)return `<span class="warn">Enregistrée seulement sur cet appareil</span>${btn('syncon','Créer mon code','save','primary')}`;const n=savedDays(),old=n===null||n>=7;return `<span class="${old?'warn':''}">${n===null?'Classe jamais sauvegardée dans un fichier':n===0?'Sauvegardée aujourd’hui':'Dernière sauvegarde il y a '+plur(n,'jour')}</span>${btn('export','Sauvegarder','save',old?'primary':'paper')}`}
 /* ---- synchronisation chiffrée (inactive sur un hébergement sans /api) ---- */
 const hosted=(location.protocol==='https:'||location.hostname==='localhost')&&!/\.github\.io$/.test(location.hostname)
 const skey='nour.sync.v1',hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),enc8=s=>new TextEncoder().encode(s)
@@ -1077,9 +1078,34 @@ async function seal(s,obj){
 const iv=crypto.getRandomValues(new Uint8Array(12)),raw=await pipe(enc8(JSON.stringify(obj)),new CompressionStream('gzip'))
 const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc8(s.id)},await aes(s,'encrypt'),raw)),out=new Uint8Array(12+c.length)
 out.set(iv);out.set(c,12);return b64(out)}
-async function unseal(s,t){
+async function unsealRaw(s,t){
 const u=un64(t),raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:enc8(s.id)},await aes(s,'decrypt'),u.subarray(12))
-return validate(JSON.parse(new TextDecoder().decode(await pipe(new Uint8Array(raw),new DecompressionStream('gzip')))))}
+return JSON.parse(new TextDecoder().decode(await pipe(new Uint8Array(raw),new DecompressionStream('gzip'))))}
+const unseal=async(s,t)=>validate(await unsealRaw(s,t))
+/* code court : une petite fiche chiffrée avec le code, qui contient le secret du lien */
+const CODE=/^[a-z]{6}[0-9]{3}$/
+const pickOne=l=>{const m=256-256%l.length;let v;do v=crypto.getRandomValues(new Uint8Array(1))[0];while(v>=m);return l[v%l.length]}
+const newCode=()=>Array.from({length:3},()=>pickOne('bdfgklmnprstvz')+pickOne('aeiou')).join('')+pickOne('23456789')+pickOne('23456789')+pickOne('23456789')
+async function codeKeys(code){
+const base=await crypto.subtle.importKey('raw',enc8(code),'PBKDF2',false,['deriveBits'])
+const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc8('nour|code|v1'),iterations:600000},base,256)
+return derive('code:'+hex(b))}
+async function createCode(){
+if(!sync||db.code)return showLink()
+notify('Création du code…')
+try{
+const code=newCode(),s=await codeKeys(code),w=await call(s,'PUT',{rev:null,data:await seal(s,{secret:sync.secret})})
+if(w.status!==200)throw 0
+db.code=code;save();push();showLink()
+}catch{notify('Connexion impossible. Réessaie dans un instant.')}}
+async function secretOf(code){const s=await codeKeys(code),r=await call(s,'GET');if(r.status===404)return null;if(r.status!==200)throw 0;const v=await unsealRaw(s,r.data);return SECRET.test(v.secret)?v.secret:null}
+const codeForm=()=>'<form data-type="code" autocomplete="off" class="codeform"><label>Code de la classe<input name="code" required maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"></label><p class="formerr" role="alert"></p><button class="primary">'+icon('check')+'Ouvrir ma classe</button></form>'
+async function codeSubmit(f){
+const code=new FormData(f).get('code').toLowerCase().replace(/[^a-z0-9]/g,''),err=t=>{const e=f.querySelector('.formerr');if(e)e.textContent=t},b=f.querySelector('button')
+if(!CODE.test(code))return err('Le code contient 6 lettres puis 3 chiffres.')
+b.disabled=true;err('Un instant…')
+try{const v=await secretOf(code);if(!v)return err('Code inconnu. Vérifie les lettres et les chiffres.')
+if(modal.open)modal.close();await openSecret(v)}catch{err('Connexion impossible. Vérifie Internet et réessaie.')}finally{b.disabled=false}}
 async function call(s,method,body,alive){
 const r=await fetch('/api/class',{method,cache:'no-store',keepalive:!!alive,headers:{'x-class':s.id,'x-key':s.auth,...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body)})
 return {status:r.status,...(await r.json().catch(()=>({})))}}
@@ -1120,20 +1146,26 @@ try{
 const s=await derive(newSecret()),w=await call(s,'PUT',{rev:null,data:await seal(s,db)})
 if(w.status===403)return notify('Le nombre maximum de classes en ligne est atteint.')
 if(w.status!==200)throw 0
-sync={...s,rev:w.rev,at:w.at,dirty:0};keep();main();showLink()
+sync={...s,rev:w.rev,at:w.at,dirty:0};keep();main();await createCode()
 }catch{notify('Connexion impossible. Réessaie dans un instant.')}
 }
 function showLink(){
-dialog('Mon lien personnel','<p>Ouvre ce lien dans n’importe quel navigateur : ta classe s’affiche, toujours à jour.</p><label>Lien<input id="mylink" readonly value="'+esc(secretLink())+'"></label><p><b>Garde-le pour toi.</b> Toute personne qui l’a peut voir et modifier ta classe. Pour montrer le site à quelqu’un, donne '+esc(location.host)+' sans la suite.</p><div class="actions">'+btn('copylink','Copier le lien','','primary')+'</div>')
+dialog('Ouvrir ma classe ailleurs',(db.code?'<p>Au tableau : ouvre <b>'+esc(location.host)+'</b> puis tape ce code. L’appareil s’en souvient ensuite.</p><p class="bigcode">'+esc(db.code)+'</p>':'<div class="row">'+btn('mkcode','Créer un code court','star','primary')+'</div>')+'<p>Ou ouvre ce lien dans n’importe quel navigateur : ta classe s’affiche, toujours à jour.</p><label>Lien<input id="mylink" readonly value="'+esc(secretLink())+'"></label><p><b>Garde-les pour toi.</b> Toute personne qui a le code ou le lien peut voir et modifier ta classe. Pour montrer le site à quelqu’un, donne seulement '+esc(location.host)+'.</p><div class="actions">'+btn('copylink','Copier le lien','','primary')+'</div>')
 }
 let opening=false
 async function openLink(){
-const m=location.hash.match(/^#classe=([A-Za-z0-9_-]{32})$/)
-if(!hosted||!m||opening)return false
-if(sync?.secret===m[1])return false
+if(!hosted||opening)return false
+const m=location.hash.match(/^#classe=([A-Za-z0-9_-]{32})$/),c=location.hash.slice(1).toLowerCase()
+if(m)return openSecret(m[1])
+if(CODE.test(c)){if(db.code===c)return false;notify('Ouverture de ta classe…');try{const v=await secretOf(c);if(v)return openSecret(v);dialog('Code inconnu',codeForm())}catch{dialog('Connexion impossible',codeForm())}return true}
+if(!sync&&!db.kids.length){dialog('Ouvrir ma classe',codeForm()+'<div class="row">'+btn('close','Continuer sans ma classe')+'</div>');return true}
+return false
+}
+async function openSecret(secret){
+if(opening||sync?.secret===secret)return false
 opening=true;notify('Ouverture de ta classe…')
 try{
-const s=await derive(m[1]),r=await call(s,'GET')
+const s=await derive(secret),r=await call(s,'GET')
 if(r.status===404){dialog('Lien non reconnu','<p>Aucune classe ne correspond à ce lien. Vérifie qu’il est copié en entier.</p>');return true}
 if(r.status!==200)throw 0
 const data=await unseal(s,r.data),use=()=>{sync=s;adopt(data,r);go('users');notify('Classe ouverte : '+plur(data.kids.length,'élève'))}
@@ -1143,7 +1175,7 @@ else use()
 finally{opening=false}
 return true
 }
-const syncBox=()=>!hosted?'':'<h3>Ma classe partout</h3>'+(sync?'<p><span id="syncnote">'+syncText()+'</span></p><p>Ouvre ton lien personnel sur un autre appareil pour y retrouver ta classe.</p><div class="row">'+btn('mylink','Voir mon lien','users','primary')+btn('syncout','Retirer la classe de cet appareil','exit','danger')+'</div>':db.kids.length?'<p>Ta classe est enregistrée seulement sur cet appareil. Crée ton lien personnel pour la retrouver partout.</p><div class="row">'+btn('syncon','Créer mon lien','save','primary')+'</div>':'<p>Ouvre ton lien personnel pour afficher ta classe ici.</p>')
+const syncBox=()=>!hosted?'':'<h3>Ma classe partout</h3>'+(sync?'<p><span id="syncnote">'+syncText()+'</span></p><p>Sur un autre appareil, tape ton code pour retrouver ta classe.</p><div class="row">'+btn('mylink','Voir mon code et mon lien','users','primary')+btn('syncout','Retirer la classe de cet appareil','exit','danger')+'</div>':db.kids.length?'<p>Ta classe est enregistrée seulement sur cet appareil. Crée ton code pour la retrouver partout.</p><div class="row">'+btn('syncon','Créer mon code','save','primary')+'</div>':codeForm())
 if(hosted){
 document.addEventListener('visibilitychange',()=>{document.hidden?push(true):pull()})
 addEventListener('online',()=>sync?.dirty?push():pull(true));addEventListener('focus',()=>pull());addEventListener('hashchange',()=>openLink())
@@ -1373,6 +1405,7 @@ db.kids.push({id:id(),first:p[0].slice(0,60),last:p.slice(1).join(' ').slice(0,6
 }
 save();modal.close();query='';main();notify(n+' élève'+(n>1?'s':'')+' ajouté'+(n>1?'s':''));return
 }
+if(t==='code'){codeSubmit(f);return}
 if(t==='reward'){
 const n=val('name');if(n)db.rewards[v]={name:n,icon:vals.get('icon')||gifts[0]};else delete db.rewards[v]
 save();modal.close();main();notify(n?'Récompense enregistrée':'Palier sans récompense');return
@@ -1447,10 +1480,11 @@ case 'trashpick':trashing.has(v)?trashing.delete(v):trashing.add(v);roster();bre
 case 'trashgo':{const ids=[...trashing],who=ids.map(kid).filter(Boolean);ask(who.length>1?'Supprimer '+who.length+' élèves ?':'Supprimer cet élève ?',who.map(k=>(k.first+' '+k.last).trim()).join(', ')+'. Leurs points et leurs niveaux seront perdus définitivement.','Supprimer',()=>{db.kids=db.kids.filter(k=>!ids.includes(k.id));db.places=db.places.map(r=>r.filter(k=>!ids.includes(k)));trashing=null;save();main();notify(who.length>1?who.length+' élèves supprimés':'Élève supprimé')});break}
 case 'syncon':createLink();break
 case 'mylink':showLink();break
+case 'mkcode':createCode();break
 case 'copylink':{const el=$('#mylink');el.select();const ok=()=>notify('Lien copié');navigator.clipboard?.writeText(el.value).then(ok,()=>{document.execCommand('copy');ok()});break}
 case 'keepcloud':if(clashing){const c=clashing;clashing=null;modal.close();adopt(c.data,c.r);notify('Version en ligne gardée')}break
 case 'keephere':if(clashing){sync.rev=clashing.r.rev;clashing=null;modal.close();push()}break
-case 'syncout':ask('Retirer la classe de cet appareil ?','La classe reste en ligne et sera effacée de cet appareil. Il faudra ton lien personnel pour la retrouver : copie-le avant.','Retirer',async()=>{if(sync.dirty)await push();if(sync.dirty){notify('Impossible : la dernière version n’est pas encore envoyée.');return}sync=null;keep();localStorage.removeItem(key);db=initial();history.replaceState(null,'',location.pathname);go('users');notify('Classe retirée de cet appareil')});break
+case 'syncout':ask('Retirer la classe de cet appareil ?','La classe reste en ligne et sera effacée de cet appareil. Il faudra ton code ou ton lien pour la retrouver : note-le avant.','Retirer',async()=>{if(sync.dirty)await push();if(sync.dirty){notify('Impossible : la dernière version n’est pas encore envoyée.');return}sync=null;keep();localStorage.removeItem(key);db=initial();history.replaceState(null,'',location.pathname);go('users');notify('Classe retirée de cet appareil')});break
 case 'free':give(kid(pupil),Number(v),Number(v)>0?'Point libre':'Point retiré');save();roster();break
 case 'follow':track=track===v?null:v;rewards();break
 case 'tier':tierDialog(Number(v));break
