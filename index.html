@@ -1005,7 +1005,7 @@ const n=done(k,d).length-had
 if(n)give(k,n,d.title+' : '+(n>0?plur(n,'phrase')+' apprise'+(n>1?'s':''):plur(-n,'phrase')+' retirée'+(n<-1?'s':'')))
 }
 function bulkDialog(){
-dialog('Ajouter une liste','<form autocomplete="off" data-type="bulk"><p>Un élève par ligne : prénom puis nom. Chacun reçoit un personnage que tu peux changer dans sa fiche.</p><label>Liste de la classe<textarea name="names" required rows="10" maxlength="12000" placeholder="Prénom Nom&#10;Prénom Nom"></textarea></label><div class="actions"><button class="primary">'+icon('check')+'Ajouter</button></div></form>')
+dialog('Ajouter une liste','<form autocomplete="off" data-type="bulk"><p>Un élève par ligne : prénom puis nom. Pour reprendre des points, ajoute « ; 51 » à la fin. Chacun reçoit un personnage que tu peux changer dans sa fiche.</p><label>Liste de la classe<textarea name="names" required rows="10" maxlength="12000" placeholder="Prénom Nom&#10;Prénom Nom"></textarea></label><div class="actions"><button class="primary">'+icon('check')+'Ajouter</button></div></form>')
 }
 /* ---- récompenses ---- */
 let track=null
@@ -1052,23 +1052,24 @@ app.innerHTML=heading('Appel',btn('callall','Tout le monde est là','check','pap
 <section class="callgrid">${list.map(k=>{const on=c.here.includes(k.id);return `<button data-a="here:${k.id}" aria-pressed="${on}"><span class="pic">${face(k)}</span><span class="nm">${name(k)}<small>${on?'Présent':'Absent'}</small></span><span class="tickbox">${on?icon('check'):''}</span></button>`}).join('')}</section>
 ${past.length?`<section class="panel texts past"><h2>Appels enregistrés</h2><div class="days">${past.map(d=>`<button data-a="day:${d}" class="${d===day?'current':''}">${shortDay(d)}<small>${db.calls[d].here.length} présent${db.calls[d].here.length>1?'s':''}</small></button>`).join('')}</div>${db.calls[day]?.here.length?btn('calldel','Supprimer cet appel','trash','danger'):''}</section>`:''}`
 }
-const emptyClass=()=>empty('users','Ta classe est vide ici',hosted?'Si tu as activé la synchronisation, retrouve ta classe avec son nom et son mot de passe. Sinon, restaure un fichier de sauvegarde ou ajoute une liste.':'Les élèves sont enregistrés dans un seul navigateur. Si ta classe est ailleurs, exporte-la depuis les réglages là-bas, puis restaure le fichier ici.',`<div class="row mid">${hosted?btn('syncjoin','Retrouver ma classe','users','primary'):''}${btn('import','Restaurer un fichier','layers',hosted?'paper':'primary')}${btn('bulk','Ajouter une liste','users','paper')}</div>`)
+const emptyClass=()=>empty('users','Ta classe est vide ici',hosted?'Pour voir ta classe, ouvre ton lien personnel : celui qui se termine par #classe=… Sinon, ajoute une liste ou restaure un fichier.':'Les élèves sont enregistrés dans un seul navigateur. Si ta classe est ailleurs, exporte-la depuis les réglages là-bas, puis restaure le fichier ici.',`<div class="row mid">${btn('import','Restaurer un fichier','layers',hosted?'paper':'primary')}${btn('bulk','Ajouter une liste','users','paper')}</div>`)
 const savedDays=()=>db.saved?Math.floor((Date.now()-db.saved)/864e5):null
-function saveNote(){if(sync)return `<span id="syncnote">${syncText()}</span>`;const n=savedDays(),old=n===null||n>=7;return `<span class="${old?'warn':''}">${n===null?'Classe jamais sauvegardée dans un fichier':n===0?'Sauvegardée aujourd’hui':'Dernière sauvegarde il y a '+plur(n,'jour')}</span>${btn('export','Sauvegarder','save',old?'primary':'paper')}`}
+function saveNote(){if(sync)return `<span id="syncnote">${syncText()}</span>`;if(hosted)return `<span class="warn">Enregistrée seulement sur cet appareil</span>${btn('syncon','Créer mon lien','save','primary')}`;const n=savedDays(),old=n===null||n>=7;return `<span class="${old?'warn':''}">${n===null?'Classe jamais sauvegardée dans un fichier':n===0?'Sauvegardée aujourd’hui':'Dernière sauvegarde il y a '+plur(n,'jour')}</span>${btn('export','Sauvegarder','save',old?'primary':'paper')}`}
 /* ---- synchronisation chiffrée (inactive sur un hébergement sans /api) ---- */
 const hosted=(location.protocol==='https:'||location.hostname==='localhost')&&!/\.github\.io$/.test(location.hostname)
 const skey='nour.sync.v1',hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),enc8=s=>new TextEncoder().encode(s)
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const SECRET=/^[A-Za-z0-9_-]{32}$/
 let sync=null,pushTimer=null,pushing=false,lastPull=0,syncState='ok'
-try{const v=JSON.parse(localStorage.getItem(skey)||'null');if(hosted&&v&&v.id&&v.auth&&v.key)sync=v}catch{}
+try{const v=JSON.parse(localStorage.getItem(skey)||'null');if(hosted&&v&&SECRET.test(v.secret)&&v.id&&v.auth&&v.key)sync=v}catch{}
 const keep=()=>{try{sync?localStorage.setItem(skey,JSON.stringify(sync)):localStorage.removeItem(skey)}catch{}}
-async function derive(name,pass){
-const salt=await crypto.subtle.digest('SHA-256',enc8('nour|v1|'+fold(name.trim().replace(/\s+/g,' '))))
-const base=await crypto.subtle.importKey('raw',enc8(pass.normalize('NFKC')),'PBKDF2',false,['deriveBits'])
-const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},base,256)
-const hk=await crypto.subtle.importKey('raw',bits,'HKDF',false,['deriveBits'])
-const part=i=>crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:enc8('nour/'+i)},hk,256)
-return {id:hex(await part('id')),auth:hex(await part('auth')),key:b64(new Uint8Array(await part('key'))),name:name.trim().slice(0,60)}
+/* le secret est dans le lien, après le # : le navigateur ne l'envoie jamais au serveur */
+const newSecret=()=>b64(crypto.getRandomValues(new Uint8Array(24))).replace(/\+/g,'-').replace(/\//g,'_')
+const secretLink=()=>location.origin+'/#classe='+sync.secret
+async function derive(secret){
+const hk=await crypto.subtle.importKey('raw',enc8(secret),'HKDF',false,['deriveBits'])
+const part=i=>crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:enc8('nour|v2'),info:enc8('nour/'+i)},hk,256)
+return {secret,id:hex(await part('id')),auth:hex(await part('auth')),key:b64(new Uint8Array(await part('key')))}
 }
 const aes=(s,use)=>crypto.subtle.importKey('raw',un64(s.key),'AES-GCM',false,[use])
 const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer())
@@ -1113,34 +1114,39 @@ if(r.status===200){if(r.rev!==s.rev&&!s.dirty){const data=await unseal(s,r.data)
 else state('off')
 }catch{if(sync===s)state('off')}
 }
-function syncForm(join){
-dialog(join?'Retrouver ma classe':'Activer la synchronisation',`<p>${join?'Entre le nom et le mot de passe choisis quand tu as activé la synchronisation.':'Choisis un nom et un mot de passe. Ils te serviront à retrouver ta classe sur tes autres appareils.'}</p><form data-type="${join?'join':'sync'}">`+`<label>Nom de la classe<input name="cname" required maxlength="60" autocomplete="username" value="${esc(sync?.name||'')}"></label><label>Mot de passe${join?'':' (12 caractères minimum)'}<input name="pass" type="password" required ${join?'':'minlength="12"'} maxlength="200" autocomplete="${join?'current':'new'}-password"></label>${join?'':`<label>Répète le mot de passe<input name="pass2" type="password" required maxlength="200" autocomplete="new-password"></label><p class="tip">Note-le bien : tout est chiffré avec, donc personne ne peut le retrouver à ta place.</p>`}<p class="formerr" role="alert"></p><div class="actions"><button class="primary">${icon('check')}${join?'Retrouver ma classe':'Activer'}</button></div></form>`)}
-async function syncSubmit(f,join){
-const v=new FormData(f),err=t=>{f.querySelector('.formerr').textContent=t},b=f.querySelector('button.primary')
-if(!join&&v.get('pass').length<12)return err('Le mot de passe doit avoir au moins 12 caractères.')
-if(!join&&v.get('pass')!==v.get('pass2'))return err('Les deux mots de passe sont différents.')
-b.disabled=true;err('Un instant…')
+async function createLink(){
+notify('Création du lien…')
 try{
-const s=await derive(v.get('cname'),v.get('pass')),r=await call(s,'GET')
-if(join){
-if(r.status===404)return err('Aucune classe trouvée. Vérifie le nom et le mot de passe.')
-if(r.status!==200)throw 0
-const data=await unseal(s,r.data),go2=()=>{sync=s;adopt(data,r);go('users');notify('Classe retrouvée : '+plur(data.kids.length,'élève'))}
-if(db.kids.length)ask('Remplacer la classe de cet appareil ?','La classe en ligne ('+plur(data.kids.length,'élève')+') remplacera celle de cet appareil ('+plur(db.kids.length,'élève')+').','Remplacer',go2)
-else{modal.close();go2()}
-return}
-if(r.status===200)return err('Cette classe existe déjà en ligne. Utilise « Retrouver ma classe ».')
-if(r.status!==404)throw 0
-const w=await call(s,'PUT',{rev:null,data:await seal(s,db)})
-if(w.status===403)return err('Le nombre maximum de classes en ligne est atteint.')
+const s=await derive(newSecret()),w=await call(s,'PUT',{rev:null,data:await seal(s,db)})
+if(w.status===403)return notify('Le nombre maximum de classes en ligne est atteint.')
 if(w.status!==200)throw 0
-sync={...s,rev:w.rev,at:w.at,dirty:0};keep();modal.close();main();notify('Synchronisation activée')
-}catch{err('Connexion impossible. Vérifie Internet et réessaie.')}finally{b.disabled=false}
+sync={...s,rev:w.rev,at:w.at,dirty:0};keep();main();showLink()
+}catch{notify('Connexion impossible. Réessaie dans un instant.')}
 }
-const syncBox=()=>!hosted?'':'<h3>Synchronisation</h3>'+(sync?'<p>Active pour <b>'+esc(sync.name)+'</b>. <span id="syncnote">'+syncText()+'</span></p><p>Sur un autre appareil, ouvre ce site et choisis « Retrouver ma classe ».</p><div class="row">'+btn('syncnow','Synchroniser','save','primary')+btn('syncout','Se déconnecter de cet appareil','exit','danger')+'</div>':'<p>Retrouve ta classe sur tous tes appareils avec un mot de passe. Tout est chiffré avant l’envoi : l’hébergeur ne peut pas lire les noms.</p><div class="row">'+(db.kids.length?btn('syncon','Activer','save','primary'):'')+btn('syncjoin','Retrouver ma classe','users',db.kids.length?'paper':'primary')+'</div>')
+function showLink(){
+dialog('Mon lien personnel','<p>Ouvre ce lien dans n’importe quel navigateur : ta classe s’affiche, toujours à jour.</p><label>Lien<input id="mylink" readonly value="'+esc(secretLink())+'"></label><p><b>Garde-le pour toi.</b> Toute personne qui l’a peut voir et modifier ta classe. Pour montrer le site à quelqu’un, donne '+esc(location.host)+' sans la suite.</p><div class="actions">'+btn('copylink','Copier le lien','','primary')+'</div>')
+}
+let opening=false
+async function openLink(){
+const m=location.hash.match(/^#classe=([A-Za-z0-9_-]{32})$/)
+if(!hosted||!m||opening)return false
+if(sync?.secret===m[1])return false
+opening=true;notify('Ouverture de ta classe…')
+try{
+const s=await derive(m[1]),r=await call(s,'GET')
+if(r.status===404){dialog('Lien non reconnu','<p>Aucune classe ne correspond à ce lien. Vérifie qu’il est copié en entier.</p>');return true}
+if(r.status!==200)throw 0
+const data=await unseal(s,r.data),use=()=>{sync=s;adopt(data,r);go('users');notify('Classe ouverte : '+plur(data.kids.length,'élève'))}
+if(db.kids.length||sync)ask('Ouvrir la classe de ce lien ?','Elle contient '+plur(data.kids.length,'élève')+' et remplacera ce qui est enregistré sur cet appareil ('+plur(db.kids.length,'élève')+').','Ouvrir',use)
+else use()
+}catch{dialog('Connexion impossible','<p>Ta classe n’a pas pu être chargée. Vérifie Internet, puis recharge la page.</p>')}
+finally{opening=false}
+return true
+}
+const syncBox=()=>!hosted?'':'<h3>Ma classe partout</h3>'+(sync?'<p><span id="syncnote">'+syncText()+'</span></p><p>Ouvre ton lien personnel sur un autre appareil pour y retrouver ta classe.</p><div class="row">'+btn('mylink','Voir mon lien','users','primary')+btn('syncout','Retirer la classe de cet appareil','exit','danger')+'</div>':db.kids.length?'<p>Ta classe est enregistrée seulement sur cet appareil. Crée ton lien personnel pour la retrouver partout.</p><div class="row">'+btn('syncon','Créer mon lien','save','primary')+'</div>':'<p>Ouvre ton lien personnel pour afficher ta classe ici.</p>')
 if(hosted){
 document.addEventListener('visibilitychange',()=>{document.hidden?push(true):pull()})
-addEventListener('online',()=>sync?.dirty?push():pull(true));addEventListener('focus',()=>pull())
+addEventListener('online',()=>sync?.dirty?push():pull(true));addEventListener('focus',()=>pull());addEventListener('hashchange',()=>openLink())
 }
 /* ---- quiz ---- */
 let quizNo=null,slide=0,revealed=false,slot=null
@@ -1339,7 +1345,7 @@ function destination(){
 return view==='cup'||view==='book'&&from==='cup'?'cup':'board'
 }
 function settings(){
-dialog('Réglages','<h3>Affichage</h3>'+privacy()+'<p>Deux élèves au même prénom sont distingués par l’initiale de leur nom.</p><div class="row">'+btn('night',db.night?'Mode jour':'Mode nuit',db.night?'sun':'moon','paper')+'</div>'+syncBox()+'<h3>Sauvegarde dans un fichier</h3><p>'+(sync?'Une copie de secours, utile si tu perds ton mot de passe.':'Ta classe est enregistrée dans ce navigateur, sur cet appareil. Pour la retrouver ailleurs : télécharge le fichier ici, puis choisis « Restaurer » là-bas.')+'</p><p>Le fichier contient les noms des élèves en clair : garde-le pour toi.</p><div class="row">'+btn('export','Sauvegarder','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Aide</h3><p><b>Tableau :</b> clique sur un texte pour le changer, ou sur l’icône d’agrandissement pour l’afficher seul. En mode « Par cœur », clique pour révéler une phrase.</p><p><b>Quiz :</b> les flèches changent de question, la barre espace montre la réponse.</p><p><b>Phonétique française :</b> un accent circonflexe allonge la voyelle, « kh » est raclé, « gh » est un r grasseyé, « dh » et « th » se disent comme en anglais, l’apostrophe marque ʿayn ou hamza. En turc, l’écriture suit celle des livres de prière turcs.</p>')
+dialog('Réglages','<h3>Affichage</h3>'+privacy()+'<p>Deux élèves au même prénom sont distingués par l’initiale de leur nom.</p><div class="row">'+btn('night',db.night?'Mode jour':'Mode nuit',db.night?'sun':'moon','paper')+'</div>'+syncBox()+'<h3>Sauvegarde dans un fichier</h3><p>'+(sync?'Une copie de secours, utile si tu perds ton lien.':'Ta classe est enregistrée dans ce navigateur, sur cet appareil. Pour la retrouver ailleurs : télécharge le fichier ici, puis choisis « Restaurer » là-bas.')+'</p><p>Le fichier contient les noms des élèves en clair : garde-le pour toi.</p><div class="row">'+btn('export','Sauvegarder','save','primary')+btn('import','Restaurer','layers','paper')+'</div><h3>Aide</h3><p><b>Tableau :</b> clique sur un texte pour le changer, ou sur l’icône d’agrandissement pour l’afficher seul. En mode « Par cœur », clique pour révéler une phrase.</p><p><b>Quiz :</b> les flèches changent de question, la barre espace montre la réponse.</p><p><b>Phonétique française :</b> un accent circonflexe allonge la voyelle, « kh » est raclé, « gh » est un r grasseyé, « dh » et « th » se disent comme en anglais, l’apostrophe marque ʿayn ou hamza. En turc, l’écriture suit celle des livres de prière turcs.</p>')
 }
 let pending
 function ask(title,msg,act,fn){
@@ -1358,15 +1364,15 @@ for(const el of f.querySelectorAll('input[required],textarea'))if(!el.value.trim
 const val=k=>vals.get(k).trim()
 if(t==='bulk'){
 let n=0
-for(const l of vals.get('names').split(/\n/).map(x=>x.trim()).filter(Boolean)){
+for(let l of vals.get('names').split(/\n/).map(x=>x.trim()).filter(Boolean)){
 if(db.kids.length>=400)break
+const pts=Number(l.match(/[;,\t]\s*(\d{1,4})$/)?.[1]||0);l=l.replace(/\s*[;,\t]\s*\d{1,4}$/,'')
 const p=(/[;,\t]/.test(l)?l.split(/[;,\t]/):l.split(/\s+/)).map(x=>x.trim()).filter(Boolean)
 if(!p.length)continue
-db.kids.push({id:id(),first:p[0].slice(0,60),last:p.slice(1).join(' ').slice(0,60),...blank()});n++
+db.kids.push({id:id(),first:p[0].slice(0,60),last:p.slice(1).join(' ').slice(0,60),...blank(),...(pts?{xp:pts,score:pts,log:[{t:Date.now(),n:pts,w:'Points repris'}]}:{})});n++
 }
 save();modal.close();query='';main();notify(n+' élève'+(n>1?'s':'')+' ajouté'+(n>1?'s':''));return
 }
-if(t==='sync'||t==='join'){syncSubmit(f,t==='join');return}
 if(t==='reward'){
 const n=val('name');if(n)db.rewards[v]={name:n,icon:vals.get('icon')||gifts[0]};else delete db.rewards[v]
 save();modal.close();main();notify(n?'Récompense enregistrée':'Palier sans récompense');return
@@ -1439,12 +1445,12 @@ case 'tecvid':{const k=kid(pupil),r=TEC.find(q=>q[0]===v);if(!r)break;const on=k
 case 'trash':trashing=trashing?null:new Set();roster();break
 case 'trashpick':trashing.has(v)?trashing.delete(v):trashing.add(v);roster();break
 case 'trashgo':{const ids=[...trashing],who=ids.map(kid).filter(Boolean);ask(who.length>1?'Supprimer '+who.length+' élèves ?':'Supprimer cet élève ?',who.map(k=>(k.first+' '+k.last).trim()).join(', ')+'. Leurs points et leurs niveaux seront perdus définitivement.','Supprimer',()=>{db.kids=db.kids.filter(k=>!ids.includes(k.id));db.places=db.places.map(r=>r.filter(k=>!ids.includes(k)));trashing=null;save();main();notify(who.length>1?who.length+' élèves supprimés':'Élève supprimé')});break}
-case 'syncon':syncForm(false);break
-case 'syncjoin':syncForm(true);break
-case 'syncnow':sync.dirty?push():pull(true);break
+case 'syncon':createLink();break
+case 'mylink':showLink();break
+case 'copylink':{const el=$('#mylink');el.select();const ok=()=>notify('Lien copié');navigator.clipboard?.writeText(el.value).then(ok,()=>{document.execCommand('copy');ok()});break}
 case 'keepcloud':if(clashing){const c=clashing;clashing=null;modal.close();adopt(c.data,c.r);notify('Version en ligne gardée')}break
 case 'keephere':if(clashing){sync.rev=clashing.r.rev;clashing=null;modal.close();push()}break
-case 'syncout':ask('Se déconnecter de cet appareil ?','La classe reste en ligne et sera effacée de cet appareil. Il faudra le mot de passe pour la retrouver.','Se déconnecter',async()=>{if(sync.dirty)await push();if(sync.dirty){notify('Impossible : la dernière version n’est pas encore envoyée.');return}sync=null;keep();localStorage.removeItem(key);db=initial();go('users');notify('Appareil déconnecté')});break
+case 'syncout':ask('Retirer la classe de cet appareil ?','La classe reste en ligne et sera effacée de cet appareil. Il faudra ton lien personnel pour la retrouver : copie-le avant.','Retirer',async()=>{if(sync.dirty)await push();if(sync.dirty){notify('Impossible : la dernière version n’est pas encore envoyée.');return}sync=null;keep();localStorage.removeItem(key);db=initial();history.replaceState(null,'',location.pathname);go('users');notify('Classe retirée de cet appareil')});break
 case 'free':give(kid(pupil),Number(v),Number(v)>0?'Point libre':'Point retiré');save();roster();break
 case 'follow':track=track===v?null:v;rewards();break
 case 'tier':tierDialog(Number(v));break
@@ -1511,7 +1517,7 @@ modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
 document.addEventListener('fullscreenchange',()=>{navBar();if(view==='board'||view==='cup')board()})
 let resizeTimer
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(view==='board'||view==='cup')board()},90)})
-main();pull(true);document.fonts.ready.then(()=>{if(view==='board'||view==='cup')board()})
+main();openLink().then(x=>{if(!x)pull(true)});document.fonts.ready.then(()=>{if(view==='board'||view==='cup')board()})
 })();</script>
 <!--
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
